@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV-Beitragsrechner Ruhestand | digitalrente</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNEI4QTYiLz48cGF0aCBkPSJNMTUgMjEgTDI4IDMyIEwxNSA0MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz48cmVjdCB4PSIzMyIgeT0iNDAiIHdpZHRoPSIxNyIgaGVpZ2h0PSI2IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" type="image/svg+xml">
+<meta name="description" content="Beiträge zur gesetzlichen Kranken- und Pflegeversicherung im Ruhestand berechnen – KVdR und freiwillig Versicherte, Rechengrößen 2026.">
+<style>
+html,body{margin:0;padding:0;background:#fff}
+
+/* digitalrente.drk-net – gleiche Identität wie „Altersvorsorgedepot 2027“: weißer Grund, schwarze Schrift, Raleway.
+   Gelb (#14B8A6, aus dem Logo) nur als Fläche hinter schwarzer Schrift – nie als Textfarbe.
+   Alle Regeln unter #dr-kv gekapselt, damit der Rechner in einen Joomla-Beitrag eingefügt werden kann. */
+#dr-kv{
+  --bg:#ffffff; --bg-raised:#EEF8F6; --bg-card:#F5FBFA; --line:#E4E4E7; --line-soft:#F4F4F5;
+  --text:#0A0A0A; --text-dim:#52525B; --text-faint:#71717A;
+  --yellow:#14B8A6; --yellow-deep:#0D9488; --new-bg:#D5F3EF; --old:#9F1239; --old-bg:#FFE4E6; --good:#0F766E; --good-bg:#D5F3EF;
+  --f:'Raleway',Arial,Verdana,sans-serif;
+  font-family:var(--f); background:var(--bg); color:var(--text); font-size:14.5px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+#dr-kv *,#dr-kv *::before,#dr-kv *::after{box-sizing:border-box;margin:0;padding:0}
+/* Schutz gegen Template-/Bootstrap-Stile von Joomla */
+#dr-kv{display:block;width:100%;text-align:left;letter-spacing:normal;word-spacing:normal;text-transform:none}
+#dr-kv h1,#dr-kv h2,#dr-kv h3{color:var(--text);text-transform:none;margin:0;padding:0;border:0;background:none;line-height:1.15}
+#dr-kv p,#dr-kv span,#dr-kv div,#dr-kv label,#dr-kv li,#dr-kv td,#dr-kv th{text-transform:none}
+#dr-kv a{text-decoration:none;box-shadow:none}
+#dr-kv button{text-transform:none;letter-spacing:normal;box-shadow:none;line-height:1.2;min-height:0;height:auto;margin:0;font-family:var(--f)}
+#dr-kv input,#dr-kv select{height:auto;margin:0;box-shadow:none;line-height:1.3;max-width:none;display:block}
+#dr-kv input[type=radio]{display:inline-block}
+#dr-kv table{border:0;margin:0;background:transparent;border-spacing:0}
+#dr-kv th,#dr-kv td{border:0;background:transparent;vertical-align:middle}
+#dr-kv ul{margin:0;padding:0}
+#dr-kv ul li{list-style:none;margin:0}
+#dr-kv ul li::before,#dr-kv ul li::marker{content:none;display:none}
+#dr-kv img{max-width:100%;height:auto}
+
+#dr-kv h1,#dr-kv h2,#dr-kv h3{font-family:var(--f);text-wrap:balance;letter-spacing:-.01em}
+#dr-kv .drk-wrap{max-width:900px;margin-inline:auto;padding-inline:20px}
+@media (min-width:640px){#dr-kv .drk-wrap{padding-inline:32px}}
+/* Kopf */
+#dr-kv header.drk-site{background:#fff;border-bottom:1px solid var(--line)}
+#dr-kv .drk-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+#dr-kv .drk-logo-img{height:42px;width:auto;display:block}
+#dr-kv .drk-nav-tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
+/* Hero */
+#dr-kv .drk-hero{padding-block:48px 40px;border-bottom:1px solid var(--line)}
+#dr-kv .drk-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--new-bg);border:1px solid var(--yellow-deep);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+#dr-kv .drk-hero h1{font-size:clamp(30px,5.4vw,50px);line-height:1.05;font-weight:800}
+#dr-kv .drk-hero h1 em{font-style:normal;background:var(--yellow);padding:0 .1em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#dr-kv .drk-hero .drk-lead{font-weight:500;line-height:1.55;font-size:17px;color:var(--text-dim);max-width:58ch;margin-top:18px}
+#dr-kv .drk-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+#dr-kv .drk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px;border-radius:12px;overflow:hidden}
+#dr-kv .drk-stats>div{background:var(--bg-card);padding:16px 14px}
+#dr-kv .drk-stats .drk-num{font-size:clamp(18px,3.2vw,26px);font-weight:700;font-variant-numeric:tabular-nums}
+#dr-kv .drk-stats .drk-lbl{font-size:12.5px;color:var(--text-faint);margin-top:4px}
+@media (max-width:520px){#dr-kv .drk-stats{grid-template-columns:1fr}}
+/* Abschnitte & Karten */
+#dr-kv .drk-container{padding-block:40px 56px}
+#dr-kv .drk-card{background:var(--bg-card);border:1px solid var(--line);border-left:3px solid var(--yellow);border-radius:10px;margin-bottom:18px}
+#dr-kv .drk-card-header{padding:18px 22px 0;display:flex;align-items:center;gap:12px}
+#dr-kv .drk-card-header .drk-dot{width:26px;height:26px;border-radius:50%;background:var(--yellow);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+#dr-kv .drk-card-header h2{font-size:18px;font-weight:700}
+#dr-kv .drk-card-body{padding:16px 22px 22px;display:flex;flex-direction:column;gap:14px}
+#dr-kv .drk-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#dr-kv .drk-input-grid.drk-three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:680px){#dr-kv .drk-input-grid.drk-three{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){#dr-kv .drk-input-grid,#dr-kv .drk-input-grid.drk-three{grid-template-columns:1fr}}
+#dr-kv .drk-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+#dr-kv .drk-field label,#dr-kv .drk-lbl{font-size:13px;font-weight:600;color:var(--text-dim)}
+#dr-kv .drk-field .drk-hint{font-size:11.5px;color:var(--text-faint)}
+#dr-kv .drk-input-wrap{position:relative;display:flex;align-items:center}
+#dr-kv .drk-input-wrap input,#dr-kv .drk-field select,#dr-kv .drk-field input[type=text],#dr-kv .drk-field input[type=month]{width:100%;min-width:0;padding:10px 42px 10px 12px;border:1px solid var(--line);border-radius:8px;font-family:var(--f);font-size:15px;font-weight:600;color:var(--text);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;font-variant-numeric:tabular-nums}
+#dr-kv .drk-field select,#dr-kv .drk-field input[type=text],#dr-kv .drk-field input[type=month]{padding-right:12px}
+#dr-kv .drk-field select{font-size:14px}
+#dr-kv .drk-input-wrap input:focus,#dr-kv .drk-field select:focus,#dr-kv .drk-field input:focus{border-color:var(--yellow-deep);box-shadow:0 0 0 3px rgba(250,208,43,.35)}
+#dr-kv .drk-input-wrap .drk-unit{position:absolute;right:12px;font-size:12px;font-weight:700;color:var(--text-faint);pointer-events:none}
+#dr-kv .drk-toggle-group{display:flex;gap:6px;background:var(--bg-raised);border:1px solid var(--line);border-radius:999px;padding:4px}
+#dr-kv .drk-toggle-group label{flex:1;cursor:pointer;position:relative}
+#dr-kv .drk-toggle-group input{position:absolute;opacity:0;pointer-events:none}
+#dr-kv .drk-toggle-group span{display:block;padding:10px 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--text-dim);text-align:center;transition:background .2s}
+#dr-kv .drk-toggle-group input:checked+span{background:var(--yellow);color:#000}
+#dr-kv .drk-toggle-group input:focus-visible+span{box-shadow:0 0 0 2px var(--text)}
+@media(max-width:480px){#dr-kv .drk-toggle-group{flex-direction:column;border-radius:14px}#dr-kv .drk-toggle-group span{border-radius:10px}}
+#dr-kv .drk-calc-info{background:var(--new-bg);border:1px solid var(--line);border-left:3px solid var(--yellow-deep);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--text-dim);line-height:1.55}
+#dr-kv .drk-calc-info strong{color:var(--text)}
+#dr-kv .drk-calc-info.drk-warn{background:var(--old-bg);border-left-color:var(--old);color:#881337}
+#dr-kv .drk-calc-info.drk-ok{background:var(--good-bg);border-left-color:var(--good);color:#24543a}
+#dr-kv .drk-chips{display:flex;flex-wrap:wrap;gap:8px}
+#dr-kv .drk-chip{font-family:var(--f);font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--text);background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;transition:border-color .15s,background .15s}
+#dr-kv .drk-chip:hover{border-color:var(--yellow-deep);background:var(--new-bg)}
+#dr-kv .drk-rows{display:flex;flex-direction:column;gap:12px}
+#dr-kv .drk-row{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;background:#fff}
+#dr-kv .drk-row-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#dr-kv .drk-row-head .drk-t{font-weight:700;font-size:15px}
+#dr-kv .drk-row-head .drk-h{font-size:12.5px;color:var(--text-faint)}
+#dr-kv .drk-x{font-family:var(--f);font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--text-dim);border-radius:999px;padding:5px 12px;cursor:pointer;flex:none}
+#dr-kv .drk-x:hover{border-color:var(--old);color:var(--old)}
+#dr-kv .drk-empty{color:var(--text-faint);font-size:13px;border:1px dashed var(--line);border-radius:10px;padding:18px;text-align:center;background:#fff}
+#dr-kv details summary{cursor:pointer;font-size:13.5px;font-weight:700}
+#dr-kv details[open] summary{margin-bottom:14px}
+#dr-kv .drk-btn-row{display:flex;gap:10px;flex-wrap:wrap}
+#dr-kv .drk-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f);font-size:14px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:10px 18px;cursor:pointer;text-decoration:none}
+#dr-kv .drk-btn:hover{border-color:var(--yellow-deep)}
+#dr-kv .drk-btn.drk-dark,#dr-kv .drk-btn.drk-primary{background:var(--yellow);border-color:var(--yellow);color:#000}
+#dr-kv .drk-btn.drk-dark:hover,#dr-kv .drk-btn.drk-primary:hover{background:var(--yellow-deep);border-color:var(--yellow-deep)}
+#dr-kv .drk-btn:disabled{opacity:.6;cursor:progress}
+#dr-kv button:focus-visible,#dr-kv a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+/* Ergebnis */
+#dr-kv .drk-divider{margin:36px 0 16px}
+#dr-kv .drk-divider .drk-kicker{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+#dr-kv .drk-divider h2{font-size:clamp(22px,3.4vw,32px);font-weight:800;margin-top:6px}
+#dr-kv .drk-sum-banner{background:var(--yellow);color:#000;border-radius:12px;padding:22px 24px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+#dr-kv .drk-gb-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#dr-kv .drk-gb-val{font-size:clamp(34px,6vw,46px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;margin-top:4px}
+#dr-kv .drk-gb-sub{font-size:13px;font-weight:600;margin-top:4px}
+#dr-kv .drk-gb-right{text-align:right}@media(max-width:540px){#dr-kv .drk-gb-right{text-align:left}}
+#dr-kv .drk-gb-val2{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:4px}
+#dr-kv .drk-results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:600px){#dr-kv .drk-results-grid{grid-template-columns:1fr}}
+#dr-kv .drk-result-item{background:var(--bg-raised);border:1px solid var(--line);border-radius:8px;padding:14px}
+#dr-kv .drk-r-label{font-size:13px;font-weight:600;color:var(--text-dim)}
+#dr-kv .drk-r-val{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+#dr-kv .drk-r-sub{font-size:12px;color:var(--text-faint);margin-top:2px}
+#dr-kv .drk-tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+#dr-kv .drk-tbl-wrap+.drk-tbl-wrap{margin-top:4px}
+#dr-kv table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+#dr-kv th,#dr-kv td{padding:10px 12px;border-bottom:1px solid var(--line-soft);text-align:right;white-space:nowrap}
+#dr-kv th:first-child,#dr-kv td:first-child{text-align:left;white-space:normal}
+#dr-kv thead th{background:var(--bg-raised);font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-faint)}
+#dr-kv td small{color:var(--text-faint);font-size:11.5px}
+#dr-kv tr.drk-sum td{font-weight:800;background:var(--new-bg);border-bottom:none}
+#dr-kv tr:last-child td{border-bottom:none}
+#dr-kv tr.drk-frei td{color:var(--good)}
+#dr-kv .drk-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;background:var(--good-bg);color:var(--good);margin-left:4px}
+#dr-kv .drk-bar-label-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:600;color:var(--text-dim);margin-bottom:6px}
+#dr-kv .drk-bar-label-row span:last-child{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+#dr-kv .drk-bar-track{height:30px;background:var(--bg-raised);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+#dr-kv .drk-bar-fill{height:100%;border-radius:999px;transition:width .7s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;padding-left:12px}
+#dr-kv .drk-bar-fill span{font-size:12px;font-weight:800;white-space:nowrap}
+#dr-kv .drk-bar-kvdr{background:var(--yellow)}#dr-kv .drk-bar-kvdr span{color:#000}
+#dr-kv .drk-bar-frei{background:var(--text)}#dr-kv .drk-bar-frei span{color:#fff}
+#dr-kv .drk-notes{display:flex;flex-direction:column;gap:10px;list-style:none}
+#dr-kv .drk-sticky{position:sticky;bottom:12px;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--yellow);color:#000;border:2px solid var(--yellow-deep);border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 6px 20px rgba(0,0,0,.18);margin-top:8px}
+#dr-kv .drk-sticky .drk-s-l{font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+#dr-kv .drk-sticky .drk-s-v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+#dr-kv .drk-sticky a{background:#000;color:var(--yellow);font-size:13px;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 16px;white-space:nowrap}
+#dr-kv footer{border-top:1px solid var(--line);padding-block:32px 40px}
+#dr-kv footer .drk-foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+#dr-kv footer .drk-claim{color:var(--text-dim);font-size:14px;max-width:44ch;margin-top:10px}
+#dr-kv .drk-footer-note{font-size:12px;color:var(--text-faint);border-top:1px solid var(--line);padding-top:18px;margin-top:24px;line-height:1.6;max-width:80ch}
+#dr-kv .drk-footer-note strong{color:var(--text-dim)}
+#dr-kv [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#dr-kv .drk-bar-fill{transition:none}}
+@media print{#dr-kv .drk-sum-banner,#dr-kv .drk-bar-fill,#dr-kv .drk-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}#dr-kv header.drk-site{position:static}#dr-kv .drk-card{break-inside:avoid}#dr-kv button,#dr-kv .drk-sticky,#dr-kv .drk-chips,#dr-kv .drk-cta-row{display:none!important}}
+
+#dr-kv .drk-site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+#dr-kv .drk-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+#dr-kv .drk-logo-img{height:44px;width:auto;display:block}
+#dr-kv .drk-nav-tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
+#dr-kv .drk-foot-logo{height:40px;width:auto;display:block;margin-bottom:6px}
+</style>
+<style>#dr-kv h1,#dr-kv h2,#dr-kv h3{font-family:Manrope,Arial,Verdana,sans-serif}</style>
+<link rel="stylesheet" href="schriften.css">
+<style id="dr-chrome">
+/* Einheitliche Kopf- und Fußzeile (Navigation wie Startseite) */
+.dr-dd{position:relative}
+.dr-dd-btn::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px !important}
+.dr-dd-menu{display:none;position:absolute;top:100%;left:-14px;min-width:290px;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:16px;box-shadow:0 8px 28px rgba(10,10,10,.10);padding:8px;z-index:60;flex-direction:column;gap:2px}
+.dr-dd:hover .dr-dd-menu,.dr-dd:focus-within .dr-dd-menu{display:flex}
+.dr-dd-menu a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:15px;color:#0A0A0A}
+.dr-dd-menu a span{font-size:13px;color:#52525B;font-weight:400}
+.dr-dd-menu a:hover,.dr-dd-menu a:focus-visible{background:#D5F3EF;color:#0A0A0A}
+.dr-dd-label{display:block;padding:12px 14px 4px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F766E}
+.dr-dd-menu a.dr-dd-sub{padding-left:26px}
+header.dr-site-header nav>a,header.dr-site-header .dr-dd-btn{color:#0A0A0A}
+header.dr-site-header nav>a:hover,header.dr-site-header .dr-dd-btn:hover{color:#0F766E}
+footer.dr-site-footer a:hover{color:#14B8A6 !important}
+header.dr-site-header,footer.dr-site-footer{font-family:Raleway,Arial,Verdana,sans-serif;text-align:left}
+footer.dr-site-footer p{max-width:none}
+#dr-kv .dr-dd-menu{padding:8px}#dr-kv .dr-dd-menu a{padding:10px 14px}#dr-kv .dr-dd-menu a.dr-dd-sub{padding-left:26px}#dr-kv .dr-dd-label{padding:12px 14px 4px}#dr-kv .dr-dd-btn::after{margin-left:8px}
+</style>
+</head>
+<body>
+<div id="dr-kv">
+<header class="dr-site-header" style="background: #FFFFFF; border-bottom: 1px solid #E4E4E7"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" aria-label="digitalrente Startseite" style="display: inline-flex; align-items: center; text-decoration: none"><svg aria-hidden="true" viewBox="490 492 4000 588" width="272" height="40" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#0A0A0A"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#0A0A0A"/></svg></a>
+<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-size: 16px; font-weight: 500">
+<!-- Menüpunkt „bAVdigital“ entfernt (wie index_Stefan, 30.11.2026) – Inhalt steht unter Leistungen → Digitale bAV -->
+<div class="dr-dd"><a href="index.html#loesungen" class="dr-dd-btn" aria-haspopup="true" style="text-decoration: none; padding: 12px 0">Leistungen</a>
+<div class="dr-dd-menu" role="menu">
+<a role="menuitem" href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html"><strong>Digitale bAV</strong><span>DR.bav.portal · DR.connect · DR.concept</span></a>
+<a role="menuitem" href="digitalrente-bkv_aktuell.html"><strong>Betriebliche Krankenversicherung</strong><span>DR.protect</span></a>
+<a role="menuitem" href="index.html#loesungen"><strong>Betriebliche Arbeitskraftabsicherung</strong><span>DR.protect</span></a>
+</div></div>
+<a href="index.html#ueber-uns" style="text-decoration: none; padding: 12px 0">Über uns</a>
+<div class="dr-dd"><a href="digitalrente-wissen-beitraege_aktuell.html" class="dr-dd-btn" aria-haspopup="true" style="text-decoration: none; padding: 12px 0">Wissen</a>
+<div class="dr-dd-menu" role="menu">
+<a role="menuitem" href="digitalrente-wissen-beitraege_aktuell.html"><strong>Beiträge</strong><span>Fachartikel rund um die bAV</span></a>
+<a role="menuitem" href="digitalrente-wissen-glossar_aktuell.html"><strong>Glossar</strong><span>Begriffe der betrieblichen Vorsorge</span></a>
+<!-- Downloads: Seite /wissen/downloads/ fehlt noch – Link wieder einfügen, sobald vorhanden -->
+<a role="menuitem" href="index.html#faq"><strong>FAQ</strong><span>Häufige Fragen zur bAV</span></a>
+<span class="dr-dd-label">Rechner</span>
+<a role="menuitem" class="dr-dd-sub" href="index.html#check"><strong>bAV-Check</strong><span>Wie fit ist Ihre bAV?</span></a>
+<a role="menuitem" class="dr-dd-sub" href="vorsorgekompass-rechner.html"><strong>Vorsorgekompass</strong><span>Altersvorsorge-Strategie berechnen</span></a>
+<a role="menuitem" class="dr-dd-sub" href="kv-beitragsrechner.html" aria-current="page"><strong>KV-Beitragsrechner</strong><span>Kranken- &amp; Pflegeversicherung im Ruhestand</span></a>
+<a role="menuitem" class="dr-dd-sub" href="digitalrente-altersvorsorgedepot-2027_aktuell.html#rechner"><strong>Altersvorsorgedepot 2027</strong><span>Riester vs. Altersvorsorgedepot</span></a>
+<a role="menuitem" class="dr-dd-sub" href="av-depot-rechner-2027.html"><strong>AV-Depot-Rechner 2027</strong><span>Förderung, Depot und Rente berechnen</span></a>
+</div></div>
+</nav></div></header>
+
+
+<section class="drk-hero drk-wrap">
+    <span class="drk-eyebrow">● Rechengrößen 2026</span>
+    <h1>Was kostet die <em>Krankenkasse</em> im Ruhestand?</h1>
+    <p class="drk-lead">Berechnen Sie Ihre Beiträge zur gesetzlichen Kranken- und Pflegeversicherung – als Pflichtmitglied in der KVdR oder als freiwillig Versicherter, mit allen Renten, Kapitalauszahlungen und weiteren Einnahmen.</p>
+    <div class="drk-cta-row"><a href="#drk-start" class="drk-btn drk-primary">Beitrag berechnen →</a><a href="#drk-ergebnis" class="drk-btn">Zum Ergebnis</a></div>
+    <div class="drk-stats">
+      <div><div class="drk-num">5.812,50 €</div><div class="drk-lbl">Beitragsbemessungsgrenze pro Monat</div></div>
+      <div><div class="drk-num">197,75 €</div><div class="drk-lbl">Freibetrag auf Betriebsrenten (KVdR)</div></div>
+      <div><div class="drk-num">2,9 %</div><div class="drk-lbl">durchschnittlicher Zusatzbeitrag</div></div>
+    </div>
+  </section>
+
+  <div class="drk-wrap drk-container" id="drk-start">
+  <div id="drk-f">
+
+    <div class="drk-card">
+      <div class="drk-card-header"><span class="drk-dot">1</span><h2>Versicherungsstatus</h2></div>
+      <div class="drk-card-body">
+        <div class="drk-toggle-group" role="radiogroup" aria-label="Versicherungsstatus">
+          <label><input type="radio" name="status" id="drk-st-kvdr" value="kvdr" checked><span>KVdR – pflichtversichert</span></label>
+          <label><input type="radio" name="status" id="drk-st-frei" value="frei"><span>Freiwillig versichert</span></label>
+        </div>
+        <div class="drk-calc-info" id="drk-st-info"></div>
+      </div>
+    </div>
+
+    <div class="drk-card">
+      <div class="drk-card-header"><span class="drk-dot">2</span><h2>Persönliche Angaben</h2></div>
+      <div class="drk-card-body">
+        <div class="drk-input-grid drk-three">
+          <div class="drk-field"><label for="drk-fam">Familienstand</label>
+            <select id="drk-fam"><option value="ledig">ledig</option><option value="verh">verheiratet / eingetr. LP</option><option value="verw">verwitwet</option><option value="gesch">geschieden</option><option value="getr">verheiratet, getrennt lebend</option></select></div>
+          <div class="drk-field"><label for="drk-stkl">Steuerklasse</label>
+            <select id="drk-stkl"><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>VI</option><option value="-">keine Angabe</option></select>
+            <span class="drk-hint">ohne Einfluss auf KV/PV</span></div>
+          <div class="drk-field" style="grid-column:1/-1"><label for="drk-kname">Name (optional, nur für das PDF)</label>
+            <input type="text" id="drk-kname" placeholder="z. B. Max Mustermann"></div>
+          <div class="drk-field"><label for="drk-gj">Geburtsjahr</label>
+            <div class="drk-input-wrap"><input type="number" id="drk-gj" min="1920" max="2010" step="1" value="1959"></div></div>
+          <div class="drk-field"><label for="drk-kids">Kinder insgesamt</label>
+            <div class="drk-input-wrap"><input type="number" id="drk-kids" min="0" max="20" step="1" value="2"><span class="drk-unit">Kd.</span></div>
+            <span class="drk-hint">inkl. Kinder über 25</span></div>
+          <div class="drk-field"><label for="drk-kids25">davon unter 25 Jahre</label>
+            <div class="drk-input-wrap"><input type="number" id="drk-kids25" min="0" max="20" step="1" value="0"><span class="drk-unit">Kd.</span></div>
+            <span class="drk-hint">senken den PV-Satz</span></div>
+          <div class="drk-field"><label for="drk-zb">Zusatzbeitrag Kasse</label>
+            <div class="drk-input-wrap"><input type="number" id="drk-zb" min="0" max="10" step="0.01" value="2.9"><span class="drk-unit">%</span></div>
+            <span class="drk-hint">Ø 2026: 2,9 %</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drk-card">
+      <div class="drk-card-header"><span class="drk-dot">3</span><h2>Ehegatte / Lebenspartner</h2></div>
+      <div class="drk-card-body">
+        <div class="drk-calc-info" id="drk-ehe-sub"></div>
+        <div class="drk-input-grid" id="drk-ehe-fields">
+          <div class="drk-field"><label for="drk-eheKV">Ehegatte versichert in</label>
+            <select id="drk-eheKV"><option value="gkv">GKV (gesetzlich)</option><option value="pkv">PKV / Beihilfe</option></select></div>
+          <div class="drk-field"><label for="drk-eheEink">Einnahmen Ehegatte (mtl.)</label>
+            <div class="drk-input-wrap"><input type="number" id="drk-eheEink" min="0" step="0.01" value="0"><span class="drk-unit">€</span></div>
+            <span class="drk-hint">brutto, alle Einnahmearten</span></div>
+          <div class="drk-field"><label for="drk-eheKiFam">Gem. Kinder familienversichert</label>
+            <div class="drk-input-wrap"><input type="number" id="drk-eheKiFam" min="0" step="1" value="0"><span class="drk-unit">Kd.</span></div>
+            <span class="drk-hint">Abzug je 1/5 Bezugsgröße</span></div>
+          <div class="drk-field"><label for="drk-eheKiPkv">Gem. Kinder nicht familienvers.</label>
+            <div class="drk-input-wrap"><input type="number" id="drk-eheKiPkv" min="0" step="1" value="0"><span class="drk-unit">Kd.</span></div>
+            <span class="drk-hint">unterhaltsberechtigt, Abzug je 1/3</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drk-card">
+      <div class="drk-card-header"><span class="drk-dot">4</span><h2>Renten &amp; weitere Einnahmen</h2></div>
+      <div class="drk-card-body">
+        <span class="drk-lbl">Einnahme hinzufügen</span>
+        <div class="drk-chips" id="drk-chips"></div>
+        <div class="drk-rows" id="drk-rows"></div>
+        <div class="drk-btn-row">
+          <button type="button" class="drk-btn" id="drk-b-ex">Beispiel laden</button>
+          <button type="button" class="drk-btn" id="drk-b-clr">Alle Einnahmen entfernen</button>
+        </div>
+        <details>
+          <summary>Rechengrößen anpassen (Stand 2026)</summary>
+          <div class="drk-input-grid drk-three">
+            <div class="drk-field"><label for="drk-c-bbg">BBG KV/PV (mtl.)</label><div class="drk-input-wrap"><input type="number" id="drk-c-bbg" step="0.01" value="5812.50"><span class="drk-unit">€</span></div></div>
+            <div class="drk-field"><label for="drk-c-bez">Bezugsgröße (mtl.)</label><div class="drk-input-wrap"><input type="number" id="drk-c-bez" step="0.01" value="3955"><span class="drk-unit">€</span></div><span class="drk-hint" id="drk-c-mbg-h"></span></div>
+            <div class="drk-field"><label for="drk-c-fb">Freibetrag / Freigrenze</label><div class="drk-input-wrap"><input type="number" id="drk-c-fb" step="0.01" value="197.75"><span class="drk-unit">€</span></div><span class="drk-hint">§ 226 Abs. 2 SGB V</span></div>
+            <div class="drk-field"><label for="drk-c-gen">Allg. Beitragssatz</label><div class="drk-input-wrap"><input type="number" id="drk-c-gen" step="0.01" value="14.6"><span class="drk-unit">%</span></div></div>
+            <div class="drk-field"><label for="drk-c-erm">Ermäßigter Satz</label><div class="drk-input-wrap"><input type="number" id="drk-c-erm" step="0.01" value="14.0"><span class="drk-unit">%</span></div></div>
+            <div class="drk-field"><label for="drk-c-pv">PV-Beitragssatz</label><div class="drk-input-wrap"><input type="number" id="drk-c-pv" step="0.01" value="3.6"><span class="drk-unit">%</span></div></div>
+            <div class="drk-field"><label for="drk-c-pvk">PV-Kinderlosenzuschlag</label><div class="drk-input-wrap"><input type="number" id="drk-c-pvk" step="0.01" value="0.6"><span class="drk-unit">%</span></div></div>
+            <div class="drk-field"><label for="drk-c-pva">PV-Abschlag je Kind</label><div class="drk-input-wrap"><input type="number" id="drk-c-pva" step="0.01" value="0.25"><span class="drk-unit">%</span></div><span class="drk-hint">ab dem 2. Kind unter 25</span></div>
+            <div class="drk-field"><label for="drk-c-wkz">WK-Pauschale Zinsen</label><div class="drk-input-wrap"><input type="number" id="drk-c-wkz" step="1" value="51"><span class="drk-unit">€/J.</span></div><span class="drk-hint">kein Sparer-Pauschbetrag</span></div>
+            <div class="drk-field"><label for="drk-c-pkap">Kapital priv. Vers. (freiw.)</label><select id="drk-c-pkap"><option value="120">1/120 über 10 Jahre</option><option value="12">1/12 über 12 Monate</option></select><span class="drk-hint">Praxis der Kasse prüfen</span></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="drk-sticky" id="drk-sticky"><div><div class="drk-s-l">Monatsbeitrag KV + PV</div><div class="drk-s-v" id="drk-s-val">–</div></div><a href="#drk-ergebnis">Zum Ergebnis ↓</a></div>
+
+  <div id="drk-ergebnis">
+    <div class="drk-divider"><div class="drk-kicker">Ihr Ergebnis</div><h2>So setzt sich Ihr Beitrag zusammen</h2></div>
+    <div class="drk-sum-banner">
+      <div><div class="drk-gb-label">Ihr monatlicher Eigenanteil KV + PV</div><div class="drk-gb-val" id="drk-r-total">–</div><div class="drk-gb-sub" id="drk-r-year"></div></div>
+      <div class="drk-gb-right"><div class="drk-gb-label">pro Jahr</div><div class="drk-gb-val2" id="drk-r-yearval">–</div></div>
+    </div>
+    <div class="drk-results-grid">
+      <div class="drk-result-item"><div class="drk-r-label">Krankenversicherung</div><div class="drk-r-val" id="drk-r-kv">–</div><div class="drk-r-sub">Ihr Anteil inkl. Zusatzbeitrag</div></div>
+      <div class="drk-result-item"><div class="drk-r-label">Pflegeversicherung</div><div class="drk-r-val" id="drk-r-pv">–</div><div class="drk-r-sub" id="drk-r-pv-sub"></div></div>
+      <div class="drk-result-item"><div class="drk-r-label" id="drk-r-drv-l">Anteil Rentenversicherung</div><div class="drk-r-val" id="drk-r-drv">–</div><div class="drk-r-sub" id="drk-r-drv-sub"></div></div>
+    </div>
+
+    <div class="drk-card">
+      <div class="drk-card-header"><span class="drk-dot">€</span><h2>Berechnung je Einnahmeart (€ monatlich)</h2></div>
+      <div class="drk-card-body"><div class="drk-tbl-wrap"><table id="drk-r-tbl"></table></div><div class="drk-tbl-wrap"><table id="drk-r-rates"></table></div></div>
+    </div>
+
+    <div class="drk-card">
+      <div class="drk-card-header"><span class="drk-dot">⇄</span><h2>Vergleich: KVdR oder freiwillig?</h2></div>
+      <div class="drk-card-body"><div id="drk-r-cmp"></div><div class="drk-calc-info" id="drk-r-cmp-t"></div></div>
+    </div>
+
+    <div class="drk-card">
+      <div class="drk-card-header"><span class="drk-dot">i</span><h2>Hinweise zu Ihrer Berechnung</h2></div>
+      <div class="drk-card-body"><ul class="drk-notes" id="drk-r-notes"></ul></div>
+    </div>
+
+    <div class="drk-btn-row" style="justify-content:center;margin-bottom:18px"><button type="button" class="drk-btn drk-primary" id="drk-b-pdf">Ergebnis als PDF herunterladen</button><button type="button" class="drk-btn" id="drk-b-print">Drucken</button></div>
+
+  </div>
+  </div>
+  <div><div class="drk-wrap">
+    <div class="drk-foot-grid">
+      <div><a href="index.html" aria-label="digitalrente Startseite" style="display:inline-flex;margin-bottom:6px"><svg aria-hidden="true" viewBox="490 492 4000 588" width="211" height="31" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#0A0A0A"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#0A0A0A"/></svg></a>
+      <p class="drk-claim">Unabhängige Beratung rund um Altersvorsorge, bAV und Krankenversicherung im Ruhestand.</p></div>
+      <a href="#drk-start" class="drk-btn drk-primary">Neu berechnen</a>
+    </div>
+    <p class="drk-footer-note"><strong>Hinweis:</strong> Unverbindliche Modellrechnung nach SGB V, SGB XI und den Beitragsverfahrensgrundsätzen Selbstzahler des GKV-Spitzenverbands (u. a. §§ 226, 229, 237, 238, 238a, 240, 247, 248 SGB V, § 55 SGB XI, § 106 SGB VI). Maßgeblich ist allein der Beitragsbescheid Ihrer Krankenkasse. <strong>Rechengrößen 2026:</strong> BBG 5.812,50 €, Bezugsgröße 3.955 €, Freibetrag Versorgungsbezüge 197,75 €, Ø-Zusatzbeitrag 2,9 %, PV 3,6 %.</p>
+  </div></div>
+<footer class="dr-site-footer" style="background: #0A0A0A; color: #FFFFFF; padding-top: 64px; padding-bottom: 40px"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span role="img" aria-label="digitalrente" style="display: inline-flex; align-items: center"><svg aria-hidden="true" viewBox="490 492 4000 588" width="231" height="34" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#FFFFFF"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#FFFFFF"/></svg></span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D4D4D8">Brucknerallee 39<br>41236 Mönchengladbach<br><a href="tel:+4921663102507" style="color: inherit; text-decoration: none">02166-310 2507</a><br><a href="mailto:hallo@digitalrente.net" style="color: inherit; text-decoration: none">hallo@digitalrente.net</a></p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Leistungen</p><a href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Digitale bAV (DR.bav.portal)</a><a href="digitalrente-bkv_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Krankenversicherung</a><a href="index.html#loesungen" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Arbeitskraftabsicherung</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Rechner</p><a href="index.html#check" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">bAV-Check</a><a href="vorsorgekompass-rechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Vorsorgekompass</a><a href="kv-beitragsrechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">KV-Beitragsrechner</a><a href="digitalrente-altersvorsorgedepot-2027_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Altersvorsorgedepot 2027</a><a href="av-depot-rechner-2027.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">AV-Depot-Rechner 2027</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Wissen</p><a href="digitalrente-wissen-beitraege_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Beiträge</a><a href="digitalrente-wissen-glossar_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Glossar</a><!-- Downloads: Seite fehlt noch --><a href="index.html#faq" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">FAQ</a><!-- Faire Betriebsrente: Seite fehlt noch --><a href="index.html#ueber-uns" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Über uns</a></div>
+</div>
+<div class="dr-partner" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding-top: 24px; padding-bottom: 28px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A1A1AA">Mitglied &amp; Partner</span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/gwoe-mitgliedsunternehmen.png" alt="Gemeinwohl-Ökonomie – Mitgliedsunternehmen" width="122" height="60" loading="lazy" style="display: block; height: 60px; width: auto"></span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/partner-mehrwert.png" alt="Partner der MehrWert GmbH für Finanzberatung und Vermittlung" width="190" height="42" loading="lazy" style="display: block; height: 42px; width: auto"></span></div>
+<div style="border-top: 1px solid #27272A; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #A1A1AA"><span>© 2026 digitalrente.net</span><span style="display: flex; gap: 24px"><a href="index.html#impressum" style="color: #A1A1AA">Impressum</a><a href="datenschutz.html" style="color: #A1A1AA">Datenschutz</a><a href="erstinformation.html" style="color: #A1A1AA">Erstinformation</a></span></div>
+</div></footer>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById('drk-'+id);
+const eur=v=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(v||0);
+const num=v=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v||0);
+const pct=v=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3}).format(v)+' %';
+const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=id=>{const n=parseFloat($(id).value);return isFinite(n)?n:0};
+
+/* Einnahmearten
+   cat: rente | vb (Versorgungsbezug) | bav (Versorgungsbezug mit KV-Freibetrag) | ae (Arbeitseinkommen) | priv | miete | zins | sonst */
+const TYPES={
+  grv:{label:'Gesetzliche Rente',hint:'DRV, Knappschaft – Alters-, EM-, Witwenrente',cat:'rente',modes:['m']},
+  vw:{label:'Versorgungswerk',hint:'Berufsständische Versorgung (Ärzte, Anwälte, Architekten …)',cat:'vb',modes:['m','k']},
+  bav:{label:'Betriebsrente (bAV)',hint:'Direktversicherung, Pensionskasse, Pensionsfonds, Direktzusage, U-Kasse',cat:'bav',modes:['m','k'],free:true},
+  zvk:{label:'Zusatzversorgung ÖD',hint:'VBL, ZVK, kirchliche Zusatzversorgung',cat:'bav',modes:['m','k'],free:true},
+  pen:{label:'Beamtenpension',hint:'Versorgungsbezüge nach Beamtenrecht',cat:'vb',modes:['m']},
+  lak:{label:'Landwirtschaftl. Alterskasse',hint:'Rente nach dem ALG',cat:'vb',modes:['m']},
+  prv:{label:'Private Rentenversicherung',hint:'inkl. Rürup/Basisrente, privater Riester-Vertrag',cat:'priv',modes:['m','k']},
+  klv:{label:'Kapitallebensversicherung',hint:'private Kapital-LV (Ablaufleistung)',cat:'priv',modes:['k','m']},
+  mie:{label:'Mieteinnahmen',hint:'Vermietung & Verpachtung',cat:'miete',modes:['j','m']},
+  zin:{label:'Kapitalerträge',hint:'Zinsen, Dividenden, Ausschüttungen, Veräußerungsgewinne',cat:'zins',modes:['j','m']},
+  ae:{label:'Selbständige Tätigkeit',hint:'Arbeitseinkommen (Gewinn lt. Steuerbescheid)',cat:'ae',modes:['j','m']},
+  son:{label:'Sonstige Einnahmen',hint:'z. B. Unterhalt, ausländische Renten, Leibrenten aus Verkauf',cat:'sonst',modes:['m','j','e']}
+};
+const MODES={m:'laufend monatlich',k:'Kapitalauszahlung (einmalig)',j:'jährlich (Jahresbetrag)',e:'einmalige Einnahme'};
+const CATNAME={rente:'Gesetzliche Rente',vb:'Versorgungsbezüge',bav:'Betriebsrenten (bAV)',ae:'Arbeitseinkommen',priv:'Private Renten / LV',miete:'Mieteinnahmen',zins:'Kapitalerträge',sonst:'Sonstige Einnahmen',ehe:'Anteil Ehegatteneinkommen',min:'Auffüllung Mindestbemessung'};
+
+let rows=[];let uid=0;let LAST=null;
+const DR_LOGO='data:image/png;base64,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';
+
+function chips(){
+  $('chips').innerHTML=Object.entries(TYPES).map(([k,t])=>`<button type="button" class="drk-chip" data-add="${k}">+ ${t.label}</button>`).join('');
+}
+function addRow(type,data){
+  const t=TYPES[type];
+  rows.push(Object.assign({id:++uid,type,name:'',mode:t.modes[0],amt:0,wk:0,free:0,date:''},data||{}));
+  render();
+}
+function fld(label,inner,hint){return `<div class="drk-field"><label>${label}</label>${inner}${hint?`<span class="drk-hint">${hint}</span>`:''}</div>`;}
+function numIn(k,v,unit,attrs){return `<div class="drk-input-wrap"><input type="number" data-k="${k}" value="${v}" ${attrs||'min="0" step="0.01"'}>${unit?`<span class="drk-unit">${unit}</span>`:''}</div>`;}
+function rowHTML(r){
+  const t=TYPES[r.type];
+  const modeSel=fld('Zahlungsweise',`<select data-k="mode">${t.modes.map(m=>`<option value="${m}" ${m===r.mode?'selected':''}>${MODES[m]}</option>`).join('')}</select>`);
+  const amtLbl=r.mode==='m'?'Betrag brutto (mtl.)':r.mode==='j'?(t.cat==='miete'?'Mieteinnahmen (jährl.)':t.cat==='ae'?'Gewinn (jährl.)':'Betrag (jährl.)'):r.mode==='k'?'Auszahlungsbetrag':'Betrag einmalig';
+  let extra='';
+  if(r.mode!=='m'&&t.cat==='miete') extra+=fld('Werbungskosten (jährl.)',numIn('wk',r.wk,'€'),'inkl. AfA, Zinsen, Instandhaltung');
+  if(r.mode!=='m'&&t.cat==='zins') extra+=fld('Werbungskosten (jährl.)',numIn('wk',r.wk,'€'),'mind. Pauschale wird angesetzt');
+  if(t.free) extra+=fld('Beitragsfreier Anteil',numIn('free',r.free,'%','min="0" max="100" step="0.1"'),'privat fortgeführt / Riester-bAV');
+  if(r.mode==='k') extra+=fld('Auszahlung im Monat',`<input type="month" data-k="date" value="${esc(r.date)}">`,'für Laufzeit 1/120 bzw. 1/12');
+  return `<div class="drk-row" data-id="${r.id}">
+    <div class="drk-row-head"><div><div class="drk-t">${t.label}</div><div class="drk-h">${t.hint}</div></div><button type="button" class="drk-x" data-del="${r.id}" aria-label="${t.label} entfernen">Entfernen</button></div>
+    <div class="drk-input-grid">
+      ${fld('Bezeichnung',`<input type="text" data-k="name" value="${esc(r.name)}" placeholder="z. B. Vertrag, Anbieter">`)}
+      ${modeSel}
+      ${fld(amtLbl,numIn('amt',r.amt,'€'))}
+      ${extra}
+    </div></div>`;
+}
+function render(){
+  $('rows').innerHTML=rows.length?rows.map(rowHTML).join(''):'<div class="drk-empty">Noch keine Einnahmen erfasst. Wählen Sie oben eine Einnahmeart aus.</div>';
+  calc();
+}
+
+/* ---------- Rechenkern ---------- */
+function cfg(){
+  const bez=val('c-bez');
+  return {bbg:val('c-bbg'),bez,fb:val('c-fb'),gen:val('c-gen'),erm:val('c-erm'),pv:val('c-pv'),pvk:val('c-pvk'),pva:val('c-pva'),
+    wkz:val('c-wkz'),pkap:parseInt($('c-pkap').value,10)||120,mbg:bez/3,zb:val('zb')};
+}
+function monthsBetween(ym,now){const [y,m]=ym.split('-').map(Number);return (now.getFullYear()-y)*12+(now.getMonth()+1-m);}
+function addMonths(ym,n){const [y,m]=ym.split('-').map(Number);const d=new Date(y,m-1+n,1);return String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();}
+
+/* Monatlicher beitragsrelevanter Wert einer Einnahme, abhängig vom Status */
+function monthly(r,status,c,notes){
+  const t=TYPES[r.type];const a=Math.max(0,+r.amt||0);let m=0;
+  if(r.mode==='m') m=a;
+  else if(r.mode==='j'){
+    if(t.cat==='miete') m=Math.max(0,a-(+r.wk||0))/12;
+    else if(t.cat==='zins') m=Math.max(0,a-Math.max(c.wkz,+r.wk||0))/12;
+    else m=a/12;
+  }
+  else if(r.mode==='e') m=a/12;
+  else if(r.mode==='k'){
+    const div=(t.cat==='priv'&&status==='frei')?c.pkap:120;
+    m=a/div;
+    if(a>0&&notes){
+      let s=`${t.label}${r.name?' „'+esc(r.name)+'“':''}: Kapital ${eur(a)} → ${eur(m)} monatlich für ${div} Monate`;
+      if(r.date){
+        const end=addMonths(r.date,div-1);const past=monthsBetween(r.date,new Date());
+        s+=` (${r.date.split('-').reverse().join('/')} bis ${end})`;
+        if(past>=div){m=0;s+=' – Zeitraum abgelaufen, nicht mehr beitragspflichtig';}
+      }
+      if(t.cat==='priv'&&status==='kvdr') s=`${t.label}: Kapitalauszahlung ${eur(a)} ist in der KVdR beitragsfrei`;
+      notes.push({c:'i',t:s+'.'});
+    }
+  }
+  if(t.free&&r.free>0) m=m*(1-Math.min(100,r.free)/100);
+  return m;
+}
+
+function pvRate(c){
+  const kids=Math.max(0,val('kids')),k25=Math.min(Math.max(0,val('kids25')),kids||Infinity),gj=val('gj');
+  let rate=c.pv,parts=[['Grundsatz',c.pv]];
+  if(kids===0&&!(gj&&gj<1940)){rate+=c.pvk;parts.push(['Kinderlosenzuschlag',c.pvk]);}
+  if(kids>0&&k25>=2){const ab=c.pva*(Math.min(k25,5)-1);rate-=ab;parts.push([`Abschlag ${Math.min(k25,5)} Kinder < 25`,-ab]);}
+  return {rate,parts,kids,k25,gj};
+}
+
+/* Kappung an der BBG in vorgegebener Reihenfolge */
+function capOrder(list,bbg){let left=bbg;return list.map(([k,v])=>{const x=Math.max(0,Math.min(v,left));left-=x;return [k,x,v];});}
+
+function compute(status,withNotes){
+  const c=cfg();const notes=withNotes?[]:null;
+  const sum={rente:0,vb:0,bav:0,ae:0,priv:0,miete:0,zins:0,sonst:0};
+  rows.forEach(r=>{sum[TYPES[r.type].cat]+=monthly(r,status,c,notes);});
+  const pv=pvRate(c);const zb=c.zb;
+  const lines=[];// {k,base,rate,kv,drv,pvb,frei}
+  let kvTot=0,drvTot=0,pvBase=0;
+
+  if(status==='kvdr'){
+    const vbae=sum.vb+sum.bav+sum.ae;
+    let kvBav=sum.bav,kvVb=sum.vb,kvAe=sum.ae,pvVb=sum.vb+sum.bav,pvAe=sum.ae;
+    if(vbae>0&&vbae<=c.fb){
+      kvBav=kvVb=kvAe=pvVb=pvAe=0;
+      notes&&notes.push({c:'ok',t:`Versorgungsbezüge und Arbeitseinkommen (${eur(vbae)}) liegen unter der Freigrenze von ${eur(c.fb)} – beitragsfrei in KV und PV.`});
+    } else if(sum.bav>0){
+      kvBav=Math.max(0,sum.bav-c.fb);
+      notes&&notes.push({c:'ok',t:`Freibetrag ${eur(c.fb)} auf Betriebsrenten abgezogen (nur KV, einmalig für alle bAV-Leistungen zusammen). In der PV gilt nur die Freigrenze – dort ist der volle Betrag beitragspflichtig.`});
+    }
+    if(sum.vb>0&&vbae>c.fb) notes&&notes.push({c:'i',t:'Versorgungswerk, Pension und Alterskasse: kein Freibetrag, nur Freigrenze. Über der Freigrenze ist der volle Betrag beitragspflichtig.'});
+    const capKV=capOrder([['rente',sum.rente],['bav',kvBav],['vb',kvVb],['ae',kvAe]],c.bbg);
+    const capPV=capOrder([['rente',sum.rente],['vb',pvVb],['ae',pvAe]],c.bbg);
+    pvBase=capPV.reduce((s,x)=>s+x[1],0);
+    const pvOf={rente:capPV[0][1],vbx:capPV[1][1],ae:capPV[2][1]};
+    capKV.forEach(([k,b,orig])=>{
+      if(orig<=0&&sum[k]<=0) return;
+      let rate,kv,drv=0;
+      if(k==='rente'){rate=c.gen+zb;kv=b*rate/100;drv=kv/2;}
+      else if(k==='ae'){rate=c.erm+zb;kv=b*rate/100;}
+      else {rate=c.gen+zb;kv=b*rate/100;}
+      kvTot+=kv;drvTot+=drv;
+      lines.push({k,gross:sum[k],base:b,rate,kv,drv});
+    });
+    // PV je Zeile verteilen
+    lines.forEach(l=>{
+      if(l.k==='rente') l.pvb=pvOf.rente;
+      else if(l.k==='ae') l.pvb=pvOf.ae;
+      else{const tot=sum.vb+sum.bav;l.pvb=tot>0?pvOf.vbx*(sum[l.k]/tot):0;}
+    });
+    ['priv','miete','zins','sonst'].forEach(k=>{if(sum[k]>0) lines.push({k,gross:sum[k],base:0,rate:0,kv:0,drv:0,pvb:0,frei:true});});
+    if(notes&&(sum.priv+sum.miete+sum.zins+sum.sonst)>0) notes.push({c:'ok',t:`In der KVdR beitragsfrei: private Renten und Lebensversicherungen, Mieten, Zinsen und sonstige Einnahmen (${eur(sum.priv+sum.miete+sum.zins+sum.sonst)} monatlich).`});
+    if(notes&&sum.rente>0) notes.push({c:'i',t:'Gesetzliche Rente: Die Rentenversicherung trägt die Hälfte des allgemeinen Beitragssatzes und des Zusatzbeitrags und behält Ihren Anteil direkt ein. Den Pflegebeitrag tragen Rentner allein.'});
+    if(notes&&(sum.vb+sum.bav)>0&&vbae>c.fb) notes.push({c:'i',t:'Versorgungsbezüge: voller allgemeiner Beitragssatz plus voller Zusatzbeitrag, allein getragen; die Zahlstelle führt ab.'});
+  } else {
+    // freiwillig
+    const vb=sum.vb+sum.bav;const sonst=sum.priv+sum.miete+sum.zins+sum.sonst;
+    let own=sum.rente+vb+sum.ae+sonst;let ehe=0,minAdd=0;
+    const fam=$('fam').value;
+    if(fam==='verh'&&$('eheKV').value==='pkv'){
+      const e=Math.max(0,val('eheEink'));
+      if(own>=c.bbg/2){notes&&notes.push({c:'i',t:`Ehegatteneinkommen wird nicht angerechnet, weil die eigenen Einnahmen die halbe BBG (${eur(c.bbg/2)}) erreichen.`});}
+      else if(e>0){
+        const abz=val('eheKiFam')*c.bez/5+val('eheKiPkv')*c.bez/3;
+        const eAdj=Math.max(0,Math.min(e,c.bbg)-abz);
+        const half=Math.min((own+eAdj)/2,c.bbg/2);
+        ehe=Math.max(0,half-own);
+        notes&&notes.push({c:ehe>0?'w':'i',t:ehe>0?`Ehegatte nicht gesetzlich versichert: ${eur(ehe)} des Ehegatteneinkommens werden angerechnet (Hälfte der gemeinsamen Einnahmen ${eur(half)}, max. halbe BBG${abz>0?'; Kinderabzug '+eur(abz):''}).`:'Ehegatteneinkommen führt zu keiner Erhöhung, da das eigene Einkommen mindestens die Hälfte der gemeinsamen Einnahmen beträgt.'});
+      }
+    }
+    own+=ehe;
+    if(own<c.mbg){minAdd=c.mbg-own;notes&&notes.push({c:'w',t:`Mindestbemessungsgrundlage ${eur(c.mbg)} (1/3 der Bezugsgröße): Es werden Beiträge auf mindestens diesen Betrag erhoben.`});}
+    const cap=capOrder([['rente',sum.rente],['vbx',vb],['ae',sum.ae],['priv',sum.priv],['miete',sum.miete],['zins',sum.zins],['sonst',sum.sonst],['ehe',ehe],['min',minAdd]],c.bbg);
+    cap.forEach(([k,b,orig])=>{
+      if(orig<=0) return;
+      let rate,kv,drv=0;
+      if(k==='rente'){rate=c.gen+zb;kv=b*rate/100;drv=b*(c.gen/2+zb/2)/100;}
+      else if(k==='vbx'){rate=c.gen+zb;kv=b*rate/100;}
+      else {rate=c.erm+zb;kv=b*rate/100;}
+      kvTot+=kv;drvTot+=drv;pvBase+=b;
+      if(k==='vbx'){
+        ['bav','vb'].forEach(s=>{if(sum[s]>0){const sh=sum[s]/vb;lines.push({k:s,gross:sum[s],base:b*sh,rate,kv:kv*sh,drv:0,pvb:b*sh});}});
+      } else lines.push({k,gross:orig,base:b,rate,kv,drv,pvb:b});
+    });
+    if(notes){
+      if(sum.rente>0) notes.push({c:'w',t:`Gesetzliche Rente: Sie zahlen den vollen Beitrag an die Kasse und erhalten auf Antrag (Formular R 821) einen Zuschuss der Rentenversicherung von ${eur(drvTot)} (${pct(c.gen/2+zb/2)}). Ohne Antrag kein Zuschuss.`});
+      if(vb>0) notes.push({c:'i',t:'Freiwillig Versicherte: kein Freibetrag und keine Freigrenze auf Betriebsrenten und Versorgungsbezüge – voller Betrag zum allgemeinen Beitragssatz.'});
+      if(sonst+ehe+minAdd>0) notes.push({c:'i',t:`Private Renten (voller Zahlbetrag, nicht nur Ertragsanteil), Mieten (nach Werbungskosten), Kapitalerträge (ohne Sparer-Pauschbetrag) und sonstige Einnahmen: ermäßigter Satz ${pct(c.erm)} + Zusatzbeitrag.`});
+      if(sum.miete===0&&rows.some(r=>TYPES[r.type].cat==='miete'&&r.amt>0)) notes.push({c:'i',t:'Mieteinnahmen ergeben nach Werbungskosten keinen Überschuss. Verluste werden nicht mit anderen Einnahmen verrechnet.'});
+    }
+  }
+  const capped=lines.reduce((s,l)=>s+(l.pvb||0),0);
+  const pvTot=pvBase*pv.rate/100;
+  const grossAll=Object.values(sum).reduce((a,b)=>a+b,0);
+  if(notes&&pvBase>=c.bbg-0.005) notes.push({c:'w',t:`Beitragsbemessungsgrenze ${eur(c.bbg)} erreicht – Einnahmen darüber sind beitragsfrei.`});
+  return {status,lines,kvTot,drvTot,pvTot,pvBase,pv,c,sum,notes,grossAll,own:kvTot-drvTot+pvTot};
+}
+
+function calc(){
+  save();
+  const status=$('st-frei').checked?'frei':'kvdr';
+  const R=compute(status,true);const c=R.c;
+  // Ehegatten-Sektion
+  const verh=$('fam').value==='verh';
+  $('ehe-fields').hidden=!verh;
+  $('ehe-sub').textContent=!verh?'Nur bei Verheirateten bzw. eingetragenen Lebenspartnern relevant.':status==='kvdr'?'In der KVdR spielt das Einkommen des Ehegatten keine Rolle. Die Felder wirken nur beim Status „freiwillig versichert“.':'Ist der Ehegatte nicht gesetzlich versichert (PKV, Beihilfe), wird ein Teil seines Einkommens angerechnet – sofern Ihre eigenen Einnahmen unter der halben BBG liegen.';
+
+  $('r-total').textContent=eur(r2(R.own));
+  $('r-year').textContent=status==='kvdr'?'Pflichtversichert in der KVdR':'Freiwillig in der GKV versichert';
+  $('r-yearval').textContent=eur(r2(R.own*12));$('s-val').textContent=eur(r2(R.own));
+  $('r-pv-sub').textContent='Satz '+pct(R.pv.rate)+', allein getragen';
+  $('r-drv-sub').textContent=status==='kvdr'?'trägt die Rentenversicherung':'auf Antrag (Formular R 821)';
+  $('st-info').innerHTML=status==='kvdr'?'<strong>KVdR:</strong> Pflichtversicherung als Rentner. Voraussetzung: 9/10 der zweiten Hälfte des Erwerbslebens gesetzlich versichert (+3 Jahre je Kind). Beitragspflichtig sind nur gesetzliche Rente, Versorgungsbezüge und Arbeitseinkommen.':'<strong>Freiwillig versichert:</strong> Die gesamte wirtschaftliche Leistungsfähigkeit zählt – auch private Renten, Mieten und Zinsen. Es gilt eine Mindestbemessungsgrundlage.';
+  $('r-kv').textContent=eur(r2(R.kvTot-R.drvTot));
+  $('r-pv').textContent=eur(r2(R.pvTot));
+  $('r-drv-l').textContent=status==='kvdr'?'Anteil Rentenversicherung':'Zuschuss Rentenversicherung';
+  $('r-drv').textContent=eur(r2(R.drvTot));
+
+  const rateKV=(R.lines.find(l=>!l.frei)||{}).rate;
+  let h=`<thead><tr><th>Einnahme</th><th>Brutto</th><th>KV-pflichtig</th><th>KV gesamt</th><th>${status==='kvdr'?'davon DRV':'Zuschuss'}</th><th>PV</th></tr></thead><tbody>`;
+  if(!R.lines.length) h+=`<tr><td colspan="6" style="text-align:center;color:var(--muted)">Keine Einnahmen erfasst</td></tr>`;
+  R.lines.forEach(l=>{
+    const pvv=(l.pvb||0)*R.pv.rate/100;
+    h+=`<tr class="${l.frei?'drk-frei':''}"><td>${CATNAME[l.k]}${l.frei?' <span class="drk-tag drk-frei">frei</span>':`<br><small style="color:var(--muted)">${pct(l.rate)}</small>`}</td><td class="drk-n">${num(l.gross)}</td><td class="drk-n">${num(l.base)}</td><td class="drk-n">${num(l.kv)}</td><td class="drk-n">${l.drv?'−'+num(l.drv):'–'}</td><td class="drk-n">${num(pvv)}</td></tr>`;
+  });
+  h+=`<tr class="drk-sum"><td>Summe</td><td class="drk-n">${num(R.lines.reduce((s,l)=>s+l.gross,0))}</td><td class="drk-n">${num(R.lines.reduce((s,l)=>s+l.base,0))}</td><td class="drk-n">${num(R.kvTot)}</td><td class="drk-n">${R.drvTot?'−'+num(R.drvTot):'–'}</td><td class="drk-n">${num(R.pvTot)}</td></tr></tbody>`;
+  $('r-tbl').innerHTML=h;
+
+  let rt=`<tbody><tr><td>KV allgemein + Zusatzbeitrag</td><td class="drk-n">${pct(c.gen)} + ${pct(c.zb)}</td></tr>`;
+  if(status==='frei'||R.sum.ae>0) rt+=`<tr><td>KV ermäßigt + Zusatzbeitrag</td><td class="drk-n">${pct(c.erm)} + ${pct(c.zb)}</td></tr>`;
+  rt+=`<tr><td>PV ${R.pv.parts.map(p=>p[0]+(p[1]<0?' −':' ')+pct(Math.abs(p[1]))).join(', ')}</td><td class="drk-n">${pct(R.pv.rate)}</td></tr>`;
+  rt+=`<tr><td>BBG · Freibetrag/-grenze${status==='frei'?' · Mindestbemessung':''}</td><td class="drk-n">${num(c.bbg)} · ${num(c.fb)}${status==='frei'?' · '+num(c.mbg):''}</td></tr></tbody>`;
+  $('r-rates').innerHTML=rt;
+
+  // Vergleich
+  const A=compute('kvdr',false),B=compute('frei',false);
+  const mx=Math.max(A.own,B.own,1);
+  $('r-cmp').innerHTML=`<div class="drk-bar-label-row"><span>KVdR – pflichtversichert${status==='kvdr'?' (Ihr Status)':''}</span><span>${eur(r2(A.own))}</span></div><div class="drk-bar-track"><div class="drk-bar-fill drk-bar-kvdr" style="width:${A.own/mx*100}%"><span>${eur(r2(A.own))}</span></div></div><div class="drk-bar-label-row"><span>Freiwillig versichert${status==='frei'?' (Ihr Status)':''}</span><span>${eur(r2(B.own))}</span></div><div class="drk-bar-track"><div class="drk-bar-fill drk-bar-frei" style="width:${B.own/mx*100}%"><span>${eur(r2(B.own))}</span></div></div>`;
+  const d=r2(B.own-A.own);
+  $('r-cmp-t').hidden=!rows.length;$('r-cmp-t').textContent=rows.length?(d>0?`Freiwillig wären monatlich ${eur(d)} mehr fällig (${eur(d*12)} im Jahr). Der Status ist keine Wahl, sondern folgt aus der Vorversicherungszeit.`:d<0?`Freiwillig wären monatlich ${eur(-d)} weniger fällig. Der Status ergibt sich aus der Vorversicherungszeit.`:'Beide Status führen hier zum gleichen Beitrag.'):'';
+
+  // Hinweise
+  const n=R.notes;
+  const pvp=R.pv;
+  if(pvp.kids>0&&pvp.k25<pvp.kids) n.push({c:'i',t:`Kinder über 25 zählen als Elternnachweis (kein Kinderlosenzuschlag), aber nicht für den Kinderabschlag in der Pflegeversicherung.`});
+  if(pvp.kids===0&&pvp.gj&&pvp.gj<1940) n.push({c:'ok',t:'Vor 1940 geboren: kein Kinderlosenzuschlag.'});
+  if(pvp.kids===0&&!(pvp.gj&&pvp.gj<1940)) n.push({c:'w',t:`Kinderlos: Zuschlag ${pct(c.pvk)} zur Pflegeversicherung. Elterneigenschaft (auch Stief-, Adoptiv-, Pflegekinder) muss der Kasse nachgewiesen werden.`});
+  if($('stkl').value!=='-') n.push({c:'i',t:`Steuerklasse ${$('stkl').value} hat keinen Einfluss auf KV/PV-Beiträge; sie wirkt nur auf die Lohnsteuer.`});
+  LAST={R,A,B,status};
+  $('r-notes').innerHTML=n.map(x=>`<li class="drk-calc-info ${x.c==='w'?'drk-warn':x.c==='ok'?'drk-ok':''}">${x.t}</li>`).join('');
+}
+
+/* ---------- MiniPDF: kleiner PDF-Erzeuger ohne externe Bibliothek (Helvetica, WinAnsi) ---------- */
+function MiniPDF(){
+  const K=72/25.4,PH=297,PW=210;
+  const WN=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 278, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 278, 611, 278, 278, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 278, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500],WB=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 278, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 278, 611, 278, 278, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 278, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556];
+  const CP={'€':128,'‚':130,'„':132,'…':133,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151};
+  const pages=[];let cur=null;const imgs=[];
+  const n=v=>(Math.round(v*100)/100).toString();
+  const rgb=c=>c.map(v=>n(v/255)).join(' ');
+  function enc(s){let o='';for(const ch of String(s)){const c=ch.charCodeAt(0);
+    if(CP[ch]) o+=String.fromCharCode(CP[ch]); else if(ch==='→') o+='=>'; else if(ch==='−') o+='-'; else if(ch===' '||ch===' ') o+=' ';
+    else if(c>=32&&c<=255&&!(c>=127&&c<=159)) o+=ch; else if(ch==='\n') o+=' ';}
+    return o;}
+  const esc=s=>s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  this.width=(s,size,bold)=>{const t=enc(s),T=bold?WB:WN;let w=0;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);w+=T[c-32]||556;}return w/1000*size/K;};
+  this.wrap=(s,maxW,size,bold)=>{const words=String(s).split(/\s+/);const lines=[];let line='';
+    words.forEach(wd=>{const t=line?line+' '+wd:wd;if(this.width(t,size,bold)<=maxW||!line)line=t;else{lines.push(line);line=wd;}});if(line)lines.push(line);return lines.length?lines:[''];};
+  this.addPage=()=>{cur=[];pages.push(cur);};
+  this.addPage();
+  this.setPage=i=>{cur=pages[i];};
+  this.pageCount=()=>pages.length;
+  const Y=y=>n((PH-y)*K),X=x=>n(x*K);
+  this.rect=(x,y,w,h,fill,stroke,lw)=>{let s='';if(fill)s+=rgb(fill)+' rg ';if(stroke)s+=rgb(stroke)+' RG '+n((lw||.2)*K)+' w ';
+    s+=X(x)+' '+n((PH-y-h)*K)+' '+n(w*K)+' '+n(h*K)+' re '+(fill&&stroke?'B':fill?'f':'S');cur.push(s);};
+  this.rrect=(x,y,w,h,r,fill,stroke,lw)=>{const k=.5523*r;let s='';if(fill)s+=rgb(fill)+' rg ';if(stroke)s+=rgb(stroke)+' RG '+n((lw||.2)*K)+' w ';
+    const P=(a,b)=>X(a)+' '+Y(b);
+    s+=P(x+r,y)+' m '+P(x+w-r,y)+' l '+P(x+w-r+k,y)+' '+P(x+w,y+r-k)+' '+P(x+w,y+r)+' c '+P(x+w,y+h-r)+' l '+P(x+w,y+h-r+k)+' '+P(x+w-r+k,y+h)+' '+P(x+w-r,y+h)+' c '
+      +P(x+r,y+h)+' l '+P(x+r-k,y+h)+' '+P(x,y+h-r+k)+' '+P(x,y+h-r)+' c '+P(x,y+r)+' l '+P(x,y+r-k)+' '+P(x+r-k,y)+' '+P(x+r,y)+' c h '+(fill&&stroke?'B':fill?'f':'S');cur.push(s);};
+  this.circle=(cx,cy,r,fill)=>this.rrect(cx-r,cy-r,2*r,2*r,r,fill);
+  this.line=(x1,y1,x2,y2,col,lw)=>cur.push(rgb(col)+' RG '+n((lw||.2)*K)+' w '+X(x1)+' '+Y(y1)+' m '+X(x2)+' '+Y(y2)+' l S');
+  this.text=(s,x,y,o)=>{o=o||{};const size=o.size||9,b=!!o.bold;let tx=x;
+    if(o.align==='right')tx=x-this.width(s,size,b);else if(o.align==='center')tx=x-this.width(s,size,b)/2;
+    cur.push('BT /'+(b?'F2':'F1')+' '+n(size)+' Tf '+rgb(o.color||[0,0,0])+' rg '+X(tx)+' '+Y(y)+' Td ('+esc(enc(s))+') Tj ET');};
+  this.addJpeg=(bytes,pw,ph)=>{imgs.push({bytes,pw,ph});return 'Im'+imgs.length;};
+  this.image=(name,x,y,w,h)=>cur.push('q '+n(w*K)+' 0 0 '+n(h*K)+' '+X(x)+' '+n((PH-y-h)*K)+' cm /'+name+' Do Q');
+  this.output=()=>{
+    const chunks=[];let len=0;const offs=[];
+    const add=s=>{if(typeof s==='string'){const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i)&255;s=b;}chunks.push(s);len+=s.length;};
+    const obj=(id,body)=>{offs[id]=len;add(id+' 0 obj\n');if(Array.isArray(body))body.forEach(add);else add(body);add('\nendobj\n');};
+    add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    const nImg=imgs.length,first=5+nImg;
+    const kids=pages.map((p,i)=>(first+i*2)+' 0 R').join(' ');
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+pages.length+' >>');
+    obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    let xo='';imgs.forEach((im,i)=>{obj(5+i,['<< /Type /XObject /Subtype /Image /Width '+im.pw+' /Height '+im.ph+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.bytes.length+' >>\nstream\n',im.bytes,'\nendstream']);xo+='/Im'+(i+1)+' '+(5+i)+' 0 R ';});
+    pages.forEach((p,i)=>{const pid=first+i*2,cid=pid+1;const content=p.join('\n');
+      obj(pid,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+n(PW*K)+' '+n(PH*K)+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>'+(xo?' /XObject << '+xo+'>>':'')+' >> /Contents '+cid+' 0 R >>');
+      obj(cid,['<< /Length '+content.length+' >>\nstream\n',content,'\nendstream']);});
+    const total=first+pages.length*2;const xref=len;
+    let x='xref\n0 '+total+'\n0000000000 65535 f \n';for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+    add(x+'trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+    const out=new Uint8Array(len);let o=0;chunks.forEach(c=>{out.set(c,o);o+=c.length;});return out;};
+}
+
+/* ---------- PDF-Export (eigener Generator, keine externen Skripte) ---------- */
+function logoJpeg(){
+  return new Promise(res=>{const im=new Image();im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+    const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0);
+    const b=atob(cv.toDataURL('image/jpeg',.92).split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    res({bytes:u,w:cv.width,h:cv.height});}catch(e){res(null);}};im.onerror=()=>res(null);im.src=DR_LOGO;});
+}
+async function makePDF(){
+  calc();
+  const {R,A,B,status}=LAST;const c=R.c;
+  const doc=new MiniPDF();
+  const W=210,M=15;const INK=[23,23,15],GOLD=[250,208,43],GDEEP=[205,170,35],LIGHT=[244,242,233],NEWBG=[255,246,217],MUTED=[138,134,114],DIM=[85,82,63],BORDER=[227,224,210],SOFT=[236,233,220],GOOD=[47,143,82];
+  const today=new Date().toLocaleDateString('de-DE');
+  const kunde=($('kname').value||'').trim();
+  const pe=v=>eur(v);
+  // Kopf
+  const lg=await logoJpeg();
+  if(lg){const nm=doc.addJpeg(lg.bytes,lg.w,lg.h);doc.image(nm,M,8,15*lg.w/lg.h,15);}
+  doc.text('KV-Beitragsberechnung',W-M,13,{size:14,bold:true,color:INK,align:'right'});
+  doc.text('Kranken- & Pflegeversicherung im Ruhestand · Erstellt am '+today,W-M,18.5,{size:8.5,color:DIM,align:'right'});
+  if(kunde) doc.text('Für: '+kunde,W-M,23,{size:8.5,bold:true,color:INK,align:'right'});
+  doc.rect(0,28,W,1.6,GOLD);
+  let y=39;
+  const newPage=()=>{doc.addPage();y=20;};
+  const section=(t,need)=>{if(y>(need?285-need:265))newPage();doc.circle(M+1.6,y-1.3,1.6,GOLD);doc.text(t,M+5.5,y,{size:11.5,bold:true,color:INK});y+=4;};
+  // Ergebnis-Box
+  doc.rrect(M,y,W-2*M,30,3,GOLD);
+  doc.text('IHR MONATLICHER EIGENANTEIL KV + PV',M+7,y+8,{size:7.5,bold:true});
+  doc.text(pe(r2(R.own)),M+7,y+19.5,{size:25,bold:true});
+  doc.text(status==='kvdr'?'Pflichtversichert in der KVdR':'Freiwillig in der GKV versichert',M+7,y+25.5,{size:8.5});
+  doc.text('PRO JAHR',W-M-7,y+8,{size:7.5,bold:true,align:'right'});
+  doc.text(pe(r2(R.own*12)),W-M-7,y+18,{size:15,bold:true,align:'right'});
+  y+=35;
+  // Kennzahlen
+  const kp=[['Krankenversicherung',pe(r2(R.kvTot-R.drvTot)),'Ihr Anteil inkl. Zusatzbeitrag'],['Pflegeversicherung',pe(r2(R.pvTot)),'Satz '+pct(R.pv.rate)+', allein getragen'],[status==='kvdr'?'Anteil Rentenversicherung':'Zuschuss Rentenversicherung',pe(r2(R.drvTot)),status==='kvdr'?'trägt die Rentenversicherung':'auf Antrag (Formular R 821)']];
+  const bw=(W-2*M-8)/3;
+  kp.forEach((k,i)=>{const x=M+i*(bw+4);doc.rrect(x,y,bw,20,1.5,LIGHT,BORDER,.25);
+    doc.text(k[0],x+4,y+5.5,{size:7.4,bold:true,color:DIM});doc.text(k[1],x+4,y+12.5,{size:12.5,bold:true,color:INK});doc.text(k[2],x+4,y+17,{size:7,color:MUTED});});
+  y+=28;
+  // Tabellen
+  const table=(head,rows,cols,opt)=>{opt=opt||{};const fs=opt.size||8.3,pad=1.8,lh=fs*1.22/2.835;
+    const al=opt.align||[];const drawHead=()=>{if(!head)return;const h=lh+2*pad;doc.rect(M,y,W-2*M,h,LIGHT);let x=M;
+      head.forEach((t,i)=>{const r=al[i]==='right';doc.text(t,r?x+cols[i]-pad:x+pad,y+pad+lh*.8,{size:7.2,bold:true,color:MUTED,align:r?'right':'left'});x+=cols[i];});y+=h;};
+    drawHead();
+    rows.forEach((row,ri)=>{const st=(opt.rowStyle&&opt.rowStyle(ri,row))||{};
+      const cells=row.map((t,i)=>doc.wrap(String(t),cols[i]-2*pad,fs,st.bold));const h=Math.max(...cells.map(l=>l.length))*lh+2*pad;
+      if(y+h>280){newPage();drawHead();}
+      if(st.fill)doc.rect(M,y,W-2*M,h,st.fill);
+      let x=M;cells.forEach((ls,i)=>{const r=al[i]==='right';ls.forEach((l,li)=>doc.text(l,r?x+cols[i]-pad:x+pad,y+pad+lh*(li+.8),{size:fs,bold:st.bold,color:(i===0&&opt.firstColor)||st.color||INK,align:r?'right':'left'}));x+=cols[i];});
+      if(st.topLine)doc.line(M,y,W-M,y,INK,.4);
+      y+=h;if(!st.noLine)doc.line(M,y,W-M,y,SOFT,.2);});
+    y+=8;};
+  section('Ihre Angaben');
+  const ang=[['Versicherungsstatus',status==='kvdr'?'KVdR – pflichtversichert':'freiwillig versichert'],['Familienstand',$('fam').selectedOptions[0].text],['Steuerklasse',$('stkl').value==='-'?'keine Angabe':$('stkl').value+' (ohne Einfluss auf KV/PV)'],
+    ['Geburtsjahr',$('gj').value||'–'],['Kinder insgesamt / davon unter 25',(val('kids')|0)+' / '+(val('kids25')|0)],['Zusatzbeitrag der Krankenkasse',pct(c.zb)]];
+  if($('fam').value==='verh'){ang.push(['Ehegatte versichert in',$('eheKV').selectedOptions[0].text]);if($('eheKV').value==='pkv'&&status==='frei')ang.push(['Einnahmen Ehegatte (mtl.)',pe(val('eheEink'))]);}
+  table(null,ang,[70,110],{firstColor:MUTED});
+  section('Erfasste Einnahmen',30);
+  const ein=rows.map(r=>{const t=TYPES[r.type];const unit=r.mode==='m'?' mtl.':r.mode==='j'?' jährl.':'';
+    let det=pe(r.amt)+unit;if((t.cat==='miete'||t.cat==='zins')&&r.mode==='j'&&r.wk) det+=' (WK '+pe(r.wk)+')';
+    if(t.free&&r.free) det+=', '+r.free+' % beitragsfrei';if(r.mode==='k'&&r.date) det+=', ausgezahlt '+r.date.split('-').reverse().join('/');
+    return [t.label,r.name||'–',MODES[r.mode],det,num(monthly(r,status,c,null))];});
+  table(['Einnahmeart','Bezeichnung','Zahlungsweise','Betrag','Ansatz € mtl.'],ein.length?ein:[['Keine Einnahmen erfasst','','','','']],[38,32,38,50,22],{align:[,,,,'right']});
+  section('Berechnung je Einnahmeart (€ monatlich)',20+R.lines.length*7+30);
+  const body=R.lines.map(l=>[CATNAME[l.k]+(l.frei?' (beitragsfrei)':'  '+pct(l.rate)),num(l.gross),num(l.base),num(l.kv),l.drv?'-'+num(l.drv):'–',num((l.pvb||0)*R.pv.rate/100)]);
+  body.push(['Summe',num(R.lines.reduce((s,l)=>s+l.gross,0)),num(R.lines.reduce((s,l)=>s+l.base,0)),num(R.kvTot),R.drvTot?'-'+num(R.drvTot):'–',num(R.pvTot)]);
+  table(['Einnahme','Brutto','KV-pflichtig','KV gesamt',status==='kvdr'?'davon DRV':'Zuschuss','PV'],body,[52,26,26,26,26,24],{align:[,'right','right','right','right','right'],
+    rowStyle:(i,row)=>i===body.length-1?{bold:true,topLine:true,fill:NEWBG,noLine:true}:/beitragsfrei/.test(row[0])?{color:GOOD}:null});
+  y-=4;
+  const rates=[['KV allgemeiner Beitragssatz + Zusatzbeitrag',pct(c.gen)+' + '+pct(c.zb)],['KV ermäßigter Beitragssatz + Zusatzbeitrag',pct(c.erm)+' + '+pct(c.zb)],
+    ['PV-Beitragssatz ('+R.pv.parts.map(p=>p[0]+(p[1]<0?' -':' ')+pct(Math.abs(p[1]))).join(', ')+')',pct(R.pv.rate)],
+    ['Beitragsbemessungsgrenze · Freibetrag/-grenze'+(status==='frei'?' · Mindestbemessung':''),num(c.bbg)+' · '+num(c.fb)+(status==='frei'?' · '+num(c.mbg):'')+' €']];
+  table(null,rates,[135,45],{size:7.8,align:[,'right'],rowStyle:()=>({color:DIM})});
+  section('Vergleich: KVdR oder freiwillig?',35);
+  const mx=Math.max(A.own,B.own,1),bwid=W-2*M-82;
+  [['KVdR – pflichtversichert',A.own,GOLD,status==='kvdr'],['Freiwillig versichert',B.own,INK,status==='frei']].forEach(([l,v,col,mine])=>{
+    doc.text(l+(mine?' (Ihr Status)':''),M,y+4.5,{size:8,bold:true,color:DIM});
+    doc.rrect(M+55,y,bwid,6.5,3.2,LIGHT);doc.rrect(M+55,y,Math.max(6.5,bwid*v/mx),6.5,3.2,col);
+    doc.text(pe(r2(v)),W-M,y+4.5,{size:8,bold:true,color:INK,align:'right'});y+=9;});
+  if(rows.length){const d=r2(B.own-A.own);
+    const t=d>0?`Freiwillig wären monatlich ${eur(d)} mehr fällig (${eur(d*12)} im Jahr). Der Status ist keine Wahl, sondern folgt aus der Vorversicherungszeit.`:d<0?`Freiwillig wären monatlich ${eur(-d)} weniger fällig. Der Status ergibt sich aus der Vorversicherungszeit.`:'Beide Status führen hier zum gleichen Beitrag.';
+    const ls=doc.wrap(t,W-2*M,8);ls.forEach((l,i)=>doc.text(l,M,y+2+i*3.6,{size:8,color:MUTED}));y+=ls.length*3.6+7;}
+  section('Hinweise zu Ihrer Berechnung',20);y+=1;
+  const dec=s=>{const d=document.createElement('textarea');d.innerHTML=String(s).replace(/<[^>]+>/g,'');return d.value;};
+  (R.notes||[]).forEach(nt=>{const ls=doc.wrap(dec(nt.t),W-2*M-8,8.2);const h=ls.length*3.6+3.4;
+    if(y+h>280)newPage();
+    const bg=nt.c==='w'?[251,236,232]:nt.c==='ok'?[233,245,237]:NEWBG,bar=nt.c==='w'?[138,74,63]:nt.c==='ok'?GOOD:GDEEP;
+    doc.rect(M,y,W-2*M,h,bg);doc.rect(M,y,1,h,bar);ls.forEach((l,i)=>doc.text(l,M+5,y+4.6+i*3.6,{size:8.2,color:INK}));y+=h+2;});
+  // Fußzeile
+  const n=doc.pageCount();
+  const fl=doc.wrap('Unverbindliche Modellrechnung nach SGB V, SGB XI und den Beitragsverfahrensgrundsätzen Selbstzahler des GKV-Spitzenverbands, Rechengrößen 2026. Maßgeblich ist allein der Beitragsbescheid Ihrer Krankenkasse. · digitalrente.net',W-2*M-25,6.6);
+  for(let i=0;i<n;i++){doc.setPage(i);doc.line(M,284,W-M,284,BORDER,.3);fl.forEach((l,j)=>doc.text(l,M,287.5+j*2.8,{size:6.6,color:MUTED}));doc.text('Seite '+(i+1)+' / '+n,W-M,287.5,{size:6.6,color:MUTED,align:'right'});}
+  const fn='KV-Beitragsberechnung_'+(kunde?kunde.replace(/[^\wäöüÄÖÜß-]+/g,'_')+'_':'')+new Date().toISOString().slice(0,10)+'.pdf';
+  const blob=new Blob([doc.output()],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fn;a.style.display='none';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},4000);
+  return fn;
+}
+
+/* ---------- Speichern (nur dieser Browser) ---------- */
+const FIELDS=['kname','fam','stkl','gj','kids','kids25','zb','eheKV','eheEink','eheKiFam','eheKiPkv','c-bbg','c-bez','c-fb','c-gen','c-erm','c-pv','c-pvk','c-pva','c-wkz','c-pkap'];
+function save(){try{const o={status:$('st-frei').checked?'frei':'kvdr',rows,f:{}};FIELDS.forEach(k=>o.f[k]=$(k).value);localStorage.setItem('dr-kvrechner-v1',JSON.stringify(o));}catch(e){}
+  $('c-mbg-h').textContent='Mindestbemessung: '+eur(val('c-bez')/3);}
+function load(){try{const o=JSON.parse(localStorage.getItem('dr-kvrechner-v1')||'null');if(!o)return false;
+  FIELDS.forEach(k=>{if(o.f&&o.f[k]!=null)$(k).value=o.f[k];});$(o.status==='frei'?'st-frei':'st-kvdr').checked=true;
+  rows=(o.rows||[]).filter(r=>TYPES[r.type]);uid=rows.reduce((m,r)=>Math.max(m,r.id),0);return true;}catch(e){return false;}}
+function example(){
+  rows=[];uid=0;
+  [['grv',{name:'Altersrente DRV',amt:1850}],['bav',{name:'Direktversicherung',mode:'m',amt:420}],['bav',{name:'Pensionskasse',mode:'k',amt:36000,date:'2025-07'}],
+   ['prv',{name:'Private Rente',amt:260}],['mie',{name:'ETW vermietet',mode:'j',amt:9600,wk:3400}],['zin',{name:'Tagesgeld, ETF',mode:'j',amt:1800}]]
+   .forEach(([t,d])=>rows.push(Object.assign({id:++uid,type:t,name:'',mode:TYPES[t].modes[0],amt:0,wk:0,free:0,date:''},d)));
+  render();
+}
+
+/* ---------- Events ---------- */
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addRow(b.dataset.add);});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){rows=rows.filter(r=>r.id!=b.dataset.del);render();}});
+$('rows').addEventListener('input',e=>{
+  const el=e.target;const k=el.dataset.k;if(!k)return;const id=+el.closest('.drk-row').dataset.id;const r=rows.find(x=>x.id===id);if(!r)return;
+  r[k]=(k==='name'||k==='mode'||k==='date')?el.value:(parseFloat(el.value)||0);
+  if(k==='mode'){render();}else calc();
+});
+$('f').addEventListener('input',e=>{if(!e.target.closest('#drk-rows'))calc();});
+$('f').addEventListener('change',e=>{if(!e.target.closest('#drk-rows'))calc();});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('b-ex').addEventListener('click',example);
+$('b-clr').addEventListener('click',()=>{rows=[];render();});
+
+$('b-print').addEventListener('click',()=>window.print());
+$('b-pdf').addEventListener('click',()=>{const b=$('b-pdf');b.disabled=true;b.textContent='PDF wird erstellt …';makePDF().catch(e=>{console.error(e);window.print();}).finally(()=>{setTimeout(()=>{b.disabled=false;b.textContent='Ergebnis als PDF herunterladen';},600);});});
+document.getElementById('dr-kv').addEventListener('click',e=>{const a=e.target.closest('a[href^="#drk-"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
+chips();
+if(!load()) {example();} else render();
+})();
+</script>
+</body>
+</html>

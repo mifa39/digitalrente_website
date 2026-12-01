@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="VorsorgeKompass – Altersvorsorge-Rechner">
+<title>Vorsorgekompass – Altersvorsorge-Rechner | digitalrente</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNEI4QTYiLz48cGF0aCBkPSJNMTUgMjEgTDI4IDMyIEwxNSA0MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz48cmVjdCB4PSIzMyIgeT0iNDAiIHdpZHRoPSIxNyIgaGVpZ2h0PSI2IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #F5FBFA;
+    --surface2: #EEF8F6;
+    --border: #E4E4E7;
+    --border-strong: #D4D4D8;
+    --text: #0A0A0A;
+    --text-muted: #52525B;
+    --text-light: #71717A;
+    --yellow: #14B8A6;
+    --yellow-deep: #0D9488;
+    --accent: #0F766E;
+    --accent-light: #D5F3EF;
+    --accent-mid: #14B8A6;
+    --blue: #155E75;
+    --blue-light: #E0F2F7;
+    --amber: #0F5C55;
+    --amber-light: #E6F1F0;
+    --red: #9F1239;
+    --red-light: #FFE4E6;
+    --purple: #D6336C;
+    --purple-light: #FCE7EF;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 2px 10px rgba(10,10,10,0.05);
+    --shadow-lg: 0 8px 30px rgba(10,10,10,0.09);
+  }
+  /* digitalrente.net identity: white ground, black ink, Raleway. Yellow is used only as a
+     fill (badges, CTA button, top-pick border) — never as text color. The muted green/blue/
+     amber/purple/red tones follow the same earthy family as the Altersvorsorgedepot-2027
+     page and are used only to tell the calculator's modules and scenarios apart. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Raleway', Arial, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-img { height: 44px; width: auto; display: block; }
+  .logo span { color: var(--text-muted); font-style: normal; font-weight: 600; font-size: 13px; margin-left: 2px; letter-spacing: .01em; }
+  .nav-badge {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--bg);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #D5F3EF;
+    color: #000;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--yellow-deep);
+  }
+  .hero h1 {
+    font-family: 'Raleway', Arial, Verdana, sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 46px);
+    color: var(--text);
+    line-height: 1.12;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--text);
+    background: var(--yellow);
+    padding: 0 .1em;
+    border-radius: .15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-weight: 400;
+  }
+  .hero-chips {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hero-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* ── Main Layout ── */
+  .main-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ── Section Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--yellow);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .card-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .card-icon.green { background: var(--accent-light); }
+  .card-icon.blue { background: var(--blue-light); }
+  .card-icon.amber { background: var(--amber-light); }
+  .card-icon.purple { background: var(--purple-light); }
+  .card h2 {
+    font-family: 'Raleway', Arial, Verdana, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Form Grid ── */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fld { display: flex; flex-direction: column; gap: 5px; }
+  .fld label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .fld input, .fld select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font-family: 'Raleway', Arial, Verdana, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .fld input:focus, .fld select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.12);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2355523f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+  }
+
+  /* ── Kinder ── */
+  .kind-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+    background: var(--surface2);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+  .kind-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; display: block; }
+  .kind-status { font-size: 12px; padding-top: 22px; }
+
+  /* ── Chips ── */
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip {
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: transparent;
+    font-family: 'Raleway', Arial, Verdana, sans-serif;
+    transition: all 0.15s;
+  }
+  .chip:hover { background: var(--surface2); border-color: var(--accent); color: var(--accent); }
+  .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chip-sm { padding: 4px 10px; font-size: 11px; }
+
+  /* ── Divider ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+  }
+
+  /* ── Info-Box ── */
+  .info-box {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-left: 3px solid var(--accent);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .info-box.warn { border-left-color: var(--amber); }
+  .info-box.danger { border-left-color: var(--red); background: var(--red-light); color: var(--red); }
+
+  /* ── CTA Button ── */
+  .cta-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--yellow);
+    color: #000;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: 'Raleway', Arial, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.2px;
+    box-shadow: 0 4px 16px rgba(10,10,10,0.14);
+  }
+  .cta-btn:hover { background: var(--yellow-deep); transform: translateY(-1px); }
+  .cta-btn:active { transform: translateY(0); }
+
+  /* ── Results ── */
+  #erg { display: none; }
+  .erg-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 20px 28px;
+    background: #D5F3EF;
+    border: 1px solid var(--yellow-deep);
+    border-left: 4px solid var(--yellow);
+    border-radius: var(--radius-lg);
+    color: var(--text);
+  }
+  .erg-header h2 { font-family: 'Raleway', Arial, Verdana, sans-serif; font-size: 22px; font-weight: 700; }
+  .erg-header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  .profile-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
+  .p-met {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .p-met-val { font-size: 19px; font-weight: 600; color: var(--text); }
+  .p-met-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .detail-table { width: 100%; font-size: 12px; }
+  .detail-table tr { border-bottom: 1px solid var(--border); }
+  .detail-table tr:last-child { border-bottom: none; }
+  .detail-table td { padding: 5px 0; color: var(--text-muted); }
+  .detail-table td:last-child { text-align: right; font-weight: 500; color: var(--text); }
+  .detail-table.dt3 td:nth-child(2), .detail-table.dt3 td:nth-child(3) { width: 92px; text-align: right; white-space: nowrap; }
+  .detail-table.dt3 td:nth-child(3) { font-weight: 500; color: var(--text); }
+  .detail-table .dt-head td { font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: var(--text-light); padding-bottom: 3px; }
+  .detail-table .dt-head td:nth-child(n+2) { color: var(--text-light); font-weight: 700; }
+
+  /* ── Baustein-Karten ── */
+  .bst-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.35s ease both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  .bst-card.top { border: 2px solid var(--yellow-deep); }
+  .bst-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .bst-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .pill.green { background: var(--accent-light); color: var(--accent); }
+  .pill.blue { background: var(--blue-light); color: var(--blue); }
+  .pill.amber { background: var(--amber-light); color: var(--amber); }
+  .pill.purple { background: var(--purple-light); color: var(--purple); }
+  .pill.red { background: var(--red-light); color: var(--red); }
+  .bst-title { font-family: 'Raleway', Arial, Verdana, sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .bst-sub { font-size: 12px; color: var(--text-muted); }
+
+  /* Score-Ring */
+  .score-ring { flex-shrink: 0; text-align: center; }
+  .score-ring svg { width: 52px; height: 52px; }
+  .score-ring .score-num { font-size: 12px; font-weight: 600; fill: var(--text); }
+  .score-ring .score-lbl { font-size: 8px; fill: var(--text-muted); }
+
+  /* ── Szenarien ── */
+  .szen-label-row { font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 14px 0 8px; letter-spacing: 0.3px; }
+  .szen-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 6px; }
+  .szen {
+    border-radius: var(--radius);
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .szen.s1 { background: var(--accent-light); } .szen.s2 { background: var(--blue-light); } .szen.s3 { background: var(--purple-light); }
+  .szen-title { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .szen-val { font-size: 15px; font-weight: 600; }
+  .szen.s1 .szen-val { color: var(--accent); }
+  .szen.s2 .szen-val { color: var(--blue); }
+  .szen.s3 .szen-val { color: var(--purple); }
+  .szen-sub { font-size: 10px; color: var(--text-light); margin-top: 2px; }
+  .cost-note { font-size: 11px; color: var(--text-light); text-align: right; margin-top: 3px; }
+
+  /* ── Detail-Box ── */
+  .d-box { background: var(--surface2); border-radius: var(--radius); padding: 12px 14px; margin: 10px 0; font-size: 12px; }
+  .d-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid var(--border); }
+  .d-row:last-child { border-bottom: none; font-weight: 600; }
+  .d-row.sub { padding-left: 14px; color: var(--text-muted); }
+  .d-row.pos { color: var(--accent); }
+  .d-row.total { background: var(--surface); border-radius: 6px; padding: 6px 10px; margin-top: 4px; font-weight: 600; }
+
+  /* ── SV-Box ── */
+  .sv-box { background: var(--blue-light); border: 1px solid rgba(21,94,117,0.15); border-radius: var(--radius); padding: 12px 14px; margin: 8px 0; font-size: 12px; }
+  .sv-box-title { font-size: 11px; font-weight: 600; color: var(--blue); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+  /* ── GRV-Box ── */
+  .grv-box { background: var(--accent-light); border: 1px solid rgba(15,118,110,0.2); border-radius: var(--radius); padding: 16px; margin: 10px 0; font-size: 12px; }
+  .grv-big { font-family: 'Raleway', Arial, Verdana, sans-serif; font-weight: 800; font-size: 32px; color: var(--accent); text-align: center; padding: 6px 0 2px; }
+  .grv-lbl { font-size: 11px; color: var(--accent-mid); text-align: center; margin-bottom: 12px; }
+
+  /* ── Garantie-Hinweis ── */
+  .gar-box { background: var(--red-light); border: 1px solid rgba(159,18,57,0.2); border-radius: var(--radius); padding: 14px; margin: 10px 0; font-size: 12px; color: var(--red); line-height: 1.6; }
+  .gar-title { font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+
+  /* ── Bars ── */
+  .bar-list { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
+  .b-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+  .b-lbl { width: 130px; flex-shrink: 0; color: var(--text-muted); }
+  .b-track { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .b-fill { height: 100%; border-radius: 3px; transition: width 0.6s cubic-bezier(.23,1,.32,1); }
+  .b-val { min-width: 45px; text-align: right; font-weight: 500; color: var(--text); font-size: 11px; }
+
+  /* ── Sep ── */
+  .sep { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    text-align: center;
+    padding: 32px 40px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .footer strong { color: var(--text); }
+  .footer a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--yellow-deep); text-underline-offset: 3px; }
+  .footer a:hover { text-decoration-color: var(--text); }
+
+  /* ── Disclaimer ── */
+  .disclaimer {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── PDF-Button ── */
+  .pdf-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: var(--yellow);
+    color: #000;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: 'Raleway', Arial, Verdana, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .pdf-btn:hover { background: var(--yellow-deep); }
+  .pdf-btn:disabled { opacity: .6; cursor: wait; }
+
+
+  /* ── Erläuterung Eignungswert ── */
+  button.score-ring { position: relative; background: none; border: none; padding: 0; cursor: pointer; font-family: inherit; border-radius: 50%; }
+  button.score-ring:hover svg, button.score-ring:focus-visible svg { filter: drop-shadow(0 0 3px rgba(13,148,136,.6)); }
+  button.score-ring:focus-visible { outline: 2px solid var(--yellow-deep); outline-offset: 2px; }
+  .score-q { position: absolute; top: -4px; right: -6px; width: 17px; height: 17px; border-radius: 50%; background: var(--yellow); color: #000; font-size: 11px; font-weight: 800; line-height: 17px; text-align: center; border: 1px solid var(--yellow-deep); }
+  .score-help-box { display: none; margin: 12px 0 4px; padding: 12px 14px; background: var(--yellow-light); border: 1px solid var(--yellow-deep); border-left: 4px solid var(--yellow); border-radius: var(--radius); font-size: 12.5px; line-height: 1.6; color: var(--text); }
+  .score-help-box.open { display: block; }
+  .score-help-box strong.t { display: block; font-size: 13px; margin-bottom: 4px; }
+  .score-help-box ul { margin: 6px 0 0 16px; padding: 0; }
+  .score-help-box li { margin: 2px 0; }
+  .score-help-box .sh-why { margin-bottom: 4px; }
+  .score-note { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin: -8px 0 16px; }
+  .b-lbl[title] { cursor: help; text-decoration: underline dotted var(--text-light); text-underline-offset: 3px; }
+  /* ── Bruttorendite & Vergleich ── */
+  .rend-box { margin-top: 12px; padding-top: 4px; border-top: 1px dashed var(--border-strong); }
+  .vgl-jump {
+    margin-left: auto; flex-shrink: 0; background: #fff; color: var(--text);
+    border: 1px solid var(--yellow-deep); border-radius: 999px; padding: 9px 16px;
+    font-family: 'Raleway', Arial, Verdana, sans-serif; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .vgl-jump:hover { background: var(--yellow); }
+  .vgl-jump + .pdf-btn { margin-left: 0; }
+  .vgl-page { margin-top: 36px; }
+  .vgl-page h3 { font-family: 'Raleway', Arial, Verdana, sans-serif; font-size: 20px; font-weight: 800; margin: 0 0 6px; color: var(--text); }
+  .vgl-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.6; }
+  .vgl-scroll { overflow-x: auto; }
+  .vgl-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 640px; }
+  .vgl-table th { text-align: right; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--text-light); padding: 6px 8px; border-bottom: 2px solid var(--border-strong); vertical-align: bottom; }
+  .vgl-table th:first-child, .vgl-table td:first-child { text-align: left; }
+  .vgl-table td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; }
+  .vgl-table td:first-child { white-space: normal; color: var(--text); font-weight: 700; min-width: 130px; }
+  .vgl-table td small { display: block; font-weight: 500; font-size: 10.5px; color: var(--text-light); }
+  .vgl-table td.rend { color: var(--text); font-weight: 700; }
+  .vgl-table td.rend.mid { background: var(--yellow-light); }
+  .vgl-table td.best { color: var(--accent); }
+  .vgl-table tr.ref td { background: var(--surface); }
+
+  .vgl-sec { font-family: 'Raleway', Arial, Verdana, sans-serif; font-size: 16px; font-weight: 800; margin: 28px 0 6px; color: var(--text); }
+  .vgl-table td.neg { color: var(--red); }
+  .vgl-table td.net { color: var(--text); font-weight: 700; }
+  .vgl-ctx { margin-top: 10px; }
+  .vgl-bars { margin-top: 16px; display: flex; flex-direction: column; gap: 7px; }
+  .vgl-bar-row { display: grid; grid-template-columns: 150px 1fr 56px; gap: 10px; align-items: center; font-size: 12px; }
+  .vgl-bar-lbl { font-weight: 600; color: var(--text); }
+  .vgl-bar-track { height: 12px; background: var(--surface2); border-radius: 6px; overflow: hidden; }
+  .vgl-bar-fill { height: 100%; border-radius: 6px; }
+  .vgl-bar-val { text-align: right; font-weight: 700; color: var(--text); }
+  @media (max-width: 600px) { .vgl-bar-row { grid-template-columns: 100px 1fr 50px; } }
+  .pdf-end { display: flex; justify-content: center; margin-top: 24px; }
+  .pdf-note { font-size: 11px; color: var(--text-light); margin-top: 18px; line-height: 1.6; }
+  .pdf-mode .erg-header { margin-top: 0 !important; }
+  .pdf-mode .bst-card, .pdf-mode .card { animation: none; box-shadow: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .site-header { padding: 8px 16px; }
+    .hero { padding: 36px 20px 32px; }
+    .main-wrap { padding: 24px 12px 60px; }
+    .card { padding: 20px 16px; }
+    .profile-grid { grid-template-columns: repeat(3,1fr); }
+    .szen-grid { grid-template-columns: repeat(3,1fr); }
+    .bst-card { padding: 18px 14px; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="schriften.css">
+<style>
+.dr-top{background:#FFFFFF;border-bottom:1px solid #E4E4E7}
+.dr-top-in{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dr-top-in a.dr-logo{display:inline-flex;text-decoration:none}
+.dr-top-in a.dr-logo svg{width:220px;height:auto}
+.dr-top-in a.dr-back{font-family:Manrope,Arial,Verdana,sans-serif;font-weight:700;font-size:15px;color:#0F766E;text-decoration:none}
+.dr-top-in a.dr-back:hover{color:#0A0A0A}
+@media(max-width:560px){.dr-top-in a.dr-logo svg{width:170px}}
+h1,h2,h3,#dr-kv h1,#dr-kv h2,#dr-kv h3{font-family:Manrope,Arial,Verdana,sans-serif !important}
+</style>
+<style id="dr-chrome">
+/* Einheitliche Kopf- und Fußzeile (Navigation wie Startseite) */
+.dr-dd{position:relative}
+.dr-dd-btn::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px !important}
+.dr-dd-menu{display:none;position:absolute;top:100%;left:-14px;min-width:290px;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:16px;box-shadow:0 8px 28px rgba(10,10,10,.10);padding:8px;z-index:60;flex-direction:column;gap:2px}
+.dr-dd:hover .dr-dd-menu,.dr-dd:focus-within .dr-dd-menu{display:flex}
+.dr-dd-menu a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:15px;color:#0A0A0A}
+.dr-dd-menu a span{font-size:13px;color:#52525B;font-weight:400}
+.dr-dd-menu a:hover,.dr-dd-menu a:focus-visible{background:#D5F3EF;color:#0A0A0A}
+.dr-dd-label{display:block;padding:12px 14px 4px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F766E}
+.dr-dd-menu a.dr-dd-sub{padding-left:26px}
+header.dr-site-header nav>a,header.dr-site-header .dr-dd-btn{color:#0A0A0A}
+header.dr-site-header nav>a:hover,header.dr-site-header .dr-dd-btn:hover{color:#0F766E}
+footer.dr-site-footer a:hover{color:#14B8A6 !important}
+header.dr-site-header,footer.dr-site-footer{font-family:Raleway,Arial,Verdana,sans-serif;text-align:left}
+footer.dr-site-footer p{max-width:none}
+</style>
+</head>
+<body>
+<header class="dr-site-header" style="background: #FFFFFF; border-bottom: 1px solid #E4E4E7"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" aria-label="digitalrente Startseite" style="display: inline-flex; align-items: center; text-decoration: none"><svg aria-hidden="true" viewBox="490 492 4000 588" width="272" height="40" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#0A0A0A"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#0A0A0A"/></svg></a>
+<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-size: 16px; font-weight: 500">
+<!-- Menüpunkt „bAVdigital“ entfernt (wie index_Stefan, 30.11.2026) – Inhalt steht unter Leistungen → Digitale bAV -->
+<div class="dr-dd"><a href="index.html#loesungen" class="dr-dd-btn" aria-haspopup="true" style="text-decoration: none; padding: 12px 0">Leistungen</a>
+<div class="dr-dd-menu" role="menu">
+<a role="menuitem" href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html"><strong>Digitale bAV</strong><span>DR.bav.portal · DR.connect · DR.concept</span></a>
+<a role="menuitem" href="digitalrente-bkv_aktuell.html"><strong>Betriebliche Krankenversicherung</strong><span>DR.protect</span></a>
+<a role="menuitem" href="index.html#loesungen"><strong>Betriebliche Arbeitskraftabsicherung</strong><span>DR.protect</span></a>
+</div></div>
+<a href="index.html#ueber-uns" style="text-decoration: none; padding: 12px 0">Über uns</a>
+<div class="dr-dd"><a href="digitalrente-wissen-beitraege_aktuell.html" class="dr-dd-btn" aria-haspopup="true" style="text-decoration: none; padding: 12px 0">Wissen</a>
+<div class="dr-dd-menu" role="menu">
+<a role="menuitem" href="digitalrente-wissen-beitraege_aktuell.html"><strong>Beiträge</strong><span>Fachartikel rund um die bAV</span></a>
+<a role="menuitem" href="digitalrente-wissen-glossar_aktuell.html"><strong>Glossar</strong><span>Begriffe der betrieblichen Vorsorge</span></a>
+<!-- Downloads: Seite /wissen/downloads/ fehlt noch – Link wieder einfügen, sobald vorhanden -->
+<a role="menuitem" href="index.html#faq"><strong>FAQ</strong><span>Häufige Fragen zur bAV</span></a>
+<span class="dr-dd-label">Rechner</span>
+<a role="menuitem" class="dr-dd-sub" href="index.html#check"><strong>bAV-Check</strong><span>Wie fit ist Ihre bAV?</span></a>
+<a role="menuitem" class="dr-dd-sub" href="vorsorgekompass-rechner.html" aria-current="page"><strong>Vorsorgekompass</strong><span>Altersvorsorge-Strategie berechnen</span></a>
+<a role="menuitem" class="dr-dd-sub" href="kv-beitragsrechner.html"><strong>KV-Beitragsrechner</strong><span>Kranken- &amp; Pflegeversicherung im Ruhestand</span></a>
+<a role="menuitem" class="dr-dd-sub" href="digitalrente-altersvorsorgedepot-2027_aktuell.html#rechner"><strong>Altersvorsorgedepot 2027</strong><span>Riester vs. Altersvorsorgedepot</span></a>
+<a role="menuitem" class="dr-dd-sub" href="av-depot-rechner-2027.html"><strong>AV-Depot-Rechner 2027</strong><span>Förderung, Depot und Rente berechnen</span></a>
+</div></div>
+</nav></div></header>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <span class="hero-eyebrow">● Altersvorsorge-Rechner</span>
+  <h1>Ihre optimale<br><em>Altersvorsorge-Strategie</em></h1>
+  <p>Individuell, transparent und auf dem neuesten Stand – inkl. Altersvorsorgedepot 2027 und GRV-Rentenprognose.</p>
+  <div class="hero-chips">
+    <span class="hero-chip">GRV-Rentenprognose</span>
+    <span class="hero-chip">bAV + VWL + SV-Ersparnis</span>
+    <span class="hero-chip">Rürup-Rente</span>
+    <span class="hero-chip">Riester-Rente</span>
+    <span class="hero-chip">Altersvorsorgedepot 2027</span>
+    <span class="hero-chip">ETF-Depot</span>
+  </div>
+</section>
+
+<!-- ── Main ── -->
+<main class="main-wrap">
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <strong>Hinweis:</strong> Dieser Rechner liefert eine fundierte Orientierungshilfe auf Basis aktueller Gesetzeslage (Stand 2026). Er ersetzt keine individuelle Steuer- oder Finanzberatung. Alle Berechnungen sind Näherungswerte.
+  </div>
+
+  <!-- ── 1. Persönliche Angaben ── -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <h2>Persönliche Angaben</h2>
+    </div>
+    <div class="form-grid">
+      <div class="fld"><label>Alter</label><input type="number" id="alter" value="35" min="18" max="67"></div>
+      <div class="fld"><label>Renteneintrittsalter</label><input type="number" id="rente" value="67" min="60" max="70"></div>
+      <div class="fld"><label>Bruttogehalt / Jahr (€)</label><input type="number" id="brutto" value="50000" min="0" step="1000"></div>
+      <div class="fld"><label>Steuerklasse</label>
+        <select id="sklasse">
+          <option value="1">I – Ledig</option>
+          <option value="2">II – Alleinerziehend</option>
+          <option value="3">III – Verheiratet (höheres Eink.)</option>
+          <option value="4">IV – Verheiratet (gleiches Eink.)</option>
+          <option value="5">V – Verheiratet (niedrigeres Eink.)</option>
+          <option value="6">VI – Nebenjob</option>
+        </select>
+      </div>
+      <div class="fld"><label>Familienstand</label>
+        <select id="fstand">
+          <option value="ledig">Ledig</option>
+          <option value="verheiratet">Verheiratet</option>
+          <option value="geschieden">Geschieden / getrennt</option>
+          <option value="verwitwet">Verwitwet</option>
+        </select>
+      </div>
+      <div class="fld"><label>Bereits erworbene Rentenpunkte</label>
+        <input type="number" id="ep-vorh" value="0" min="0" max="60" step="0.5">
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label">Kinder</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <span style="font-size:13px;color:var(--text-muted)">Alter jedes Kindes angeben (wirkt sich auf Zulagen aus)</span>
+      <div style="display:flex;gap:6px">
+        <button class="chip chip-sm" onclick="addKind()">+ Kind</button>
+        <button class="chip chip-sm" onclick="removeKind()">– Kind</button>
+      </div>
+    </div>
+    <div id="kinder-container"></div>
+    <div id="kinder-summary" style="font-size:12px;color:var(--text-muted);margin-top:6px"></div>
+  </div>
+
+  <!-- ── 2. Krankenversicherung ── -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon blue">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#155E75" stroke-width="2" stroke-linecap="round"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+      </div>
+      <h2>Krankenversicherung</h2>
+    </div>
+    <div class="form-grid">
+      <div class="fld"><label>Krankenversicherung</label>
+        <select id="kv-art" onchange="kvChange()">
+          <option value="gkv">Gesetzlich (GKV)</option>
+          <option value="pkv">Privat (PKV)</option>
+          <option value="frei">Freiwillig gesetzlich</option>
+        </select>
+      </div>
+      <div class="fld" id="kv-kasse-wrap"><label>Krankenkasse</label>
+        <select id="kv-kasse" onchange="kvChange()">
+          <option value="16.1">TK – 16,1 %</option>
+          <option value="16.5">Barmer – 16,5 %</option>
+          <option value="15.9">AOK Bayern – 15,9 %</option>
+          <option value="16.3">DAK – 16,3 %</option>
+          <option value="16.0">KKH – 16,0 %</option>
+          <option value="15.8">HEK – 15,8 %</option>
+          <option value="16.8">IKK classic – 16,8 %</option>
+          <option value="custom">Eigenen Satz eingeben</option>
+        </select>
+      </div>
+      <div class="fld" id="kv-custom-wrap" style="display:none"><label>Eigener Beitragssatz (%)</label>
+        <input type="number" id="kv-custom" value="16.1" min="14" max="20" step="0.1" onchange="kvChange()">
+      </div>
+      <div class="fld" id="kv-pkv-wrap" style="display:none"><label>PKV-Monatsbeitrag (€)</label>
+        <input type="number" id="kv-pkv" value="400" min="0" step="10" onchange="kvChange()">
+      </div>
+    </div>
+    <div id="kv-info" class="d-box" style="margin-top:12px"></div>
+  </div>
+
+  <!-- ── 3. Berufliche Situation ── -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon amber">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F5C55" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      </div>
+      <h2>Berufliche Situation</h2>
+    </div>
+    <div class="form-grid">
+      <div class="fld"><label>Beschäftigungsstatus</label>
+        <select id="status" onchange="statusChange()">
+          <option value="angestellt">Angestellt</option>
+          <option value="selbststaendig">Selbstständig</option>
+          <option value="beamte">Beamter / Beamtin</option>
+          <option value="freiberuflich">Freiberuflich</option>
+        </select>
+      </div>
+      <div class="fld"><label>Monatliche Sparrate gesamt (€, bei bAV inkl. AG-Zuschuss und VWL vom AG)</label>
+        <input type="number" id="sparbetrag" value="300" min="0" step="25">
+      </div>
+    </div>
+    <div id="ag-felder" style="margin-top:16px">
+      <div class="section-label">Betriebliche Altersvorsorge &amp; VWL</div>
+      <div class="form-grid">
+        <div class="fld"><label>AG bietet bAV an?</label>
+          <select id="bav"><option value="ja">Ja</option><option value="nein">Nein</option><option value="weiss">Weiß nicht</option></select>
+        </div>
+        <div class="fld"><label>AG-Zuschuss zur bAV</label>
+          <select id="ag-zuschuss" onchange="agZuschChange()">
+            <option value="0">0 % (kein AG-Zuschuss)</option>
+            <option value="15" selected>15 % (Pflichtminimum)</option>
+            <option value="20">20 %</option>
+            <option value="25">25 %</option>
+            <option value="50">50 %</option>
+            <option value="100">100 % (volle Übernahme)</option>
+            <option value="custom">Eigener Wert</option>
+          </select>
+        </div>
+        <div class="fld" id="ag-custom-wrap" style="display:none"><label>AG-Zuschuss eigener Wert (%)</label>
+          <input type="number" id="ag-zuschuss-custom" value="15" min="0" max="100">
+        </div>
+        <div class="fld"><label>VWL vom Arbeitgeber (€ / Monat)</label>
+          <input type="number" id="vwl-ag" value="0" min="0" max="40" step="6.65">
+        </div>
+        <div class="fld"><label>Eigener VWL-Zuzahlbetrag (€ / Monat)</label>
+          <input type="number" id="vwl-eigen" value="0" min="0" max="100" step="5">
+        </div>
+      </div>
+      <div class="info-box" style="margin-top:10px">VWL werden direkt in die bAV eingebracht. Der VWL-AG-Anteil ist in Ihrer Sparrate enthalten und erhöht die Gesamteinzahlung nicht zusätzlich; VWL-Eigen fließt steuerfrei in die Entgeltumwandlung (innerhalb der 4.056 €-Grenze).</div>
+    </div>
+  </div>
+
+  <!-- ── 4. Präferenzen ── -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon purple">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D6336C" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+      </div>
+      <h2>Präferenzen</h2>
+    </div>
+    <div class="section-label" style="margin-bottom:8px">Ihre Priorität</div>
+    <div style="font-size:12px;color:var(--text-muted);margin:-2px 0 10px;line-height:1.5">Die Priorität verschiebt die Eignungswerte der Bausteine um bis zu ±12 Punkte und damit die Reihenfolge der Ergebnisse.</div>
+    <div class="chip-group">
+      <button class="chip on" data-g="prio" data-v="steuer" onclick="selChip(this)">Steuerersparnis</button>
+      <button class="chip" data-g="prio" data-v="flexibel" onclick="selChip(this)">Flexibilität</button>
+      <button class="chip" data-g="prio" data-v="rendite" onclick="selChip(this)">Rendite</button>
+      <button class="chip" data-g="prio" data-v="sicher" onclick="selChip(this)">Sicherheit</button>
+    </div>
+  </div>
+
+  <button class="cta-btn" onclick="berechne()">
+    Meine persönliche Altersvorsorge-Analyse starten →
+  </button>
+
+  <!-- ── Ergebnisse ── -->
+  <div id="erg"></div>
+
+</main>
+
+<!-- ── Footer ── -->
+<div class="footer">
+  <strong>VorsorgeKompass</strong> – Altersvorsorge-Rechner 2026<br>
+  Alle Angaben ohne Gewähr. Stand: 2026. Kein Ersatz für individuelle Steuer- und Finanzberatung.<br>
+  Quellen: BMF, DRV, Bundesregierung. Altersvorsorgedepot: Gesetzesbeschluss März 2026, Start 01.01.2027.<br>
+  Mehr zur Reform 2027: <a href="digitalrente-altersvorsorgedepot-2027_aktuell.html">Altersvorsorgedepot 2027 im Überblick</a>
+</div>
+<footer class="dr-site-footer" style="background: #0A0A0A; color: #FFFFFF; padding-top: 64px; padding-bottom: 40px"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span role="img" aria-label="digitalrente" style="display: inline-flex; align-items: center"><svg aria-hidden="true" viewBox="490 492 4000 588" width="231" height="34" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#FFFFFF"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#FFFFFF"/></svg></span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D4D4D8">Brucknerallee 39<br>41236 Mönchengladbach<br><a href="tel:+4921663102507" style="color: inherit; text-decoration: none">02166-310 2507</a><br><a href="mailto:hallo@digitalrente.net" style="color: inherit; text-decoration: none">hallo@digitalrente.net</a></p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Leistungen</p><a href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Digitale bAV (DR.bav.portal)</a><a href="digitalrente-bkv_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Krankenversicherung</a><a href="index.html#loesungen" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Arbeitskraftabsicherung</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Rechner</p><a href="index.html#check" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">bAV-Check</a><a href="vorsorgekompass-rechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Vorsorgekompass</a><a href="kv-beitragsrechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">KV-Beitragsrechner</a><a href="digitalrente-altersvorsorgedepot-2027_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Altersvorsorgedepot 2027</a><a href="av-depot-rechner-2027.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">AV-Depot-Rechner 2027</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Wissen</p><a href="digitalrente-wissen-beitraege_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Beiträge</a><a href="digitalrente-wissen-glossar_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Glossar</a><!-- Downloads: Seite fehlt noch --><a href="index.html#faq" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">FAQ</a><!-- Faire Betriebsrente: Seite fehlt noch --><a href="index.html#ueber-uns" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Über uns</a></div>
+</div>
+<div class="dr-partner" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding-top: 24px; padding-bottom: 28px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A1A1AA">Mitglied &amp; Partner</span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/gwoe-mitgliedsunternehmen.png" alt="Gemeinwohl-Ökonomie – Mitgliedsunternehmen" width="122" height="60" loading="lazy" style="display: block; height: 60px; width: auto"></span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/partner-mehrwert.png" alt="Partner der MehrWert GmbH für Finanzberatung und Vermittlung" width="190" height="42" loading="lazy" style="display: block; height: 42px; width: auto"></span></div>
+<div style="border-top: 1px solid #27272A; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #A1A1AA"><span>© 2026 digitalrente.net</span><span style="display: flex; gap: 24px"><a href="index.html#impressum" style="color: #A1A1AA">Impressum</a><a href="datenschutz.html" style="color: #A1A1AA">Datenschutz</a><a href="erstinformation.html" style="color: #A1A1AA">Erstinformation</a></span></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function downloadPdf(){
+  const src=document.getElementById('erg');
+  const btns=[...document.querySelectorAll('#erg .pdf-btn')];
+  if(typeof html2pdf==='undefined'){window.print();return;}
+  const name='VorsorgeKompass-Ergebnis-'+new Date().toISOString().slice(0,10)+'.pdf';
+  btns.forEach(b=>{b.disabled=true;b.textContent='PDF wird erstellt …';});
+  // saubere Kopie außerhalb des Layouts, damit nichts abgeschnitten wird
+  const host=document.createElement('div');
+  host.className='pdf-mode';
+  host.style.cssText='position:absolute;left:0;top:0;width:700px;overflow:visible;background:#fff;padding:0;margin:0;z-index:-1;';
+  const clone=src.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.style.cssText='display:block;width:700px;margin:0;padding:0;';
+  clone.querySelectorAll('[data-html2canvas-ignore]').forEach(n=>n.remove());
+  host.appendChild(clone);
+  document.body.appendChild(host);
+  const prevScroll=window.scrollY;
+  window.scrollTo(0,0);
+  html2pdf().set({
+    margin:[10,8,12,8],
+    filename:name,
+    image:{type:'jpeg',quality:0.95},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+    pagebreak:{mode:['css','legacy'],avoid:['.bst-card','.szen-grid','.d-box','.gar-box','.grv-box','.sv-box','.profile-grid']}
+  }).from(clone).save().catch(()=>window.print()).finally(()=>{
+    host.remove();
+    window.scrollTo(0,prevScroll);
+    btns.forEach(b=>{b.disabled=false;b.textContent='⬇ PDF Ergebnis herunterladen';});
+  });
+}
+const ST={prio:'steuer'};
+let kinder=[];
+
+function selChip(el){
+  const g=el.dataset.g;
+  document.querySelectorAll('[data-g="'+g+'"]').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on'); ST[g]=el.dataset.v;
+  const er=document.getElementById('erg');
+  if(g==='prio'&&er&&er.style.display==='block'&&er.innerHTML.trim())berechne(true);   // Ergebnis sofort an neue Priorität anpassen
+}
+function addKind(){kinder.push({alter:0});renderKinder();}
+function removeKind(){if(kinder.length>0){kinder.pop();renderKinder();}}
+function renderKinder(){
+  const c=document.getElementById('kinder-container');c.innerHTML='';
+  kinder.forEach((k,i)=>{
+    const d=document.createElement('div');d.className='kind-row';
+    d.innerHTML=`<div><span class="kind-label">Kind ${i+1} – Alter (Jahre)</span><input type="number" value="${k.alter}" min="0" max="25" style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);outline:none;" onchange="kinder[${i}].alter=parseInt(this.value)||0;updateKidSummary()"></div>
+    <div><span class="kind-label">Status</span><div class="kind-status" id="kid-status-${i}"></div></div>`;
+    c.appendChild(d);
+  });
+  updateKidSummary();
+}
+function updateKidSummary(){
+  kinder.forEach((k,i)=>{
+    const el=document.getElementById('kid-status-'+i);if(!el)return;
+    const a=parseInt(kinder[i].alter)||0;
+    if(a<18){el.innerHTML='<span style="color:var(--accent);font-weight:500;font-size:12px">✓ Förderberechtigt – 300 €/Jahr Zulage</span>';}
+    else if(a<25){el.innerHTML='<span style="color:var(--amber);font-size:12px">Ggf. berechtigt (18–24 J.)</span>';}
+    else{el.innerHTML='<span style="color:var(--text-light);font-size:12px">Kein Kindergeldanspruch</span>';}
+  });
+  const f=kinder.filter(k=>(parseInt(k.alter)||0)<18).length;
+  const e=kinder.filter(k=>{const a=parseInt(k.alter)||0;return a>=18&&a<25;}).length;
+  document.getElementById('kinder-summary').textContent=kinder.length>0?`${kinder.length} Kind(er) eingetragen – ${f} sicher förderberechtigt, ${e} ggf. (18–24 J.)`:'';}
+
+function kvChange(){
+  const art=document.getElementById('kv-art').value;
+  document.getElementById('kv-kasse-wrap').style.display=art==='pkv'?'none':'';
+  document.getElementById('kv-pkv-wrap').style.display=art==='pkv'?'':'none';
+  document.getElementById('kv-custom-wrap').style.display=(art!=='pkv'&&document.getElementById('kv-kasse').value==='custom')?'':'none';
+  renderKvInfo();
+}
+function renderKvInfo(){
+  const art=document.getElementById('kv-art').value;
+  const brutto=parseFloat(document.getElementById('brutto').value)||50000;
+  const bbg=69750;const info=document.getElementById('kv-info');
+  if(art==='pkv'){
+    const mon=parseFloat(document.getElementById('kv-pkv').value)||400;
+    const ag=Math.min(mon/2,508.59);
+    info.innerHTML=`<table class="detail-table"><tr><td>PKV-Monatsbeitrag</td><td>${fmt(mon)} €</td></tr><tr><td>AG-Anteil</td><td>${fmt(ag)} €</td></tr><tr><td>Ihr Eigenanteil / Monat</td><td>${fmt(mon-ag)} €</td></tr><tr><td>Jahreskosten Eigenanteil</td><td>${fmt((mon-ag)*12)} €</td></tr></table>`;
+  } else {
+    const sel=document.getElementById('kv-kasse').value;
+    const satz=sel==='custom'?parseFloat(document.getElementById('kv-custom').value)||16.1:parseFloat(sel);
+    const basis=Math.min(brutto,bbg);const an=basis*satz/100/2;
+    info.innerHTML=`<table class="detail-table"><tr><td>Gesamtbeitragssatz</td><td>${satz.toFixed(1)} % (Zusatzbeitrag: ${(satz-14.6).toFixed(1)} %)</td></tr><tr><td>Beitragsbemessungsgrundlage</td><td>${fmt(basis)} € / Jahr</td></tr><tr><td>AN-Anteil / Jahr</td><td>${fmt(an)} €</td></tr><tr><td>AG-Anteil / Jahr</td><td>${fmt(an)} €</td></tr>${art==='frei'?'<tr><td>Hinweis</td><td>Freiwillig: voller Beitrag selbst zu tragen</td></tr>':''}</table>`;
+  }
+}
+function agZuschChange(){document.getElementById('ag-custom-wrap').style.display=document.getElementById('ag-zuschuss').value==='custom'?'':'none';}
+function statusChange(){document.getElementById('ag-felder').style.display=(document.getElementById('status').value==='selbststaendig'||document.getElementById('status').value==='freiberuflich')?'none':'';}
+document.getElementById('kv-kasse').addEventListener('change',kvChange);
+
+function fmt(n){return new Intl.NumberFormat('de-DE').format(Math.round(n))}
+function fm(n){return new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)}
+// Bruttorendite p.a. = Effektivverzinsung der tatsächlich geleisteten Eigenbeiträge (monatlich, nachschüssig)
+// bis zum Endkapital (nach Produktkosten, vor nachgelagerter Besteuerung).
+function bruttoRend(mEigen,jahre,K){
+  const n=jahre*12;
+  if(!(mEigen>0)||!(K>0)||n<=0)return null;
+  const f=i=>Math.abs(i)<1e-12?mEigen*n:mEigen*(Math.pow(1+i,n)-1)/i;
+  let lo=-0.02,hi=0.25;
+  if(f(lo)>K)return Math.pow(1+lo,12)-1;
+  for(let k=0;k<80;k++){const mid=(lo+hi)/2;if(f(mid)<K)lo=mid;else hi=mid;}
+  return Math.pow(1+(lo+hi)/2,12)-1;
+}
+function pctS(x){return x==null?'–':(x*100).toFixed(1).replace('.',',')+' %';}
+function rendBox(v){
+  const r=v.K.map(k=>bruttoRend(v.eigenM,v.jahre,k));
+  return `<div class="rend-box">
+      <div class="szen-label-row">Bruttorendite p.a. auf Ihre tatsächlich eingezahlten Eigenbeiträge (${fm(v.eigenM)} € / Monat)</div>
+      <div class="szen-grid">
+        ${szH('Konservativ',pctS(r[0]),'bei 3 % Fondsrendite brutto','s1')}
+        ${szH('Ausgewogen',pctS(r[1]),'bei 6 % Fondsrendite brutto','s2')}
+        ${szH('Renditeorientiert',pctS(r[2]),'bei 8 % Fondsrendite brutto','s3')}
+      </div>
+      <div class="cost-note">Eigenleistung = ${v.defn}. Endkapital nach Kosten, vor Steuer im Alter.</div>
+    </div>`;
+}
+
+const BAR_HELP={
+ 'Sicherheit':'Einschätzung (feste Richtwerte): Garantien, Einlagen-/Insolvenzschutz und Schwankungsrisiko des Bausteins.',
+ 'Rendite':'Einschätzung (feste Richtwerte): erwartbare Wertentwicklung nach Kosten im Vergleich der Bausteine.',
+ 'Renditechance':'Einschätzung (feste Richtwerte): Chance auf Rendite, z. B. wegen hoher Aktienquote ohne Beitragsgarantie.',
+ 'Flexibilität':'Einschätzung (feste Richtwerte): Verfügbarkeit, Beitragsanpassung, Vererbbarkeit und Beleihbarkeit.',
+ 'Leistung':'Einschätzung (feste Richtwerte): Höhe der zu erwartenden Versorgung im Verhältnis zum letzten Gehalt.',
+ 'Staatl. Förderung':'Einschätzung: Höhe der staatlichen Zulagen. Beim Altersvorsorgedepot aus Ihrer berechneten Zulage abgeleitet, bei Riester nach Förderberechtigung und Kindern.',
+ 'Steuerersparnis':'Aus Ihrem Grenzsteuersatz abgeleitet (je höher der Steuersatz, desto höher der Balken).',
+ 'Steuer+SV-Ersparnis':'Wird aus Ihren Angaben berechnet: Grenzsteuersatz plus Sozialversicherungssatz (soweit unter der Beitragsbemessungsgrenze).',
+ 'Steuer + RV/AV-SV':'Wird aus Ihren Angaben berechnet: Grenzsteuersatz plus Renten-/Arbeitslosenversicherung; KV/PV-Ersparnis entfällt über der Beitragsbemessungsgrenze.',
+ 'Steuer (SV entfällt)':'Wird aus Ihrem Grenzsteuersatz berechnet; über der Beitragsbemessungsgrenze entsteht keine SV-Ersparnis.',
+ 'AG-Förderung+VWL':'Wird aus Ihren Angaben berechnet: Höhe des AG-Zuschusses (je Prozentpunkt 2 Punkte) plus Bonus bei VWL vom Arbeitgeber.'
+};
+function scoreHelpHtml(e){
+  const col=e.score>=80?'sehr gut geeignet (grün)':e.score>=65?'geeignet (blau)':'eingeschränkt geeignet (bernstein)';
+  const adjTxt=e.adj===0?'±0':(e.adj>0?'+':'−')+Math.abs(e.adj);
+  return `<div class="score-help-box" role="note">
+    <strong class="t">Was bedeutet ${e.score} von 100?</strong>
+    <div class="sh-why">${e.why||''}</div>
+    <div class="sh-calc"><strong>So kommt der Wert zustande:</strong> Basiswert ${e.base} ${e.adj<0?'−':'+'} ${Math.abs(e.adj)} Punkte Priorität „${PRIO_LBL[e.prio]}“ = <strong>${e.score}</strong>. (Der Baustein erreicht beim Kriterium „${PRIO_LBL[e.prio]}“ ${e.critVal} von 100; 50 ist neutral, daraus ergibt sich eine Anpassung von ${adjTxt} Punkten, maximal ±${PRIO_MAX}.)</div>
+    <ul>
+      <li><strong>Eignungswert, kein Rechenergebnis:</strong> Orientierung, wie gut der Baustein zu Ihrem Profil und Ihrer Priorität passt. Es ist keine Rendite, kein Hebel und keine Beratungsempfehlung.</li>
+      <li><strong>Grundlage:</strong> feste Basiswerte je Produkt (Steuer-/SV-Vorteil, Förderung, Kosten, Sicherheit, Flexibilität), an Status, Kinder und Förderberechtigung angepasst und durch Ihre Priorität verschoben. Die Kriterien „Steuerersparnis“ und „Rendite“ werden dabei aus Ihren Eingaben berechnet (Grenzsteuersatz, Zulagen, Bruttorendite auf Ihre Eigenleistung), „Flexibilität“ und „Sicherheit“ sind feste Einschätzungen.</li>
+      <li><strong>Verwendung:</strong> Die Bausteine sind nach diesem Wert sortiert (höchster zuerst). Ihr Wert liegt im Bereich „${col}“; ab 80 grün, 65–79 blau, darunter bernstein. Die Priorität können Sie oben unter „Präferenzen“ ändern, die Sortierung passt sich sofort an.</li>
+      <li><strong>Wirklich berechnet</strong> aus Ihren Eingaben werden die Euro-Beträge, das Endkapital, der Hebel und die Renditen in den Tabellen darunter. Die Balken unten zeigen Einzelkriterien (Erläuterung beim Darüberfahren).</li>
+    </ul></div>`;
+}
+function toggleScoreHelp(btn){
+  const card=btn.closest('.bst-card');const box=card&&card.querySelector('.score-help-box');if(!box)return;
+  const open=box.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
+}
+// ── Priorität: verschiebt den Eignungswert um bis zu ±12 Punkte ──
+const PRIO_LBL={steuer:'Steuerersparnis',flexibel:'Flexibilität',rendite:'Rendite',sicher:'Sicherheit'};
+const PRIO_MAX=12;
+function rendScore(r){return r==null?90:Math.max(0,Math.min(100,Math.round((r-0.03)/(0.09-0.03)*100)));}  // 3 % p.a. = 0, 9 % p.a. = 100
+// ── Steuer & KV/PV bei Auszahlung (Tarif 2026) ──
+function estT(z){z=Math.floor(Math.max(0,z));if(z<=12348)return 0;if(z<=17799){const y=(z-12348)/10000;return Math.floor((914.51*y+1400)*y);}if(z<=69878){const q=(z-17799)/10000;return Math.floor((173.10*q+2397)*q+1034.87);}if(z<=277825)return Math.floor(0.42*z-11135.63);return Math.floor(0.45*z-19470.38);}
+function taxX(x,sk){const spl=sk===3;const e=spl?2*estT(x/2):estT(x);const fr=spl?40700:20350;let s=0;if(e>fr)s=Math.min(0.055*e,0.119*(e-fr));return e+Math.round(s);}
+function dTax(base,add,sk){return Math.max(0,taxX(base+add,sk)-taxX(base,sk));}
+function kvpvOn(ann,ctx){ // freiwillig GKV: alle Einnahmen beitragspflichtig bis zur BBG (69.750 €/J.)
+  if(ctx.kvArt!=='frei')return 0;
+  const cap=Math.max(0,69750-ctx.rentJ);
+  return Math.min(ann,cap)*(ctx.satz/100+ctx.pvRate);
+}
+function auszahlung(key,K,ctx){
+  const sk=ctx.sk;let tax=0,soz=0;
+  if(key==='bAV'){
+    const f5=5*dTax(ctx.base,K/5,sk),reg=dTax(ctx.base,K,sk);
+    tax=Math.min(f5,reg);                       // Fünftelregelung mit Günstigerprüfung
+    const vb=K/120;                              // Kapitalleistung = 120 Monate Versorgungsbezug
+    const capM=Math.max(0,69750/12-ctx.rentJ/12);
+    if(ctx.kvArt==='gkv'){                       // Pflichtversichert (KVdR): KV-Freibetrag / PV-Freigrenze (2026: 197,75 €, hochgerechnet)
+      const kvB=Math.min(Math.max(0,vb-ctx.frei),capM);   // KV-Freibetrag (mit 3 % p.a. hochgerechnet)
+      const pvB=vb>ctx.frei?Math.min(vb,capM):0;           // PV-Freigrenze (mit 3 % p.a. hochgerechnet)
+      soz=120*(kvB*ctx.satz/100+pvB*ctx.pvRate);
+    }else if(ctx.kvArt==='frei'){                // Freiwillig: kein Freibetrag
+      soz=120*Math.min(vb,capM)*(ctx.satz/100+ctx.pvRate);
+    }
+  }else if(key==='Riester'||key==='AV-Depot'){   // 30 % Einmalauszahlung + 70 % Auszahlungsplan (20 J.)
+    const L=0.3*K,N=20,P=0.7*K/N;
+    tax=dTax(ctx.base,L,sk)+N*dTax(ctx.base,P,sk);
+    soz=kvpvOn(L,ctx)+N*kvpvOn(P,ctx);
+  }else if(key==='Rürup'){                       // nur Rente (20 J. angenommen), Besteuerungsanteil
+    const N=20,P=K/N;
+    tax=N*dTax(ctx.base,ctx.ba*P,sk);
+    soz=N*kvpvOn(P,ctx);
+  }else{                                         // ETF: Abgeltungsteuer 26,375 % auf 70 % des Gewinns, Sparerpauschbetrag 1.000 €
+    const gain=Math.max(0,K-ctx.invest),stg=Math.max(0,gain*0.7-1000);
+    tax=stg*0.26375;soz=kvpvOn(stg,ctx);
+  }
+  tax=Math.round(tax);soz=Math.round(soz);
+  return {tax,soz,net:K-tax-soz};
+}
+const HOW={'bAV':'100 % Kapital · Fünftelregelung · KV/PV über 120 Monate*','Rürup':'nur Rente (20 J. angenommen) · Besteuerungsanteil','Riester':'30 % Kapital + 70 % Auszahlungsplan (20 J.)','AV-Depot':'30 % Kapital + 70 % Auszahlungsplan (20 J.)','ETF-Depot':'Verkauf · Abgeltungsteuer auf 70 % des Gewinns'};
+function vergleichHtml(list,jahre,ctx){
+  list.forEach(v=>{v.pay=v.K.map(k=>auszahlung(v.short,k,ctx));});
+  const rows=list.map(v=>({v,r:v.K.map(k=>bruttoRend(v.eigenM,jahre,k)),n:v.pay.map(p=>bruttoRend(v.eigenM,jahre,p.net))}));
+  const cand=rows.filter(x=>!x.v.ref&&!x.v.warn);
+  const pick=(arr,i)=>{const c=arr.filter(x=>x[i==='r'?'r':'n'][1]!=null);return c.length?c.reduce((a,b)=>b[i][1]>a[i][1]?b:a):null;};
+  const best=pick(cand,'r'),bestN=pick(cand,'n');
+  const maxR=Math.max(0.01,...rows.map(x=>x.r[1]||0));
+  const maxN=Math.max(0.01,...rows.map(x=>x.n[1]||0));
+  const tr=rows.map(x=>{
+    const v=x.v,isBest=best&&x===best;
+    return `<tr class="${v.ref?'ref':''}"><td>${v.name}<small>${v.tag}${v.warn?' · Förderberechtigung prüfen':''}</small></td>
+      <td>${fm(v.eigenM)} €</td><td>${v.foerdM>0?'+ '+fm(v.foerdM)+' €':'–'}</td><td>${fm(v.gesM)} €</td>
+      <td>${fmt(v.K[1])} €</td>
+      <td class="rend">${pctS(x.r[0])}</td><td class="rend mid${isBest?' best':''}">${pctS(x.r[1])}</td><td class="rend">${pctS(x.r[2])}</td></tr>`;
+  }).join('');
+  const trN=rows.map(x=>{
+    const v=x.v,p=v.pay[1],isBest=bestN&&x===bestN,quote=v.K[1]>0?(p.tax+p.soz)/v.K[1]*100:0;
+    return `<tr class="${v.ref?'ref':''}"><td>${v.name}<small>${HOW[v.short]}</small></td>
+      <td>${fmt(v.K[1])} €</td><td class="neg">– ${fmt(p.tax)} €</td><td class="${p.soz>0?'neg':''}">${p.soz>0?'– '+fmt(p.soz)+' €':'0 €'}</td><td class="net">${fmt(p.net)} €</td>
+      <td>${quote.toFixed(1).replace('.',',')} %</td>
+      <td class="rend">${pctS(x.n[0])}</td><td class="rend mid${isBest?' best':''}">${pctS(x.n[1])}</td><td class="rend">${pctS(x.n[2])}</td></tr>`;
+  }).join('');
+  const bars=(key,mx)=>rows.map(x=>`<div class="vgl-bar-row"><span class="vgl-bar-lbl">${x.v.short}</span><div class="vgl-bar-track"><div class="vgl-bar-fill" style="width:${Math.max(2,Math.round(((x[key][1]||0)/mx)*100))}%;background:${x.v.col}"></div></div><span class="vgl-bar-val">${pctS(x[key][1])}</span></div>`).join('');
+  return `<div class="vgl-page" id="vgl" style="page-break-before:always;break-before:page">
+    <h3>Förderprodukte im Vergleich – Bruttorendite</h3>
+    <div class="vgl-sub">Gegenüberstellung nach ${jahre} Jahren Ansparzeit. Die Bruttorendite zeigt, wie sich die <strong>tatsächlich von Ihnen eingezahlten Eigenbeiträge</strong> (nach Abzug von Steuer-/SV-Ersparnis, ohne Zulagen und Arbeitgeberzuschüsse) pro Jahr verzinsen, wenn man das Endkapital vor Steuern im Alter ansetzt.</div>
+    <div class="vgl-scroll"><table class="vgl-table">
+      <thead><tr><th>Produkt</th><th>Eigenleistung<br>netto / Monat</th><th>Förderung &amp;<br>Zuschüsse / Monat</th><th>Gesamt-<br>einzahlung / Monat</th><th>Endkapital<br>(6 % brutto)</th><th>Rendite p.a.<br>3 % brutto</th><th>Rendite p.a.<br>6 % brutto</th><th>Rendite p.a.<br>8 % brutto</th></tr></thead>
+      <tbody>${tr}</tbody></table></div>
+    <div class="szen-label-row" style="margin-top:18px">Bruttorendite p.a. auf die Eigenleistung – Szenario „Ausgewogen“ (6 % Fondsrendite brutto)</div>
+    <div class="vgl-bars">${bars('r',maxR)}</div>
+    ${best?`<div class="info-box" style="margin-top:14px"><strong>Auf einen Blick:</strong> Im Szenario „Ausgewogen“ erzielt <strong>${best.v.name}</strong> mit ${pctS(best.r[1])} p.a. die höchste Bruttorendite auf Ihre Eigenleistung (Fondsrendite brutto: 6,0 %).</div>`:''}
+
+    <div class="vgl-sec">Nach Steuern und Kranken-/Pflegeversicherung bei Auszahlung</div>
+    <div class="vgl-sub">${ctx.text}</div>
+    <div class="vgl-scroll"><table class="vgl-table">
+      <thead><tr><th>Produkt / Auszahlung</th><th>Endkapital<br>(6 % brutto)</th><th>Einkommen-<br>steuer + Soli</th><th>KV / PV</th><th>Netto-<br>Auszahlung</th><th>Abzüge<br>gesamt</th><th>Rendite p.a.<br>3 % netto</th><th>Rendite p.a.<br>6 % netto</th><th>Rendite p.a.<br>8 % netto</th></tr></thead>
+      <tbody>${trN}</tbody></table></div>
+    ${ctx.grv?`<div class="vgl-sec" style="font-size:14px;margin-top:20px">Zum Vergleich: gesetzliche Rente (Hochrechnung) nach Steuern und KV/PV</div>
+    <div class="vgl-scroll"><table class="vgl-table">
+      <thead><tr><th>Gesetzliche Rentenversicherung</th><th>Brutto-Rente<br>/ Monat</th><th>Einkommen-<br>steuer / Monat</th><th>KV / Monat</th><th>PV / Monat</th><th>Netto-Rente<br>/ Monat</th><th>Anteil am heutigen<br>Netto-Einkommen</th></tr></thead>
+      <tbody><tr><td>GRV-Hochrechnung<small>${Number(ctx.grv.ep).toFixed(1).replace('.',',')} Entgeltpunkte · Rentenbeginn ${ctx.grv.rentenJahr}</small></td>
+        <td>${fm(ctx.grv.brutto)} €</td><td class="neg">– ${fm(ctx.grv.steuer)} €</td><td class="${ctx.grv.kv>0?'neg':''}">${ctx.grv.kv>0?'– '+fm(ctx.grv.kv)+' €':'0,00 €'}</td><td class="${ctx.grv.pv>0?'neg':''}">${ctx.grv.pv>0?'– '+fm(ctx.grv.pv)+' €':'0,00 €'}</td><td class="net">${fm(ctx.grv.netto)} €</td><td>${ctx.grv.nettoNow>0?Math.round(ctx.grv.netto/ctx.grv.nettoNow*100)+' %':'–'}</td></tr></tbody></table></div>
+    <div class="cost-note" style="text-align:left;margin-top:6px">Überschlägige Hochrechnung der GRV-Rente (steuerpflichtiger Anteil ${Math.round(ctx.grv.ba*1000)/10} % bei Rentenbeginn ${ctx.grv.rentenJahr}).${ctx.grv.pkv?' PKV: Beiträge werden privat gezahlt, ein Zuschuss der Rentenversicherung ist nicht berücksichtigt.':' KV-Anteil der Rentner ca. '+(ctx.satz/2).toFixed(2).replace('.',',')+' % (Hälfte des Krankenkassensatzes), PV voll '+(ctx.pvRate*100).toFixed(1).replace('.',',')+' %.'} Die Vorsorge-Bausteine oben kommen zu dieser Rente hinzu und erhöhen den steuerlichen Grundbetrag.</div>`:''}
+    ${ctx.freiNote?`<div class="info-box" style="margin-top:12px">${ctx.freiNote}</div>`:''}
+    <div class="szen-label-row" style="margin-top:18px">Rendite p.a. auf die Eigenleistung nach Steuern und KV/PV – Szenario „Ausgewogen“ (6 % Fondsrendite brutto)</div>
+    <div class="vgl-bars">${bars('n',maxN)}</div>
+    ${bestN?`<div class="info-box" style="margin-top:14px"><strong>Auf einen Blick (nach Abzügen):</strong> <strong>${bestN.v.name}</strong> erzielt im Szenario „Ausgewogen“ mit ${pctS(bestN.n[1])} p.a. die höchste Rendite nach Steuern und KV/PV (netto ${fmt(bestN.v.pay[1].net)} € von ${fmt(bestN.v.K[1])} € Endkapital).</div>`:''}
+    <div class="info-box vgl-ctx">Methodik &amp; Hinweise: Die Rendite ist ein interner Zinsfuß auf die monatlichen Eigenbeiträge. Förderung (Steuer-/SV-Ersparnis, Zulagen, AG-Zuschuss, VWL des Arbeitgebers) erhöht das Endkapital, nicht aber die Eigenleistung – deshalb liegt die Rendite über der Fondsrendite. Produktkosten sind berücksichtigt (bAV/Rürup/Riester 2,0 % p.a., Altersvorsorgedepot 1,0 % p.a., ETF 0,5 % p.a.). Die Netto-Betrachtung nutzt den Einkommensteuertarif 2026 (inkl. Solidaritätszuschlag, ohne Kirchensteuer) und die Werte von 2026 unverändert für die Zukunft; Alterseinkünfte sind vereinfacht aus der GRV-Prognose abgeleitet. bAV: Kapitalleistung voll steuerpflichtig (Fünftelregelung mit Günstigerprüfung); in der GKV wird sie als Versorgungsbezug auf 120 Monate verteilt, mit KV-Freibetrag bzw. PV-Freigrenze (2026: 197,75 € pro Monat, zur Berücksichtigung der Dynamisierung mit 3 % p.a. bis Rentenbeginn hochgerechnet), vollem KV-Satz und PV-Satz (3,6 %, kinderlos 4,2 %). Riester/Altersvorsorgedepot: höchstens 30 % als Einmalbetrag, der Rest als Auszahlungsplan (hier 20 Jahre), voll nachgelagert besteuert (Fünftelregelung nicht angesetzt). Rürup: keine Kapitalauszahlung möglich, daher Rentenbetrachtung. ETF: Abgeltungsteuer 26,375 % auf 70 % des Gewinns (Teilfreistellung 30 %), Sparerpauschbetrag 1.000 €. Eine Verbeitragung privater Erträge (Riester, Rürup, AVD, ETF) erfolgt nur bei freiwilliger GKV-Mitgliedschaft; bei Pflichtversicherung (KVdR) und PKV entfällt sie. Die Szenarien sind keine Prognose; individuelle Steuer- und Beitragsberechnung ersetzt dieser Überblick nicht.</div>
+  </div>`;
+}
+
+function stSatz(brutto,sk){
+  // Grenzsteuersatz (ca.) nach Einkommensteuertarif 2026: Grundfreibetrag 12.348 €, 14 %→23,97 % bis 17.799 €, 23,97 %→42 % bis 69.878 €, 42 % bis 277.825 €, danach 45 %.
+  // zvE-Näherung: Brutto abzgl. ca. 15 % Vorsorgeaufwendungen und 1.266 € Pauschalen; StKl. III = Splitting (halbes zvE), StKl. II = abzgl. 4.260 € Entlastungsbetrag.
+  let zve=Math.max(0,brutto*0.85-1266);
+  if(sk==3)zve=zve/2;else if(sk==2)zve=Math.max(0,zve-4260);
+  let r;
+  if(zve<=12348)r=0;
+  else if(zve<=17799)r=14+(zve-12348)/(17799-12348)*(23.97-14);
+  else if(zve<=69878)r=23.97+(zve-17799)/(69878-17799)*(42-23.97);
+  else if(zve<=277825)r=42;
+  else r=45;
+  return Math.round(r);
+}
+function kvKosten(brutto){
+  const art=document.getElementById('kv-art').value,bbg=69750;
+  if(art==='pkv'){const mon=parseFloat(document.getElementById('kv-pkv').value)||400;const ag=Math.min(mon/2,508.59);return{an:(mon-ag)*12,art:'PKV',svSatz:0};}
+  const sel=document.getElementById('kv-kasse').value;
+  const satz=sel==='custom'?parseFloat(document.getElementById('kv-custom').value)||16.1:parseFloat(sel);
+  const basis=Math.min(brutto,bbg);
+  if(art==='frei')return{an:basis*satz/100,art:'Freiwillig GKV',svSatz:satz/2/100};
+  return{an:basis*satz/100/2,art:'GKV',svSatz:satz/2/100};
+}
+function svG(brutto,kvArt){const kv=kvArt==='pkv'?0:kvKosten(brutto).svSatz;return kv+0.018+0.093+0.013;}
+function avdZ(eigenJahr,fK){
+  const s1=Math.min(eigenJahr,360)*0.5,s2=Math.max(0,Math.min(eigenJahr,1800)-360)*0.25;
+  const gz=Math.round(s1+s2),kz=fK*300;return{s1:Math.round(s1),s2:Math.round(s2),gz,kz,gesamt:gz+kz};
+}
+function ek(m,j,bR,k){const r=(bR-k)/12,n=j*12;if(r<=0)return m*n;return m*(Math.pow(1+r,n)-1)/r;}
+function grv(brutto,jahre,epV){
+  const avg=51944,epJ=Math.min(brutto/avg,2.0),epNeu=epJ*jahre,epG=epV+epNeu,rw=42.52;
+  return{epJ:Math.round(epJ*100)/100,epNeu:Math.round(epNeu*10)/10,epG:Math.round(epG*10)/10,rente:Math.round(epG*rw),rw};
+}
+function scoreRing(score){
+  const r=22,cx=26,cy=26,circ=2*Math.PI*r;
+  const dash=circ*(score/100),gap=circ-dash;
+  const col=score>=80?'#0F766E':score>=65?'#155E75':'#0F5C55';
+  return`<svg viewBox="0 0 52 52"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#E4E4E7" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-dasharray="${dash.toFixed(1)} ${gap.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})"/><text x="${cx}" y="${cy-2}" text-anchor="middle" class="score-num" font-family="Raleway" font-size="12" font-weight="600" fill="#0A0A0A">${score}</text><text x="${cx}" y="${cy+9}" text-anchor="middle" class="score-lbl" font-family="Raleway" font-size="8" fill="#52525B">/ 100</text></svg>`;
+}
+function szH(label,val,sub,cls){return`<div class="szen ${cls}"><div class="szen-title">${label}</div><div class="szen-val">${val}</div><div class="szen-sub">${sub}</div></div>`;}
+
+function berechne(noScroll){
+  const alter=parseInt(document.getElementById('alter').value)||35;
+  const rente=parseInt(document.getElementById('rente').value)||67;
+  const brutto=parseFloat(document.getElementById('brutto').value)||50000;
+  const sk=parseInt(document.getElementById('sklasse').value);
+  const fstand=document.getElementById('fstand').value;
+  const status=document.getElementById('status').value;
+  const bavVorh=document.getElementById('bav').value;
+  const sparbetrag=parseFloat(document.getElementById('sparbetrag').value)||300;
+  const vwlAg=parseFloat(document.getElementById('vwl-ag').value)||0;
+  const vwlEigen=parseFloat(document.getElementById('vwl-eigen').value)||0;
+  const agZuschSel=document.getElementById('ag-zuschuss').value;
+  // AG-Zuschuss: 0 % ist ein gültiger Wert (kein Zuschuss) – leeres/ungültiges Eigenwert-Feld zählt ebenfalls als 0 %
+  const agZuschRaw=agZuschSel==='custom'?parseFloat(document.getElementById('ag-zuschuss-custom').value):parseFloat(agZuschSel);
+  const agZuschPct=Number.isFinite(agZuschRaw)?Math.min(100,Math.max(0,agZuschRaw)):0;
+  const kvArt=document.getElementById('kv-art').value;
+  const epVorh=parseFloat(document.getElementById('ep-vorh').value)||0;
+  const prio=ST.prio;
+
+  const fK=kinder.filter(k=>(parseInt(k.alter)||0)<18).length;
+  const eK=kinder.filter(k=>{const a=parseInt(k.alter)||0;return a>=18&&a<25;}).length;
+  const gFK=fK+eK;
+
+  const jahre=Math.max(1,rente-alter);
+  const ss=stSatz(brutto,sk);
+  const kv=kvKosten(brutto);
+  const svGes=svG(brutto,kvArt);
+  const pvB=brutto*0.018,rvB=brutto*0.093,alvB=brutto*0.013;
+  const sozAbzug=kv.an+pvB+rvB+alvB;
+  const netto=brutto-brutto*(ss/100)-sozAbzug;
+  const sparJahr=sparbetrag*12;
+  const oberBBG=brutto>=69750;              // über KV/PV-Beitragsbemessungsgrenze 2026 (69.750 €)
+  const oberRV=brutto>=101400;              // über RV/ALV-Beitragsbemessungsgrenze 2026 (101.400 €)
+  // SV-Ersparnis nur für Beitragsanteile unterhalb der jeweiligen BBG: RV 9,3 % + ALV 1,3 % bis 101.400 €, KV/PV bis 69.750 €
+  const svRvAv=oberRV?0:0.093+0.013;
+  const svKvPv=oberBBG?0:Math.max(0,svGes-0.093-0.013);
+  const svEff=svRvAv+svKvPv;
+  const grvData=grv(brutto,jahre,epVorh);
+  const rentenSt=Math.max(15,ss-15);
+
+  const erg=[];
+
+  // GRV
+  if(status==='beamte'){
+    erg.push({titel:'Beamtenversorgung',sub:'Staatliche Pension – automatisch aktiv',pills:[{t:'Pflichtabsicherung',c:'green'}],score:95,bars:[{l:'Sicherheit',v:100,c:'#0F766E'},{l:'Leistung',v:85,c:'#155E75'},{l:'Flexibilität',v:10,c:'#0F5C55'}],ht:'Bis zu 71,75 % des letzten Bruttogehalts nach 40 Dienstjahren. Ergänzende private Vorsorge sinnvoll.'});
+    erg[erg.length-1].crit={steuer:50,flexibel:10,rendite:50,sicher:100};
+    erg[erg.length-1].why='Basiswert 95/100: Die Pension ist staatlich garantiert und läuft automatisch. Ergänzende private Vorsorge schließt die Versorgungslücke.';
+  } else {
+    erg.push({titel:'Gesetzliche Rentenversicherung (GRV)',sub:'Pflichtbeitrag – bereits aktiv',pills:[{t:'Pflichtbaustein',c:'green'}],score:90,bars:[{l:'Sicherheit',v:90,c:'#0F766E'},{l:'Rendite',v:35,c:'#155E75'},{l:'Flexibilität',v:10,c:'#0F5C55'}],grvData,rvB,rente,ht:`AN-Beitrag: ${fmt(rvB)} € / Jahr. Rentenwert ab 01.07.2026: ${grvData.rw.toFixed(2).replace('.',',')} € / EP.`});
+    erg[erg.length-1].crit={steuer:50,flexibel:10,rendite:35,sicher:90};
+    erg[erg.length-1].why='Basiswert 90/100: Pflichtbaustein mit hoher Sicherheit, aber geringer Flexibilität und begrenzter Rendite. Er ist bereits aktiv und wird nicht gewählt.';
+  }
+
+  // bAV
+  if(status==='angestellt'&&bavVorh!=='nein'){
+    const vwlEJ=vwlEigen*12;
+    // Sparrate = Gesamtbeitrag INKL. AG-Zuschuss und VWL vom Arbeitgeber (Grenze 4.056 € gilt für alle Beiträge zusammen)
+    const gesSpar=Math.min(sparJahr,Math.max(0,4056-vwlEJ));
+    const vwlAJ=Math.min(vwlAg*12,gesSpar);   // VWL AG ist in der Sparrate enthalten
+    const restSpar=gesSpar-vwlAJ;             // Entgeltumwandlung + AG-Zuschuss
+    const agZ=Math.round(restSpar*agZuschPct/(100+agZuschPct));
+    const anSpar=restSpar-agZ;                // Eigenbeitrag aus Entgeltumwandlung
+    const euG=anSpar+vwlEJ;                   // Entgeltumwandlung AN inkl. VWL-Eigen
+    const stErs=Math.round(euG*ss/100);
+    const svErs=Math.round(euG*svEff);
+    const gesamtE=euG+agZ+vwlAJ;
+    const nettoAuf=Math.max(0,euG-stErs-svErs);
+    const bM=gesamtE/12;
+    erg.push({titel:'Betriebliche Altersvorsorge (Entgeltumwandlung + VWL)',sub:`Steuerfrei + SV-frei bis 4.056 € / Jahr (${agZuschPct>0?'Sparrate inkl. '+agZuschPct+' % AG-Zuschuss':'ohne AG-Zuschuss'})`,pills:[{t:'Empfohlen',c:'green'},{t:`Hebel ${nettoAuf>0?(gesamtE/nettoAuf).toFixed(1)+'x':'–'}`,c:'blue'}],score:92,bars:[{l:oberRV?'Steuer (SV entfällt)':oberBBG?'Steuer + RV/AV-SV':'Steuer+SV-Ersparnis',v:Math.min(100,Math.round((ss+svEff*100)*1.4)),c:'#155E75'},{l:'AG-Förderung+VWL',v:Math.min(100,agZuschPct*2+(vwlAJ>0?15:0)),c:'#0F766E'},{l:'Flexibilität',v:25,c:'#0F5C55'}],bav:{euG,stErs,svErs,svPct:Math.round(svEff*1000)/10,agZ,vwlAJ,vwlEJ,gesamtE,nettoAuf,agZuschPct,oberBBG,oberRV,bM,b3:ek(bM,jahre,0.03,0.02),b6:ek(bM,jahre,0.06,0.02),b8:ek(bM,jahre,0.08,0.02),jahre},ht:`Nachgelagerte Besteuerung. Niedrigeres SV-Brutto kann leicht geringere GRV-Ansprüche ergeben.`});
+    erg[erg.length-1].crit={steuer:Math.min(100,Math.round((ss+svEff*100)*1.4)),flexibel:25,rendite:rendScore(bruttoRend(nettoAuf/12,jahre,ek(bM,jahre,0.06,0.02))),sicher:60};
+    erg[erg.length-1].why='Basiswert 92/100 für Angestellte: Steuer- und SV-Ersparnis sowie ein möglicher AG-Zuschuss machen die bAV meist zum wirksamsten Baustein. Abzüge gibt es für die geringe Flexibilität (nachgelagerte Besteuerung, KV/PV auf Auszahlungen). Der Basiswert ändert sich nicht, wenn Sie Zuschuss oder Sparrate anpassen – das sehen Sie im Hebel und in den Beträgen.';
+    erg[erg.length-1].vgl={name:'Betriebliche Altersvorsorge (bAV)',short:'bAV',col:'#0F766E',tag:agZuschPct>0?'Entgeltumwandlung inkl. AG-Zuschuss':'Entgeltumwandlung ohne AG-Zuschuss',jahre,eigenM:nettoAuf/12,foerdM:(stErs+svErs+agZ+vwlAJ)/12,gesM:gesamtE/12,K:[ek(bM,jahre,0.03,0.02),ek(bM,jahre,0.06,0.02),ek(bM,jahre,0.08,0.02)],defn:'Eigenbeitrag abzüglich Steuer- und SV-Ersparnis (ohne AG-Zuschuss und VWL des Arbeitgebers)'};
+  }
+
+  // Rürup – immer
+  {
+    const rurupMax=Math.min(sparJahr,sk===3?61652:30826);
+    const abzug=Math.round(rurupMax*(ss/100));
+    const rM=rurupMax/12;
+    erg.push({titel:'Basis-Rente (Rürup)',sub:`Sonderausgabenabzug bis ${sk===3?'61.652':'30.826'} € / Jahr · Kosten: 2 % p.a.`,pills:[{t:status==='selbststaendig'||status==='freiberuflich'?'Ideal für Selbstständige':'Steuerlich attraktiv',c:'blue'}],score:status==='selbststaendig'||status==='freiberuflich'?92:70,bars:[{l:'Steuerersparnis',v:Math.min(100,ss*2.5),c:'#155E75'},{l:'Sicherheit',v:80,c:'#0F766E'},{l:'Flexibilität',v:20,c:'#0F5C55'}],rurup:{rurupMax,abzug,rM,r3:ek(rM,jahre,0.03,0.02),r6:ek(rM,jahre,0.06,0.02),r8:ek(rM,jahre,0.08,0.02),jahre,ss},ht:`Nicht vererbbar/beleihbar. Vollständige nachgelagerte Besteuerung.${status==='angestellt'?' Für Angestellte interessant ab ~42 % Grenzsteuersatz.':''}`});
+    erg[erg.length-1].crit={steuer:Math.min(100,Math.round(ss*2.5)),flexibel:20,rendite:rendScore(bruttoRend((rurupMax-abzug)/12,jahre,ek(rM,jahre,0.06,0.02))),sicher:80};
+    erg[erg.length-1].why=(status==='selbststaendig'||status==='freiberuflich')?'Basiswert 92/100: Für Selbstständige und Freiberufler ohne Zugang zu bAV und Riester besonders geeignet, weil Beiträge hoch als Sonderausgaben absetzbar sind.':'Basiswert 70/100 für Angestellte: Steuerlich attraktiv, aber nicht vererbbar, nicht beleihbar und ohne Kapitalauszahlung. Sinnvoll vor allem bei hohem Grenzsteuersatz (ab ca. 42 %) und nach Ausschöpfen der bAV.';
+    erg[erg.length-1].vgl={name:'Basis-Rente (Rürup)',short:'Rürup',col:'#155E75',tag:'Sonderausgabenabzug',jahre,eigenM:(rurupMax-abzug)/12,foerdM:abzug/12,gesM:rurupMax/12,K:[ek(rM,jahre,0.03,0.02),ek(rM,jahre,0.06,0.02),ek(rM,jahre,0.08,0.02)],defn:'Einzahlung abzüglich Steuerersparnis'};
+  }
+
+  // Riester – immer
+  {
+    const gz=175,kz=gFK*300,total=gz+kz;
+    const eigenMin=Math.max(60,brutto*0.04-total);
+    const riesterBer=(status==='angestellt'||status==='beamte')||(fstand==='verheiratet'&&(sk===3||sk===4||sk===5));
+    const rM=(eigenMin+total)/12;
+    const garantie=(eigenMin+total)*jahre;
+    const fQ=jahre>=30?'ca. 40–60 %':jahre>=20?'ca. 25–45 %':jahre>=10?'ca. 10–30 %':'unter 20 %';
+    erg.push({titel:'Riester-Rente',sub:`Zulage: ${fmt(total)} € / Jahr · Kosten: 2 % p.a. · Beitragsgarantie`,pills:[{t:!riesterBer?'Nur f. Förderberechtigte':gFK>=2?'Attraktiv mit Kindern':'Für Pflichtversicherte',c:!riesterBer?'amber':gFK>=2?'green':'blue'}],score:!riesterBer?38:gFK>=2?76:63,bars:[{l:'Staatl. Förderung',v:gFK>=2?85:riesterBer?55:20,c:'#D6336C'},{l:'Sicherheit',v:90,c:'#0F766E'},{l:'Rendite',v:30,c:'#155E75'}],riester:{total,gz,kz,eigenMin,rM,r1:ek(rM,jahre,0.01,0.02),r3:ek(rM,jahre,0.03,0.02),r6:ek(rM,jahre,0.06,0.02),garantie,jahre,gFK,eK,fQ,riesterBer}});
+    erg[erg.length-1].crit={steuer:gFK>=2?85:riesterBer?55:20,flexibel:30,rendite:rendScore(bruttoRend(eigenMin/12,jahre,Math.max(ek(rM,jahre,0.06,0.02),garantie))),sicher:90};
+    erg[erg.length-1].why=!riesterBer?'Basiswert 38/100: Ihr Status lässt keinen direkten Riester-Förderanspruch erkennen. Ohne Zulagen sinkt der Wert deutlich.':gFK>=2?'Basiswert 76/100: Zwei oder mehr zulageberechtigte Kinder erhöhen die Förderung und damit den Wert gegenüber dem Standardfall (Basiswert 63/100). Abzüge für Kosten und Garantiebegrenzung der Fondsquote.':'Basiswert 63/100 für Förderberechtigte ohne mehrere Kinder: Zulagen und Beitragsgarantie stehen höheren Kosten und einer begrenzten Fondsquote gegenüber.';
+    erg[erg.length-1].vgl={name:'Riester-Rente',short:'Riester',col:'#D6336C',tag:'Zulagen · Beitragsgarantie',jahre,warn:!riesterBer,eigenM:eigenMin/12,foerdM:total/12,gesM:rM,K:[Math.max(ek(rM,jahre,0.03,0.02),garantie),Math.max(ek(rM,jahre,0.06,0.02),garantie),Math.max(ek(rM,jahre,0.08,0.02),garantie)],defn:'Mindesteigenbeitrag ohne Zulagen (ohne Steuervorteil der Günstigerprüfung)'};
+  }
+
+  // AVD
+  {
+    const avdEJ=Math.min(sparJahr,1800);
+    const avd=avdZ(avdEJ,fK);const avdEvtl=avdZ(avdEJ,gFK);
+    const avdM=(avdEJ+avd.gesamt)/12+Math.max(0,sparJahr-1800)/12;
+    erg.push({titel:'Altersvorsorgedepot (ab 01.01.2027)',sub:`Zulage: ${fmt(avd.gesamt)} € / Jahr${fK!==gFK?' (ggf. '+fmt(avdEvtl.gesamt)+' €)':''} · Kosten: 1,0 % p.a.`,pills:[{t:'Ab 2027 – Riester-Nachfolger',c:'green'},{t:'Keine Garantie',c:'amber'}],score:87,bars:[{l:'Staatl. Förderung',v:Math.min(100,Math.round(avd.gesamt/9)),c:'#D6336C'},{l:'Renditechance',v:75,c:'#155E75'},{l:'Flexibilität',v:65,c:'#0F5C55'}],avd:{eigen:avdEJ,s1:avd.s1,s2:avd.s2,kz:avd.kz,kzEvtl:avdEvtl.kz,gesamt:avd.gesamt,gEvtl:avdEvtl.gesamt,fK,eK,avdM,jahre,ss,rentenSt,junger:alter<25,v3:ek(avdM,jahre,0.03,0.01),v6:ek(avdM,jahre,0.06,0.01),v8:ek(avdM,jahre,0.08,0.01)},ht:null});
+    erg[erg.length-1].crit={steuer:Math.min(100,Math.round(avd.gesamt/9)),flexibel:65,rendite:rendScore(bruttoRend(sparbetrag,jahre,ek(avdM,jahre,0.06,0.01))),sicher:40};
+    erg[erg.length-1].why='Basiswert 87/100: Gleiche staatliche Förderung wie Riester, aber niedrigere Kosten (1,0 % p.a.), keine Garantiepflicht und Aktienquote bis 100 %. Abzüge, weil das Produkt erst ab 2027 verfügbar ist und keine Garantie bietet.';
+    erg[erg.length-1].vgl={name:'Altersvorsorgedepot (ab 2027)',short:'AV-Depot',col:'#0D9488',tag:'Zulagen · ohne Garantie',jahre,eigenM:sparbetrag,foerdM:avd.gesamt/12,gesM:avdM,K:[ek(avdM,jahre,0.03,0.01),ek(avdM,jahre,0.06,0.01),ek(avdM,jahre,0.08,0.01)],defn:'Ihre Sparrate ohne staatliche Zulagen'};
+  }
+
+  // ETF
+  {
+    erg.push({titel:'Freies ETF-/Aktien-Depot',sub:`Sparrate ${fmt(sparbetrag)} € / Monat · Kosten: 0,5 % p.a.`,pills:[{t:'Flexibel',c:'blue'},{t:'Keine Bindung',c:'amber'}],score:78,bars:[{l:'Rendite',v:82,c:'#155E75'},{l:'Flexibilität',v:100,c:'#0F5C55'},{l:'Steuerersparnis',v:10,c:'#D6336C'}],etf:{v3:ek(sparbetrag,jahre,0.03,0.005),v6:ek(sparbetrag,jahre,0.06,0.005),v8:ek(sparbetrag,jahre,0.08,0.005),jahre},ht:null});
+    erg[erg.length-1].crit={steuer:10,flexibel:100,rendite:rendScore(bruttoRend(sparbetrag,jahre,ek(sparbetrag,jahre,0.06,0.005))),sicher:25};
+    erg[erg.length-1].why='Basiswert 78/100: Hohe Rendite und volle Flexibilität (jederzeit verfügbar), aber keine Förderung und keine Steuerersparnis in der Ansparphase. Dient als Vergleichsmaßstab zu den geförderten Bausteinen.';
+    erg[erg.length-1].vgl={name:'Freies ETF-/Aktien-Depot',short:'ETF-Depot',col:'#0F5C55',tag:'ohne Förderung (Referenz)',jahre,ref:true,eigenM:sparbetrag,foerdM:0,gesM:sparbetrag,K:[ek(sparbetrag,jahre,0.03,0.005),ek(sparbetrag,jahre,0.06,0.005),ek(sparbetrag,jahre,0.08,0.005)],defn:'Ihre Sparrate (keine Förderung)'};
+  }
+
+  // Priorität anwenden: Basiswert ± bis zu 12 Punkte, je nachdem wie gut der Baustein zum gewählten Kriterium passt (50 = neutral)
+  erg.forEach(e=>{
+    e.base=e.score;e.prio=prio;e.critVal=e.crit?e.crit[prio]:50;
+    e.adj=Math.round((e.critVal-50)/50*PRIO_MAX);
+    e.score=Math.max(1,Math.min(99,e.base+e.adj));
+  });
+  erg.sort((a,b)=>b.score-a.score);
+
+  const sparMonNetto=Math.round(netto/12);
+  const sparQ=sparMonNetto>0?Math.round(sparbetrag/sparMonNetto*100):0;
+
+  let html=`
+  <div class="erg-header" style="margin-top:32px">
+    <div>
+      <h2>Ihre persönliche Analyse</h2>
+      <p>Bausteine sortiert nach Eignung für Ihr Profil</p>
+    </div>
+    <button class="vgl-jump" data-html2canvas-ignore="true" onclick="document.getElementById('vgl').scrollIntoView({behavior:'smooth',block:'start'})">Förderprodukte-Vergleich ↓</button>
+    <button class="pdf-btn" data-html2canvas-ignore="true" onclick="downloadPdf()">⬇ PDF Ergebnis herunterladen</button>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-header"><div class="card-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div><h2>Ihr Profil auf einen Blick</h2></div>
+    <div class="profile-grid">
+      <div class="p-met"><div class="p-met-val">${fmt(brutto)} €</div><div class="p-met-lbl">Bruttogehalt / Jahr</div></div>
+      <div class="p-met"><div class="p-met-val">${ss} %</div><div class="p-met-lbl">Grenzsteuersatz (ca.)</div></div>
+      <div class="p-met"><div class="p-met-val">${jahre} J.</div><div class="p-met-lbl">Bis zur Rente</div></div>
+    </div>
+    <div class="profile-grid" style="margin-top:10px">
+      <div class="p-met"><div class="p-met-val">${fmt(netto/12)} €</div><div class="p-met-lbl">Netto / Monat (ca.)</div></div>
+      <div class="p-met"><div class="p-met-val">${fmt(sparbetrag)} €</div><div class="p-met-lbl">Sparrate / Monat</div></div>
+      <div class="p-met"><div class="p-met-val">${Math.min(sparQ,999)} %</div><div class="p-met-lbl">Sparquote Netto</div></div>
+    </div>
+    <div class="d-box" style="margin-top:12px">
+      <table class="detail-table">
+        <tr><td>KV-Eigenanteil / Jahr</td><td>${fmt(kv.an)} € (${kv.art})</td></tr>
+        <tr><td>Rentenversicherung AN / Jahr</td><td>${fmt(rvB)} €</td></tr>
+        <tr><td>Pflege- + Arbeitslosenvers. / Jahr</td><td>${fmt(pvB+alvB)} €</td></tr>
+        <tr><td>Sozialabgaben AN gesamt / Jahr</td><td>${fmt(sozAbzug)} €</td></tr>
+        ${kinder.length>0?`<tr><td>Förderberechtigt (AVD/Riester)</td><td>${fK} sicher + ${eK} ggf.</td></tr>`:''}
+      </table>
+    </div>
+    ${sparQ>35?'<div class="info-box warn" style="margin-top:10px">Sparrate sehr hoch – dauerhafte Tragbarkeit prüfen.</div>':sparQ<10&&jahre>10?'<div class="info-box warn" style="margin-top:10px">Sparquote unter 10 % vom Netto – für langfristige Altersvorsorge oft zu gering.</div>':''}
+  </div>
+
+  <h3 style="font-family:\'Raleway\',Arial,Verdana,sans-serif;font-size:20px;font-weight:800;margin:0 0 16px;color:var(--text)">Ihre Vorsorge-Bausteine</h3>
+  <p class="score-note">Der Wert im Kreis (0–100) ist ein <strong>Orientierungswert für die Eignung</strong> des Bausteins in Ihrer Situation – kein Rechenergebnis, keine Rendite und kein Hebel. Er berücksichtigt Ihre gewählte Priorität (bis zu ±12 Punkte) und dient der Sortierung; berechnet werden die Beträge, Endkapitalwerte und Renditen darunter.<span data-html2canvas-ignore="true"> Ein Klick auf den Kreis zeigt die Erläuterung zum jeweiligen Baustein.</span></p>`;
+
+  erg.forEach((e,i)=>{
+    html+=`<div class="bst-card${i===0?' top':''}">
+      <div class="bst-header">
+        <div>
+          <div class="bst-badges">${e.pills.map(p=>`<span class="pill ${p.c}">${p.t}</span>`).join('')}</div>
+          <div class="bst-title">${e.titel}</div>
+          <div class="bst-sub">${e.sub}</div>
+        </div>
+        <button type="button" class="score-ring" aria-expanded="false" aria-label="Eignungswert ${e.score} von 100 – Erläuterung anzeigen" title="Eignungswert ${e.score} von 100 – klicken für Erläuterung" onclick="toggleScoreHelp(this)">${scoreRing(e.score)}<span class="score-q" data-html2canvas-ignore="true">?</span></button>
+      </div>
+      ${scoreHelpHtml(e)}`;
+
+    if(e.grvData){
+      const g=e.grvData;
+      html+=`<div class="grv-box">
+        <div style="font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Überschlägige GRV-Rentenprognose – Renteneintritt mit ${e.rente} Jahren</div>
+        <div class="grv-big">ca. ${fmt(g.rente)} €<span style="font-size:18px;color:var(--accent-mid)"> / Monat</span></div>
+        <div class="grv-lbl">Bruttorente vor Steuern und KV-Beitrag im Alter</div>
+        <table class="detail-table">
+          <tr><td>Bereits erworbene EP</td><td>${epVorh.toFixed(1)} EP</td></tr>
+          <tr><td>EP pro Jahr (Brutto ${fmt(brutto)} € / Ø ${fmt(51944)} €)</td><td>${g.epJ} EP / J.</td></tr>
+          <tr><td>Neue EP in ${jahre} Jahren</td><td>+ ${g.epNeu} EP</td></tr>
+          <tr><td>Entgeltpunkte gesamt</td><td>${g.epG} EP</td></tr>
+          <tr><td style="font-weight:600;color:var(--text)">Monatliche Bruttorente (überschlägig)</td><td>${fmt(g.rente)} €</td></tr>
+        </table>
+      </div>
+      <div class="info-box" style="margin-top:8px">Näherungsrechnung (Rentenwert ${g.rw.toFixed(2).replace('.',',')} € / EP, West, ab 01.07.2026). Tatsächliche Rente abhängig von vollständiger Erwerbsbiografie und zukünftigen Rentensteigerungen.</div>`;
+    }
+
+    if(e.bav){
+      const d=e.bav;
+      html+=`<div class="d-box"><table class="detail-table dt3"><tr class="dt-head"><td></td><td>pro Jahr</td><td>pro Monat</td></tr>
+        <tr><td>Eigenbeitrag Entgeltumwandlung (inkl. VWL-Eigen)</td><td>${fmt(d.euG)} €</td><td>${fm(d.euG/12)} €</td></tr>${d.vwlEJ>0?`<tr style="color:var(--text-muted)"><td style="padding-left:14px">davon VWL-Eigenbetrag</td><td>${fmt(d.vwlEJ)} €</td><td>${fm(d.vwlEJ/12)} €</td></tr>`:''}</table></div>
+      <div class="sv-box">
+        <div class="sv-box-title">Ersparnisse durch Entgeltumwandlung</div>
+        <table class="detail-table dt3">
+          <tr class="dt-head"><td></td><td>pro Jahr</td><td>pro Monat</td></tr>
+          <tr style="color:var(--accent)"><td>Steuerersparnis (${ss} %)</td><td>– ${fmt(d.stErs)} €</td><td>– ${fm(d.stErs/12)} €</td></tr>
+          <tr style="color:var(--accent)"><td>SV-Ersparnis AN (${d.svPct} %)${d.oberRV?' <span class="pill amber" style="font-size:9px">über BBG – keine SV-Ersparnis</span>':d.oberBBG?' <span class="pill amber" style="font-size:9px">über KV/PV-BBG</span>':''}</td><td>– ${fmt(d.svErs)} €</td><td>– ${fm(d.svErs/12)} €</td></tr>
+          <tr style="font-weight:600;color:var(--blue)"><td>Gesamtersparnis</td><td>– ${fmt(d.stErs+d.svErs)} €</td><td>– ${fm((d.stErs+d.svErs)/12)} €</td></tr>
+        </table>
+      </div>
+      <div class="d-box">
+        <table class="detail-table dt3">
+          <tr class="dt-head"><td></td><td>pro Jahr</td><td>pro Monat</td></tr>
+          <tr style="color:var(--accent)"><td>AG-Zuschuss (${d.agZuschPct>0?d.agZuschPct+' % – in Ihrer Sparrate enthalten':'kein Zuschuss'})</td><td>+ ${fmt(d.agZ)} €</td><td>+ ${fm(d.agZ/12)} €</td></tr>
+          ${d.vwlAJ>0?`<tr style="color:var(--accent)"><td>VWL AG (in Ihrer Sparrate enthalten)</td><td>+ ${fmt(d.vwlAJ)} €</td><td>+ ${fm(d.vwlAJ/12)} €</td></tr>`:''}
+          <tr style="font-weight:600"><td>Gesamteinzahlung in bAV</td><td style="color:var(--blue)">${fmt(d.gesamtE)} €</td><td style="color:var(--blue)">${fm(d.gesamtE/12)} €</td></tr>
+          <tr style="font-weight:600"><td>Ihr Netto-Eigenaufwand</td><td>${fmt(d.nettoAuf)} €</td><td>${fm(d.nettoAuf/12)} €</td></tr>
+          <tr style="font-weight:600"><td>Effektiver Hebel</td><td colspan="2">${d.nettoAuf>0?(d.gesamtE/d.nettoAuf).toFixed(1)+'x':'–'}</td></tr>
+        </table>
+      </div>
+      <div class="szen-label-row">Projiziertes Endkapital bAV nach ${d.jahre} Jahren (${fmt(d.bM)} € / Monat, nach Kosten 2,0 % p.a.)</div>
+      <div class="szen-grid">
+        ${szH('Konservativ','~'+fmt(d.b3)+' €','3 % Brutto · 1,0 % netto','s1')}
+        ${szH('Ausgewogen','~'+fmt(d.b6)+' €','6 % Brutto · 4,0 % netto','s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.b8)+' €','8 % Brutto · 6,0 % netto','s3')}
+      </div>
+      <div class="cost-note">Endkapital vor nachgelagerter Besteuerung im Alter</div>
+      ${d.oberRV?'<div class="info-box warn" style="margin-top:8px">Bruttogehalt über der Beitragsbemessungsgrenze der Rentenversicherung (101.400 € / Jahr): Es entsteht <strong>keine Sozialversicherungsersparnis</strong>, nur die Steuerersparnis wirkt. Da der Arbeitgeber ebenfalls keine SV spart, entfällt der gesetzliche Pflichtzuschuss von 15 % in der Regel (nur freiwillige/tarifliche Zuschüsse).</div>':d.oberBBG?'<div class="info-box warn" style="margin-top:8px">Bruttogehalt über der KV/PV-Beitragsbemessungsgrenze (69.750 € / Jahr): Die SV-Ersparnis für Kranken- und Pflegeversicherung entfällt, es bleibt nur die Ersparnis in der Renten- und Arbeitslosenversicherung (bis 101.400 € Brutto).</div>':''}`;
+    }
+
+    if(e.rurup){
+      const d=e.rurup;
+      html+=`<div class="d-box"><table class="detail-table">
+        <tr><td>Einzahlung / Jahr (Höchstgrenze)</td><td>${fmt(d.rurupMax)} €</td></tr>
+        <tr style="color:var(--accent)"><td>Steuerersparnis / Jahr (${d.ss} %)</td><td>– ${fmt(d.abzug)} €</td></tr>
+        <tr style="font-weight:600"><td>Effektiver Netto-Eigenaufwand / Jahr</td><td>${fmt(d.rurupMax-d.abzug)} €</td></tr>
+      </table></div>
+      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (${fmt(d.rM)} € / Monat, nach Kosten 2,0 % p.a.)</div>
+      <div class="szen-grid">
+        ${szH('Konservativ','~'+fmt(d.r3)+' €','3 % Brutto · 1,0 % netto','s1')}
+        ${szH('Ausgewogen','~'+fmt(d.r6)+' €','6 % Brutto · 4,0 % netto','s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.r8)+' €','8 % Brutto · 6,0 % netto','s3')}
+      </div>
+      <div class="cost-note">Endkapital vor nachgelagerter Besteuerung im Alter</div>`;
+    }
+
+    if(e.riester){
+      const d=e.riester;
+      html+=`<div class="d-box"><table class="detail-table">
+        <tr><td>Grundzulage / Jahr</td><td>${fmt(d.gz)} €</td></tr>
+        ${d.kz>0?`<tr><td>Kinderzulage (${gFK} × 300 €) / Jahr</td><td>+ ${fmt(d.kz)} €</td></tr>`:''}
+        ${d.eK>0?`<tr><td>Kinderzulage ggf. (18–24 J.)</td><td>+ ${fmt(d.eK*300)} €</td></tr>`:''}
+        <tr style="font-weight:600"><td>Staatl. Gesamtzulage / Jahr</td><td style="color:var(--blue)">${fmt(d.total)} €</td></tr>
+        <tr><td>Mindesteigenbeitrag / Jahr</td><td>${fmt(d.eigenMin)} €</td></tr>
+        <tr style="font-weight:600"><td>Gesamteinzahlung / Monat (Eigen + Zulage)</td><td>${fmt(d.rM)} €</td></tr>
+        <tr><td>Beitragsgarantie (nominaler Mindestwert)</td><td>~${fmt(d.garantie)} €</td></tr>
+      </table></div>
+      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (${fmt(d.rM)} € / Monat, nach Kosten 2,0 % p.a.)</div>
+      <div class="szen-grid">
+        ${szH('Niedrig','~'+fmt(Math.max(d.r1,d.garantie))+' €','1 % Brutto (Garantie)','s1')}
+        ${szH('Mittel','~'+fmt(d.r3)+' €','3 % Brutto · 1,0 % netto','s2')}
+        ${szH('Optimistisch','~'+fmt(d.r6)+' €','6 % Brutto · 4,0 % netto','s3')}
+      </div>
+      <div class="cost-note">Szenario 1 %: Beitragsgarantie greift (~${fmt(d.garantie)} € Mindestwert)</div>
+      <div class="gar-box" style="margin-top:12px">
+        <div class="gar-title">Wichtiger Hinweis: Beitragsgarantie &amp; Fondsquote</div>
+        Bei der Riester-Rente unterliegen <strong>alle eingezahlten Beiträge und Zulagen der gesetzlichen Beitragsgarantie</strong>. Zum Rentenbeginn müssen mindestens alle Einzahlungen und Zulagen nominal vorhanden sein.<br><br>
+        Diese Garantie begrenzt die mögliche Aktienquote direkt:<br>
+        <strong>Laufzeit ${d.jahre} Jahre → geschätzte Fondsquote: ${d.fQ}</strong><br><br>
+        Bei klassischen fondsgebundenen Riester-Versicherungen bleibt die Aktienquote durch die Garantieverpflichtung häufig <strong>unter 50 %</strong>, selbst bei langen Laufzeiten. Das Szenario mit 6 % Brutto ist daher bei kurzen Laufzeiten oder klassischen Produkten oft nicht realistisch erreichbar.<br><br>
+        Das <strong>Altersvorsorgedepot (ab 2027)</strong> bietet dieselbe staatliche Förderung ohne Beitragsgarantie und ermöglicht eine Aktienquote von 100 %.
+      </div>
+      ${!d.riesterBer?'<div class="info-box warn" style="margin-top:8px">Riester-Förderung nur für Pflichtversicherte in der GRV, Beamte sowie mittelbar förderberechtigte Ehegatten. Ihr aktueller Status lässt keinen direkten Förderanspruch erkennen – bitte prüfen.</div>':''}`;
+    }
+
+    if(e.avd){
+      const d=e.avd;
+      html+=`<div class="d-box"><table class="detail-table">
+        <tr><td>Eigenbeitrag / Jahr (geförderter Teil)</td><td>${fmt(d.eigen)} €</td></tr>
+        <tr><td>Stufe 1: 50 % auf erste 360 €</td><td>+ ${fmt(d.s1)} €</td></tr>
+        <tr><td>Stufe 2: 25 % auf weitere ${fmt(Math.max(0,Math.min(d.eigen,1800)-360))} €</td><td>+ ${fmt(d.s2)} €</td></tr>
+        ${d.kz>0?`<tr><td>Kinderzulage (${d.fK} × 300 €)</td><td>+ ${fmt(d.kz)} €</td></tr>`:''}
+        ${d.eK>0?`<tr><td>Kinderzulage ggf. (${d.eK} × 300 €)</td><td>+ ${fmt(d.kzEvtl-d.kz)} €</td></tr>`:''}
+        ${d.junger?'<tr><td>Berufseinsteiger-Bonus (unter 25 J.)</td><td>+ 200 € einmalig</td></tr>':''}
+        <tr style="font-weight:600"><td>Staatliche Gesamtzulage / Jahr</td><td style="color:var(--blue)">${fmt(d.gesamt)} €${d.eK>0?' (ggf. '+fmt(d.gEvtl)+' €)':''}</td></tr>
+        <tr><td>Monatl. Einzahlung (inkl. Zulage)</td><td>${fmt(d.avdM)} € / Monat</td></tr>
+      </table></div>
+      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (nach Kosten 1,0 % p.a.)</div>
+      <div class="szen-grid">
+        ${szH('Konservativ','~'+fmt(d.v3)+' €','3 % Brutto · 2,0 % netto','s1')}
+        ${szH('Ausgewogen','~'+fmt(d.v6)+' €','6 % Brutto · 5,0 % netto','s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.v8)+' €','8 % Brutto · 7,0 % netto','s3')}
+      </div>
+      <div class="info-box" style="margin-top:10px">Ansparphase steuerfrei. Auszahlung ab 65 J. – geförderter Anteil vollständig mit persönlichem Steuersatz besteuert (nachgelagert, im Alter ca. ~${d.rentenSt} %). Keine Beitragsgarantie, keine 30 %-Teilfreistellung. Einmalig bis zu 30 % des Kapitals zu Auszahlungsbeginn entnehmbar.</div>`;
+    }
+
+    if(e.etf){
+      const d=e.etf;
+      html+=`<div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (nach Kosten 0,5 % p.a., vor Steuer)</div>
+      <div class="szen-grid">
+        ${szH('Konservativ','~'+fmt(d.v3)+' €','3 % Brutto · 2,5 % netto','s1')}
+        ${szH('Ausgewogen','~'+fmt(d.v6)+' €','6 % Brutto · 5,5 % netto','s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.v8)+' €','8 % Brutto · 7,5 % netto','s3')}
+      </div>
+      <div class="cost-note">Abgeltungsteuer bei Entnahme: ~18,5 % effektiv (30 % Teilfreistellung bei Aktien-ETFs)</div>
+      <div class="info-box" style="margin-top:8px">Jederzeit entnehmbar, keine Bindung ans Rentenalter. Szenarien sind Bruttowerte vor Steuer auf Gewinne.</div>`;
+    }
+
+    if(e.vgl)html+=rendBox(e.vgl);
+    html+=`<hr class="sep">
+    <div class="bar-list">${e.bars.map(b=>`<div class="b-row"><span class="b-lbl"${BAR_HELP[b.l]?` title="${BAR_HELP[b.l]}"`:''}>${b.l}</span><div class="b-track"><div class="b-fill" style="width:${b.v}%;background:${b.c}"></div></div><span class="b-val">${b.v}/100</span></div>`).join('')}</div>`;
+    if(e.ht){html+=`<div class="info-box" style="margin-top:10px">${e.ht}</div>`;}
+    html+=`</div>`;
+  });
+  const kvSel=document.getElementById('kv-kasse').value;
+  const kvSatz=kvSel==='custom'?(parseFloat(document.getElementById('kv-custom').value)||16.1):parseFloat(kvSel);
+  const pvRate=(kinder.length>0?3.6:4.2)/100;
+  const rentenJahr=2026+jahre,baFrac=Math.min(1,(83+0.5*(rentenJahr-2023))/100);
+  const rentJ=status==='beamte'?brutto*0.6:grvData.rente*12;
+  const rentSt=status==='beamte'?rentJ:rentJ*baFrac;
+  const vded=kvArt==='pkv'?rentJ*0.1235:rentJ*(kvSatz/200+pvRate);   // abziehbare KV/PV-Beiträge aus der Rente
+  const vBase=Math.max(0,rentSt-138-vded);
+  const grvOn=status!=='beamte'&&grvData.rente>0;
+  const grvSteuerJ=grvOn?taxX(vBase,sk):0;
+  const grvKvM=grvOn&&kvArt!=='pkv'?rentJ*(kvSatz/200)/12:0,grvPvM=grvOn&&kvArt!=='pkv'?rentJ*pvRate/12:0;
+  const grvInfo=grvOn?{brutto:rentJ/12,steuer:grvSteuerJ/12,kv:grvKvM,pv:grvPvM,netto:rentJ/12-grvSteuerJ/12-grvKvM-grvPvM,nettoNow:netto/12,pkv:kvArt==='pkv',ba:baFrac,rentenJahr,ep:grvData.epG}:null;
+  const FREI0=197.75,FREI_DYN=0.03;   // KV-Freibetrag/PV-Freigrenze 2026 (1/20 Bezugsgröße 3.955 €), Hochrechnung 3 % p.a.
+  const freiRB=FREI0*Math.pow(1+FREI_DYN,jahre);
+  const kvTxt=kvArt==='pkv'?'Private Krankenversicherung: auf Auszahlungen fallen keine Kranken-/Pflegeversicherungsbeiträge an.':kvArt==='frei'?`Freiwillig gesetzlich versichert: alle Auszahlungen sind beitragspflichtig (KV ${kvSatz.toFixed(1).replace('.',',')} % + PV ${(pvRate*100).toFixed(1).replace('.',',')} %, ohne Freibetrag, bis zur Beitragsbemessungsgrenze).`:`Gesetzlich pflichtversichert (KVdR): nur die bAV-Kapitalleistung wird verbeitragt (KV ${kvSatz.toFixed(1).replace('.',',')} % + PV ${(pvRate*100).toFixed(1).replace('.',',')} %; KV-Freibetrag und PV-Freigrenze* heute 197,75 € / Monat, mit 3 % p.a. hochgerechnet auf ${fm(freiRB)} € bei Rentenbeginn); Riester, Rürup, Altersvorsorgedepot und ETF bleiben beitragsfrei.`;
+  const ctx={frei:freiRB,grv:grvInfo,kvArt,satz:kvSatz,pvRate:pvRate,sk,rentJ,base:vBase,ba:status==='beamte'?1:baFrac,invest:sparbetrag*12*jahre,
+    text:`<strong>Ihr Krankenversicherungsstatus:</strong> ${kvTxt} Annahmen für die Steuerberechnung: Alterseinkünfte ca. ${fmt(rentJ)} € / Jahr (${status==='beamte'?'Pension pauschal 60 % des Bruttos':'GRV-Prognose'}), steuerpflichtiger Anteil ${Math.round((status==='beamte'?1:baFrac)*1000)/10} % bei Rentenbeginn ${rentenJahr}, zu versteuerndes Einkommen ohne Auszahlung ca. ${fmt(vBase)} €.`};
+  ctx.freiNote=kvArt==='gkv'?`<strong>* Hochrechnung KV-Freibetrag / PV-Freigrenze (Annahme):</strong> Bei der bAV-Kapitalleistung bleibt in der KV ein monatlicher Freibetrag beitragsfrei, in der PV gilt dieselbe Summe als Freigrenze (wird sie überschritten, ist der gesamte Versorgungsbezug beitragspflichtig). 2026: ${fm(FREI0)} € pro Monat (1/20 der Bezugsgröße von 3.955 €). Da die Auszahlung erst in ${jahre} Jahren (Rentenbeginn ${rentenJahr}) erfolgt, ist der Wert pauschal mit <strong>${(FREI_DYN*100).toFixed(0)} % p.a.</strong> hochgerechnet: ${fm(FREI0)} € × 1,03<sup>${jahre}</sup> = <strong>${fm(freiRB)} € pro Monat</strong>. Der Freibetrag wird auf die monatlichen Versorgungsbezüge (Kapital ÷ 120) angewendet; er gilt nur für Pflichtversicherte (KVdR). Beitragssätze, Beitragsbemessungsgrenze und Steuertarif sind nicht hochgerechnet und bleiben auf dem Stand 2026.`:kvArt==='frei'?`<strong>* KV-Freibetrag / PV-Freigrenze:</strong> Für freiwillig gesetzlich Versicherte gibt es keinen Freibetrag; der Versorgungsbezug (Kapital ÷ 120) wird voll verbeitragt.`:'';
+  html+=vergleichHtml(['bAV','Rürup','Riester','AV-Depot','ETF-Depot'].map(s=>erg.find(x=>x.vgl&&x.vgl.short===s)).filter(Boolean).map(x=>x.vgl),jahre,ctx);
+  html+=`<div class="pdf-end" data-html2canvas-ignore="true"><button class="pdf-btn" onclick="downloadPdf()">⬇ PDF Ergebnis herunterladen</button></div>`;
+  html+=`<div class="pdf-note">Erstellt am ${new Date().toLocaleDateString('de-DE')} mit dem VorsorgeKompass von digitalrente.net. Orientierungsrechnung auf Basis der Eingaben und der Gesetzeslage (Stand 2026), ohne Gewähr. Kein Ersatz für eine individuelle Steuer- oder Finanzberatung.</div>`;
+
+  const el=document.getElementById('erg');
+  el.innerHTML=html;
+  el.style.display='block';
+  if(!noScroll)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+kvChange();
+statusChange();
+</script>
+
+</body>
+</html>
