@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altersvorsorgedepot-Rechner 2027 – Entwurf | digitalrente</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNEI4QTYiLz48cGF0aCBkPSJNMTUgMjEgTDI4IDMyIEwxNSA0MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz48cmVjdCB4PSIzMyIgeT0iNDAiIHdpZHRoPSIxNyIgaGVpZ2h0PSI2IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" type="image/svg+xml">
+<style>
+/* Farbschema angeglichen an digitalrente-Startseite (Türkis statt Gelb) */
+:root{
+  --bg:#FFFFFF;--surface:#FFFFFF;--surface2:#F5FBFA;--border:#E4E4E7;--border-strong:#D4D4D8;
+  --text:#0A0A0A;--muted:#52525B;--light:#71717A;
+  --teal:#14B8A6;--teal-deep:#0D9488;--teal-light:#D5F3EF;
+  --accent:#0F766E;--accent-light:#D5F3EF;--pink:#D6336C;
+  --blue:#155E75;--blue-light:#E0F2F7;
+  --amber:#92400E;--amber-light:#FEF3C7;--red:#9F1239;--red-light:#FFE4E6;
+  --r:10px;--rl:16px;--shadow:0 1px 2px rgba(10,10,10,.04);--shadow-lg:0 8px 28px rgba(10,10,10,.08);
+  --h:Manrope,Arial,Verdana,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Raleway',Arial,Verdana,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--text);text-decoration-color:var(--teal);text-underline-offset:3px}a:hover{color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,.kpi .v,.big .v,.score .n,.fld .val{font-family:var(--h)}
+
+/* Header */
+.top{background:#fff;border-bottom:1px solid var(--border)}
+.top-in{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;text-decoration:none}
+.logo svg{display:block;width:220px;height:auto}
+.draft{font-size:12px;font-weight:700;background:var(--amber-light);color:var(--amber);border:1px solid #FCD9A0;padding:4px 12px;border-radius:999px}
+.hero{max-width:1180px;margin:0 auto;padding:40px 24px 18px}
+.eyebrow{display:inline-block;background:var(--teal-light);border:1px solid var(--teal);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,3.8vw,44px);font-weight:700;line-height:1.22;letter-spacing:-.03em;margin-bottom:12px;text-wrap:balance}
+.hero h1 em{font-style:normal;font-weight:800;background:var(--teal);color:#0A0A0A;padding:.02em .14em .08em;border-radius:.1em}
+.hero p{color:var(--muted);max-width:760px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12px;font-weight:600;background:var(--surface2);border:1px solid var(--border);padding:4px 12px;border-radius:999px;color:var(--muted)}
+.chip b{color:var(--accent)}
+
+/* Calm notice */
+.calm{max-width:1180px;margin:8px auto 0;padding:0 24px}
+.calm-box{display:grid;grid-template-columns:auto 1fr;gap:18px;background:var(--surface2);border:1px solid rgba(15,118,110,.22);border-left:4px solid var(--teal);border-radius:var(--rl);padding:20px 24px}
+.calm-ico{width:42px;height:42px;border-radius:12px;background:var(--teal-light);display:flex;align-items:center;justify-content:center}
+.calm h2{font-size:18px;font-weight:700;margin-bottom:6px}
+.calm p{font-size:14px;color:#27272A;margin-bottom:8px}
+.calm ul{margin:6px 0 4px 18px;font-size:13.5px;color:#27272A}.calm li{margin:3px 0}
+.calm .more{display:none}.calm.open .more{display:block}
+.linkbtn{background:none;border:none;font:inherit;font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* Layout */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 24px 70px;display:grid;grid-template-columns:380px 1fr;gap:22px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:22px;box-shadow:var(--shadow)}
+.inputs{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-left:3px solid var(--teal)}
+.card h2{font-size:17px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.card .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.sec{font-size:11px;font-weight:700;color:var(--light);text-transform:uppercase;letter-spacing:.8px;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--border)}
+.sec:first-of-type{border-top:none;padding-top:0;margin-top:6px}
+.fld{margin-bottom:14px}
+.fld-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.fld label{font-size:13px;font-weight:700}
+.fld .val{font-weight:800;font-size:15px;white-space:nowrap}
+.fld .val input{width:92px;text-align:right;font:inherit;font-weight:800;border:1px solid var(--border-strong);border-radius:8px;padding:3px 8px;background:#fff}
+.fld .val input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-light);outline:none}
+.hint{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.hint.ok{color:var(--accent)}.hint.warn{color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--teal-deep);height:22px}
+.seg{display:flex;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{flex:1;border:none;background:none;font:inherit;font-size:12px;font-weight:700;padding:8px 6px;cursor:pointer;color:var(--muted);border-right:1px solid var(--border)}
+.seg button:last-child{border-right:none}
+.seg button:hover{background:var(--surface2)}
+.seg button.on{background:var(--teal);color:#0A0A0A}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--teal-deep)}
+select.sel{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:10px;background:#fff}
+.kid{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.kid-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kid-top input[type=number]{width:62px;font:inherit;font-weight:700;padding:4px 6px;border:1px solid var(--border-strong);border-radius:8px}
+.kid .st{font-size:11.5px;color:var(--accent);margin-top:4px}
+.btn-sm{border:1px solid var(--border-strong);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.btn-sm:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.costsum{font-size:12px;background:var(--surface2);border:1px dashed var(--border-strong);border-radius:8px;padding:8px 10px;margin-top:4px}
+
+/* Results */
+.results{display:flex;flex-direction:column;gap:18px;min-width:0}
+.phase{font-family:var(--h);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.phase::after{content:"";flex:1;height:1px;background:var(--border)}
+.hebel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpi .l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.kpi .v{font-size:21px;font-weight:800;margin-top:4px;line-height:1.15}
+.kpi .s{font-size:11.5px;color:var(--muted);margin-top:3px}
+.kpi.hl{background:var(--teal-light);border-color:var(--teal)}
+.hero-res{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:stretch}
+.big{background:#fff;border:2px solid var(--teal);border-radius:var(--rl);padding:18px 20px}
+.big .l{font-size:12px;font-weight:700;color:var(--muted)}
+.big .v{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:10px 0 8px}
+.split div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.sw.line{height:3px;border-radius:2px;width:16px}
+.vgl{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
+.vgl .row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid var(--border)}
+.vgl .row:last-child{border-bottom:none}
+.vgl .row b{font-weight:800}
+.pos{color:var(--accent)}.neg{color:var(--red)}
+.chart-card .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.toggle{border:1px solid var(--text);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.toggle:hover{border-color:var(--teal);background:var(--teal-light)}
+.toggle.on{background:var(--text);border-color:var(--text);color:#fff}
+.chart{position:relative;width:100%}
+.chart svg{width:100%;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--border-strong);border-radius:10px;padding:9px 11px;font-size:12px;box-shadow:var(--shadow-lg);min-width:190px;display:none;z-index:5}
+.tip .t{font-weight:800;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r span:first-child{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl td,.tbl th{padding:7px 6px;border-bottom:1px solid var(--border);text-align:right}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.tbl th{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--light);font-weight:700}
+.tbl tr.sum td{font-weight:800;border-top:2px solid var(--border-strong)}
+.tbl .sub td{color:var(--muted);font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.box h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.info{font-size:12.5px;color:var(--muted);background:var(--surface2);border-left:3px solid var(--teal);border-radius:8px;padding:10px 12px;margin-top:10px}
+.info.warn{border-left-color:var(--amber);background:var(--amber-light);color:#78350F}
+/* Matrix */
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mx-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:22px 1fr;gap:10px}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--teal);color:#0A0A0A;font-size:11px;font-weight:800;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.mx-item b{font-size:13.5px;display:block}
+.mx-item span{font-size:12px;color:var(--muted)}
+.mx-item.key{border:2px solid var(--teal);background:var(--teal-light)}
+.score{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.score .n{font-size:30px;font-weight:800}
+details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:0 16px;margin-top:10px}
+details summary{cursor:pointer;font-family:var(--h);font-weight:700;font-size:14px;padding:13px 0;list-style:none;display:flex;justify-content:space-between}
+details summary::after{content:"+";font-weight:800;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details .in{padding-bottom:14px;font-size:13px;color:var(--muted)}
+details .in li{margin:4px 0 4px 16px}
+.scroll{overflow-x:auto}
+.foot{background:#0A0A0A;color:#fff;padding:40px 24px 32px}
+.foot-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.foot svg{display:block;width:200px;height:auto}
+.foot p{font-size:12px;color:#A1A1AA;line-height:1.6}
+.foot strong{color:#fff}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}.inputs{position:static;max-height:none}.hebel{grid-template-columns:repeat(2,1fr)}.hero-res,.two{grid-template-columns:1fr}.mx{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.mx{grid-template-columns:1fr}.top-in{padding:12px 16px}.logo svg{width:170px}.calm-box{grid-template-columns:1fr}.big .v{font-size:30px}}
+</style>
+<style>html.is-embedded header.top{display:none}html.is-embedded body{background:transparent}</style>
+<script>if(window.self!==window.top){document.documentElement.classList.add("is-embedded");}</script>
+<link rel="stylesheet" href="schriften.css">
+<style id="dr-chrome">
+/* Einheitliche Kopf- und Fußzeile (Navigation wie Startseite) */
+.dr-dd{position:relative}
+.dr-dd-btn::after{content:"";display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:8px !important}
+.dr-dd-menu{display:none;position:absolute;top:100%;left:-14px;min-width:290px;background:#FFFFFF;border:1px solid #E4E4E7;border-radius:16px;box-shadow:0 8px 28px rgba(10,10,10,.10);padding:8px;z-index:60;flex-direction:column;gap:2px}
+.dr-dd:hover .dr-dd-menu,.dr-dd:focus-within .dr-dd-menu{display:flex}
+.dr-dd-menu a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:10px;text-decoration:none;font-size:15px;color:#0A0A0A}
+.dr-dd-menu a span{font-size:13px;color:#52525B;font-weight:400}
+.dr-dd-menu a:hover,.dr-dd-menu a:focus-visible{background:#D5F3EF;color:#0A0A0A}
+.dr-dd-label{display:block;padding:12px 14px 4px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0F766E}
+.dr-dd-menu a.dr-dd-sub{padding-left:26px}
+header.dr-site-header nav>a,header.dr-site-header .dr-dd-btn{color:#0A0A0A}
+header.dr-site-header nav>a:hover,header.dr-site-header .dr-dd-btn:hover{color:#0F766E}
+footer.dr-site-footer a:hover{color:#14B8A6 !important}
+header.dr-site-header,footer.dr-site-footer{font-family:Raleway,Arial,Verdana,sans-serif;text-align:left}
+footer.dr-site-footer p{max-width:none}
+</style>
+</head>
+<body>
+
+<header class="dr-site-header" style="background: #FFFFFF; border-bottom: 1px solid #E4E4E7"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" aria-label="digitalrente Startseite" style="display: inline-flex; align-items: center; text-decoration: none"><svg aria-hidden="true" viewBox="490 492 4000 588" width="272" height="40" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#0A0A0A"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#0A0A0A"/></svg></a>
+<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-size: 16px; font-weight: 500">
+<!-- Menüpunkt „bAVdigital“ entfernt (wie index_Stefan, 30.11.2026) – Inhalt steht unter Leistungen → Digitale bAV -->
+<div class="dr-dd"><a href="index.html#loesungen" class="dr-dd-btn" aria-haspopup="true" style="text-decoration: none; padding: 12px 0">Leistungen</a>
+<div class="dr-dd-menu" role="menu">
+<a role="menuitem" href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html"><strong>Digitale bAV</strong><span>DR.bav.portal · DR.connect · DR.concept</span></a>
+<a role="menuitem" href="digitalrente-bkv_aktuell.html"><strong>Betriebliche Krankenversicherung</strong><span>DR.protect</span></a>
+<a role="menuitem" href="index.html#loesungen"><strong>Betriebliche Arbeitskraftabsicherung</strong><span>DR.protect</span></a>
+</div></div>
+<a href="index.html#ueber-uns" style="text-decoration: none; padding: 12px 0">Über uns</a>
+<div class="dr-dd"><a href="digitalrente-wissen-beitraege_aktuell.html" class="dr-dd-btn" aria-haspopup="true" style="text-decoration: none; padding: 12px 0">Wissen</a>
+<div class="dr-dd-menu" role="menu">
+<a role="menuitem" href="digitalrente-wissen-beitraege_aktuell.html"><strong>Beiträge</strong><span>Fachartikel rund um die bAV</span></a>
+<a role="menuitem" href="digitalrente-wissen-glossar_aktuell.html"><strong>Glossar</strong><span>Begriffe der betrieblichen Vorsorge</span></a>
+<!-- Downloads: Seite /wissen/downloads/ fehlt noch – Link wieder einfügen, sobald vorhanden -->
+<a role="menuitem" href="index.html#faq"><strong>FAQ</strong><span>Häufige Fragen zur bAV</span></a>
+<span class="dr-dd-label">Rechner</span>
+<a role="menuitem" class="dr-dd-sub" href="index.html#check"><strong>bAV-Check</strong><span>Wie fit ist Ihre bAV?</span></a>
+<a role="menuitem" class="dr-dd-sub" href="vorsorgekompass-rechner.html"><strong>Vorsorgekompass</strong><span>Altersvorsorge-Strategie berechnen</span></a>
+<a role="menuitem" class="dr-dd-sub" href="kv-beitragsrechner.html"><strong>KV-Beitragsrechner</strong><span>Kranken- &amp; Pflegeversicherung im Ruhestand</span></a>
+<a role="menuitem" class="dr-dd-sub" href="digitalrente-altersvorsorgedepot-2027_aktuell.html#rechner"><strong>Altersvorsorgedepot 2027</strong><span>Riester vs. Altersvorsorgedepot</span></a>
+<a role="menuitem" class="dr-dd-sub" href="av-depot-rechner-2027.html" aria-current="page"><strong>AV-Depot-Rechner 2027</strong><span>Förderung, Depot und Rente berechnen</span></a>
+</div></div>
+</nav></div></header>
+
+<section class="hero">
+  <span class="eyebrow">Neu · Altersvorsorgedepot ab 1.1.2027</span>
+  <h1>Altersvorsorgedepot-Rechner 2027:<br><em>Förderung, Depot und Rente</em> berechnen</h1>
+  <p>Wie viel legt der Staat dazu, was bleibt nach Steuern, und lohnt sich das gegenüber einem freien ETF-Sparplan? Alle Werte ändern sich sofort, sobald Sie links etwas verstellen. Kostenlos, ohne Anmeldung.</p>
+  <div class="chips">
+    <span class="chip"><b>✓</b> Kinderzulage bis 25</span>
+    <span class="chip"><b>✓</b> Günstigerprüfung</span>
+    <span class="chip"><b>✓</b> Steuer im Alter nach Tarif</span>
+    <span class="chip"><b>✓</b> ETF-Vergleich mit Vorabpauschale</span>
+    <span class="chip"><b>✓</b> Kosten getrennt</span>
+    <span class="chip"><b>✓</b> Effektive Förderquote</span>
+  </div>
+</section>
+
+<!-- Ruhige Entscheidung -->
+<section class="calm" id="calm">
+  <div class="calm-box">
+    <div class="calm-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div>
+      <h2>Muss ich mich beim Altersvorsorgedepot jetzt schnell entscheiden? Nein.</h2>
+      <p>Rund um den Start am 1. Januar 2027 überschlagen sich Werbung, Ratgeber und Vergleiche – und viele Anbieter wollen die Ersten sein. Für Sie gibt es trotzdem keinen Grund zur Eile. Das Altersvorsorgedepot ist kein Aktionsangebot mit Ablaufdatum, sondern ein Vertrag, der Sie über Jahrzehnte begleitet. Eine solche Entscheidung darf in Ruhe reifen.</p>
+      <div class="more">
+        <ul>
+          <li><strong>Die Förderung läuft nicht weg.</strong> Zulagen gibt es pro Beitragsjahr – auch für alle, die nicht am ersten Tag abschließen. Entscheidend ist, wie viel Sie im jeweiligen Jahr einzahlen.</li>
+          <li><strong>Bestehende Riester-Verträge laufen weiter.</strong> Sie behalten ihre Förderung; ein Wechsel ins neue System ist möglich, aber kein Muss.</li>
+          <li><strong>Kosten wirken jedes Jahr.</strong> Schon 0,5 Prozentpunkte Unterschied machen über 30 Jahre schnell einen fünfstelligen Betrag aus. Angebote vergleichen lohnt sich mehr als ein früher Abschluss.</li>
+          <li><strong>Erst rechnen, dann unterschreiben.</strong> Spielen Sie mit dem Rechner unten Ihre Sparrate, Kinder und Kosten durch, und klären Sie offene Punkte mit einer unabhängigen Beratung.</li>
+        </ul>
+      </div>
+      <button class="linkbtn" onclick="var c=document.getElementById('calm');c.classList.toggle('open');this.textContent=c.classList.contains('open')?'Weniger anzeigen':'Worauf es wirklich ankommt →'">Worauf es wirklich ankommt →</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+<!-- ═════════ Eingaben ═════════ -->
+<aside class="card inputs" aria-label="Eingaben">
+  <h2>Ihre Angaben</h2>
+  <div class="sub">Die Ergebnisse rechts aktualisieren sich sofort.</div>
+
+  <div class="sec">Ansparphase</div>
+  <div class="fld">
+    <div class="fld-h"><label for="m">Monatlicher Eigenbeitrag</label><span class="val"><input id="mNum" type="number" min="10" max="570" step="5" value="150"> €</span></div>
+    <input id="m" type="range" min="10" max="570" step="5" value="150">
+    <div class="hint" id="mHint"></div>
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="age">Ihr Alter bei Start</label><span class="val" id="ageV"></span></div>
+    <input id="age" type="range" min="18" max="60" value="30">
+    <div class="hint" id="ageHint"></div>
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="ret">Auszahlbeginn</label><span class="val" id="retV"></span></div>
+    <input id="ret" type="range" min="65" max="70" value="67">
+    <div class="hint">Frühestens mit 65, spätestens mit 70 Jahren.</div>
+  </div>
+
+  <div class="sec">Kinder mit Kindergeldanspruch</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <span style="font-size:12.5px;color:var(--muted)" id="kidCount">Keine Kinder</span>
+    <span style="display:flex;gap:6px"><button class="btn-sm" id="kidAdd">+ Kind</button><button class="btn-sm" id="kidRem">– Kind</button></span>
+  </div>
+  <div id="kids"></div>
+  <div class="hint">Kinderzulage: 1 € je eigenem Euro, max. 300 € je Kind und Jahr – solange Kindergeld gezahlt wird, also bis 18 und bei Ausbildung oder Studium bis 25. Bei Eltern erhält standardmäßig ein Elternteil die Zulage.</div>
+
+  <div class="sec">Steuern (Günstigerprüfung)</div>
+  <div class="fld">
+    <div class="fld-h"><label for="inc">Bruttojahreseinkommen</label><span class="val"><input id="incNum" type="number" min="0" max="250000" step="1000" value="45000"> €</span></div>
+    <input id="inc" type="range" min="0" max="150000" step="1000" value="45000">
+    <div class="hint" id="incHint"></div>
+  </div>
+  <div class="fld">
+    <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Veranlagung</label>
+    <div class="seg" data-k="spl"><button data-v="0" class="on">Einzeln</button><button data-v="1">Zusammen (Splitting)</button></div>
+    <div class="hint">Bei Splitting bitte das gemeinsame Bruttoeinkommen eintragen.</div>
+  </div>
+  <div class="fld">
+    <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Steuererstattung aus der Günstigerprüfung</label>
+    <div class="seg" data-k="erst"><button data-v="konto" class="on">Aufs Konto</button><button data-v="depot">Ins Depot</button></div>
+    <div class="hint">„Ins Depot“: Die Erstattung wird im Folgejahr zusätzlich eingezahlt und zählt dort als Eigenbeitrag.</div>
+  </div>
+
+  <div class="sec">Anlage &amp; Kosten</div>
+  <div class="fld">
+    <div class="fld-h"><label for="r">Erwartete Rendite p. a. (vor Kosten)</label><span class="val" id="rV"></span></div>
+    <input id="r" type="range" min="0" max="10" step="0.25" value="6">
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="ter">Fondskosten (TER) p. a.</label><span class="val" id="terV"></span></div>
+    <input id="ter" type="range" min="0" max="2" step="0.05" value="0.2">
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="dep">Depot-/Vertragskosten p. a.</label><span class="val" id="depV"></span></div>
+    <input id="dep" type="range" min="0" max="2" step="0.05" value="0.1">
+    <div class="costsum" id="costSum"></div>
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="etfc">ETF-Vergleichsdepot: Kosten p. a.</label><span class="val" id="etfcV"></span></div>
+    <input id="etfc" type="range" min="0" max="1.5" step="0.05" value="0.2">
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="bz">Basiszins Vorabpauschale</label><span class="val" id="bzV"></span></div>
+    <input id="bz" type="range" min="0" max="5" step="0.05" value="3.2">
+    <div class="hint">2026: 3,20 % (BMF). Wird für alle Jahre konstant angesetzt.</div>
+  </div>
+  <label class="check"><input type="checkbox" id="spbUsed"> Sparer-Pauschbetrag (1.000 €) wird anderweitig genutzt</label>
+
+  <div class="sec">Auszahlphase</div>
+  <div class="fld">
+    <div class="fld-h"><label for="grv">Gesetzliche Rente brutto / Monat</label><span class="val"><input id="grvNum" type="number" min="0" max="5000" step="50" value="1500"> €</span></div>
+    <input id="grv" type="range" min="0" max="3500" step="50" value="1500">
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="end">Auszahlplan bis Alter</label><span class="val" id="endV"></span></div>
+    <input id="end" type="range" min="85" max="95" value="85">
+    <div class="hint">Gesetzlich mindestens bis 85.</div>
+  </div>
+  <div class="fld">
+    <div class="fld-h"><label for="pr">Rendite Restkapital p. a. (vor Kosten)</label><span class="val" id="prV"></span></div>
+    <input id="pr" type="range" min="0" max="6" step="0.25" value="3">
+  </div>
+  <div class="fld">
+    <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Krankenversicherung im Alter</label>
+    <select class="sel" id="kv">
+      <option value="kvdr">Gesetzlich pflichtversichert (KVdR)</option>
+      <option value="frei">Freiwillig gesetzlich versichert</option>
+      <option value="pkv">Privat versichert</option>
+    </select>
+  </div>
+  <label class="check"><input type="checkbox" id="lump"> 30 % des Kapitals zu Beginn auf einmal auszahlen</label>
+  <div class="fld">
+    <div class="fld-h"><label for="inf">Inflation (nur Kaufkraft-Anzeige)</label><span class="val" id="infV"></span></div>
+    <input id="inf" type="range" min="0" max="4" step="0.25" value="2">
+  </div>
+</aside>
+
+<!-- ═════════ Ergebnisse ═════════ -->
+<section class="results" aria-live="polite">
+
+  <div class="phase">Ansparphase</div>
+
+  <div class="card">
+    <h2>Ihr Förder-Hebel im ersten Jahr</h2>
+    <div class="sub" id="hebelSub"></div>
+    <div class="hebel">
+      <div class="kpi"><div class="l">Ihr Eigenbeitrag</div><div class="v num" id="kEig"></div><div class="s" id="kEigS"></div></div>
+      <div class="kpi"><div class="l">+ Zulagen vom Staat</div><div class="v num pos" id="kZul"></div><div class="s" id="kZulS"></div></div>
+      <div class="kpi"><div class="l">+ Steuererstattung</div><div class="v num pos" id="kErst"></div><div class="s" id="kErstS"></div></div>
+      <div class="kpi hl"><div class="l">Ihr Nettoaufwand</div><div class="v num" id="kNet"></div><div class="s" id="kNetS"></div></div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div class="box">
+        <h3>Förderquote</h3>
+        <table class="tbl">
+          <tr><td>Zulagen ÷ Eigenbeitrag (1. Jahr)</td><td class="num" id="fq1"></td></tr>
+          <tr><td>inkl. Steuererstattung (1. Jahr)</td><td class="num" id="fq2"></td></tr>
+          <tr><td>über die gesamte Laufzeit</td><td class="num" id="fq3"></td></tr>
+        </table>
+      </div>
+      <div class="box">
+        <h3>Effektive Förderquote nach Steuern</h3>
+        <table class="tbl">
+          <tr><td>Rendite nach Steuern p. a. – AV-Depot</td><td class="num" id="irrA"></td></tr>
+          <tr><td>Rendite nach Steuern p. a. – ETF-Sparplan</td><td class="num" id="irrE"></td></tr>
+          <tr class="sum"><td>Renditevorsprung durch Förderung</td><td class="num" id="irrD"></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="info" id="gpInfo"></div>
+  </div>
+
+  <div class="hero-res">
+    <div class="big">
+      <div class="l" id="bigL"></div>
+      <div class="v num" id="bigV"></div>
+      <div style="font-size:12.5px;color:var(--muted)" id="bigS"></div>
+      <div class="split" id="split"></div>
+      <div class="legend" id="splitLeg"></div>
+    </div>
+    <div class="vgl">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">Vergleich mit freiem ETF-Sparplan (gleicher Eigenbeitrag)</div>
+        <div class="row"><span>Altersvorsorgedepot</span><b class="num" id="vA"></b></div>
+        <div class="row"><span>ETF-Sparplan (nach Vorabpauschale)</span><b class="num" id="vE"></b></div>
+        <div class="row"><span>Vorsprung AV-Depot</span><b class="num" id="vD"></b></div>
+      </div>
+      <div class="hint" id="vHint" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <div class="head">
+      <div><h2 id="chartTitle">So wächst Ihr Depot bis zur Rente</h2><div class="sub" style="margin:0">Nominale Werte, nach Kosten, vor Steuern im Alter</div></div>
+      <button class="toggle" id="etfToggle" aria-pressed="false">ETF-Vergleich einblenden</button>
+    </div>
+    <div class="legend" id="chartLeg" style="margin-bottom:6px"></div>
+    <div class="chart" id="chartA"><svg id="svgA" viewBox="0 0 820 330" role="img" aria-label="Depotwachstum bis zur Rente"></svg><div class="tip" id="tipA"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Kinderzulage bis 25 – Jahr für Jahr</h2>
+    <div class="sub">Wie lange und in welcher Höhe jedes Kind die Zulage auslöst.</div>
+    <div id="kidTable"></div>
+  </div>
+
+  <div class="card">
+    <h2>Kosten getrennt ausgewiesen</h2>
+    <div class="sub">Was die Kosten bis zum Rentenbeginn in Euro ausmachen (inkl. entgangener Erträge).</div>
+    <div class="scroll"><table class="tbl" id="costTbl"></table></div>
+    <div id="costWarn"></div>
+  </div>
+
+  <div class="phase">Auszahlphase</div>
+
+  <div class="card">
+    <h2 id="payTitle"></h2>
+    <div class="sub" id="paySub"></div>
+    <div class="hebel">
+      <div class="kpi hl"><div class="l">Depot-Auszahlung brutto</div><div class="v num" id="pBr"></div><div class="s" id="pBrS"></div></div>
+      <div class="kpi"><div class="l">Netto gesamt AV-Depot</div><div class="v num" id="pNA"></div><div class="s">inkl. gesetzlicher Rente</div></div>
+      <div class="kpi"><div class="l">Netto gesamt ETF</div><div class="v num" id="pNE"></div><div class="s">inkl. gesetzlicher Rente</div></div>
+      <div class="kpi"><div class="l">Mehr pro Monat</div><div class="v num" id="pD"></div><div class="s" id="pDS"></div></div>
+    </div>
+    <div class="two" style="margin-top:12px">
+      <div class="box">
+        <h3>Netto-Aufschlüsselung pro Monat (Tarif im Alter)</h3>
+        <table class="tbl" id="netTbl"></table>
+      </div>
+      <div class="box">
+        <h3>Steuern auf die Auszahlung</h3>
+        <table class="tbl" id="taxTbl"></table>
+      </div>
+    </div>
+    <div id="lumpInfo"></div>
+    <div style="margin-top:16px">
+      <div class="legend" id="chartLegB" style="margin-bottom:6px"></div>
+      <div class="chart" id="chartB"><svg id="svgB" viewBox="0 0 820 260" role="img" aria-label="Restkapital in der Auszahlphase"></svg><div class="tip" id="tipB"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Prüfmatrix: Was dieser Rechner abbildet</h2>
+    <div class="sub">Selbstcheck gegen die neun Kriterien aus dem „Rechner-Check Altersvorsorgedepot“ (Matthias Wolf, ivwKöln, Stand 20.11.2026).</div>
+    <div class="score"><span class="n">9 / 9</span><span style="font-size:13px;color:var(--muted);max-width:520px">Zum Vergleich in der Matrix: biallo.de 8,5 · für-gründer.de 8 · Finanztip 7,5. Der halbe Punkt bei biallo.de: Kinderzulage nur bis 18 – hier wird sie bis 25 gerechnet.</span></div>
+    <div class="mx">
+      <div class="mx-item"><div class="dot">✓</div><div><b>Tarif im Alter</b><span>Auszahlungen mit persönlichem Einkommensteuertarif inkl. gesetzlicher Rente, Besteuerungsanteil und KV/PV.</span></div></div>
+      <div class="mx-item"><div class="dot">✓</div><div><b>Günstigerprüfung</b><span>Sonderausgabenabzug (Eigenbeitrag bis 1.800 € + Zulagen) gegen Zulagen, Erstattung jährlich.</span></div></div>
+      <div class="mx-item"><div class="dot">✓</div><div><b>Nettoaufwand</b><span>Eigenbeitrag abzüglich Steuererstattung, pro Monat und Jahr.</span></div></div>
+      <div class="mx-item"><div class="dot">✓</div><div><b>Vorabpauschale</b><span>ETF-Vergleich mit jährlicher Vorabpauschale, Teilfreistellung und Sparer-Pauschbetrag.</span></div></div>
+      <div class="mx-item key"><div class="dot">✓</div><div><b>Kinderzulage bis 25</b><span>Je Kind wählbar: bis 18 oder bis 25 (Ausbildung/Studium), mit Zeitstrahl je Kind.</span></div></div>
+      <div class="mx-item"><div class="dot">✓</div><div><b>Kosten getrennt</b><span>Fondskosten und Depot-/Vertragskosten einzeln, in % und in Euro.</span></div></div>
+      <div class="mx-item"><div class="dot">✓</div><div><b>Effektive Förderquote</b><span>Rendite nach Steuern über alle Zahlungsströme, AV-Depot gegen ETF.</span></div></div>
+      <div class="mx-item"><div class="dot">✓</div><div><b>Dokumentation</b><span>Alle Annahmen, Formeln und eine Jahrestabelle offen einsehbar (unten).</span></div></div>
+      <div class="mx-item"><div class="dot">✓</div><div><b>Frei</b><span>Kostenlos, ohne Anmeldung, ohne Datenabfrage.</span></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Rechenweg &amp; Annahmen</h2>
+    <details><summary>Jahrestabelle der Ansparphase</summary><div class="in scroll"><table class="tbl" id="yearTbl"></table></div></details>
+    <details><summary>Förderregeln (Altersvorsorgereformgesetz, Start 1.1.2027)</summary><div class="in"><ul>
+      <li>Grundzulage: 50 % auf die ersten 360 € Eigenbeitrag, 25 % auf den Teil bis 1.800 € – höchstens 540 € im Jahr.</li>
+      <li>Kinderzulage: 1 € je eigenem Euro, höchstens 300 € je Kind und Jahr (volle Zulage ab 25 €/Monat), für jedes Kind mit Kindergeldanspruch: bis 18, bei Ausbildung/Studium bis zum 25. Geburtstag.</li>
+      <li>Berufseinsteiger-Bonus: einmalig 200 € bei Abschluss vor dem 25. Geburtstag.</li>
+      <li>Mindesteigenbeitrag 120 €/Jahr, sonst keine Zulagen. Höchsteinzahlung 6.840 €/Jahr; Beiträge über 1.800 € sind ungefördert.</li>
+      <li>Günstigerprüfung: Eigenbeitrag bis 1.800 € plus Zulagen als Sonderausgaben. Liegt die Steuerersparnis über den Zulagen, erstattet das Finanzamt die Differenz.</li>
+      <li>Auszahlung frühestens ab 65, spätestens ab 70; bis zu 30 % auf einmal, der Rest als Auszahlplan bis mindestens 85 (hier gewählt) oder als lebenslange Rente (nicht abgebildet).</li>
+    </ul></div></details>
+    <details><summary>Steuern und Sozialabgaben</summary><div class="in"><ul>
+      <li>Ansparphase: Erträge im AV-Depot steuerfrei. Steuer heute: Einkommensteuertarif 2026 inkl. Solidaritätszuschlag, ohne Kirchensteuer. zu versteuerndes Einkommen vereinfacht: Brutto − Arbeitnehmer-Pauschbetrag (1.230 €) − Vorsorgeaufwendungen (RV 9,3 %, KV/PV ca. 10,2 %) − 36 €.</li>
+      <li>Auszahlung: geförderter Teil voll steuerpflichtig (§ 22 Nr. 5 EStG). Ungeförderter Teil: nur Erträge, bei mindestens 12 Jahren Laufzeit zur Hälfte (vorläufige Annahme).</li>
+      <li>Gesetzliche Rente: Besteuerungsanteil 84 % für 2026, +0,5 Prozentpunkte je Rentenjahrgang, 100 % ab 2058. Werbungskostenpauschale 102 €, Sonderausgaben-Pauschale 36 €, KV/PV-Beiträge abziehbar. Tarif 2026 wird auch für die Zukunft angesetzt.</li>
+      <li>KV/PV auf die gesetzliche Rente: 8,75 % KV (inkl. halber Zusatzbeitrag 2,9 %) + 3,6 % PV (kinderlos 4,2 %). AV-Depot-Auszahlungen sind für Pflichtversicherte (KVdR) beitragsfrei; für freiwillig Versicherte werden 20,5 % angesetzt (Depot und ETF-Erträge). PKV: keine Abzüge berücksichtigt.</li>
+      <li>30 %-Einmalauszahlung: im ersten Auszahlungsjahr voll nach Tarif besteuert (ohne Fünftelregelung, also eher vorsichtig).</li>
+      <li>ETF-Vergleich: Abgeltungsteuer 26,375 % auf 70 % des Gewinns (Teilfreistellung Aktienfonds), Sparer-Pauschbetrag 1.000 €. Vorabpauschale = Wert zu Jahresbeginn × Basiszins × 0,7, höchstens der Wertzuwachs; die Steuer wird dem Depot entnommen und erhöht die Anschaffungskosten. In der Auszahlphase keine Vorabpauschale, keine Günstigerprüfung bei der Abgeltungsteuer.</li>
+    </ul></div></details>
+    <details><summary>Rechenannahmen</summary><div class="in"><ul>
+      <li>Monatliche Einzahlung am Monatsende, monatliche Verzinsung mit (1 + Rendite)<sup>1/12</sup>; Kosten werden monatlich anteilig vom Depotwert abgezogen und getrennt erfasst.</li>
+      <li>Zulagen eines Jahres fließen am 1. Juli des Folgejahres ins Depot; die Zulagen des letzten Beitragsjahres werden zum Rentenbeginn angesetzt. Die Steuererstattung kommt im Juli des Folgejahres.</li>
+      <li>Rendite, Kosten, Einkommen und Steuerrecht bleiben konstant; alle Werte nominal. Die Kaufkraft-Angabe teilt durch die gewählte Inflation.</li>
+      <li>Auszahlplan mit gleichbleibender monatlicher Rate bis zum gewählten Endalter; Restkapital verzinst sich mit der Auszahlphasen-Rendite abzüglich der gleichen Kosten.</li>
+      <li>Rendite nach Steuern: interner Zinsfuß aller monatlichen Zahlungen – Eigenbeiträge raus, Steuererstattungen und Netto-Auszahlungen (nach Steuern und KV/PV, die auf das Depot entfallen) rein.</li>
+      <li>Kinder: Alter bei Start 2027; später geborene Kinder sind nicht berücksichtigt. Kindergeld bis 25 setzt Ausbildung oder Studium voraus.</li>
+      <li>Nicht abgebildet: lebenslange Rente, Anbieterwechsel, Wohn-Riester, Kirchensteuer, Splitting-Wirkung durch Partnereinkommen im Alter, Garantieprodukte.</li>
+    </ul></div></details>
+  </div>
+
+  <p style="font-size:12px;color:var(--muted)">Entwurf. Orientierungsrechnung ohne Gewähr, ersetzt keine Steuer- oder Finanzberatung.</p>
+</section>
+</main>
+
+<div class="foot"><div class="foot-in">
+  <span role="img" aria-label="digitalrente"><svg aria-hidden="true" viewBox="490 492 4000 588" width="259" height="38" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#FFFFFF"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#FFFFFF"/></svg></span>
+  <p><strong>Altersvorsorgedepot-Rechner 2027 (Entwurf)</strong> · Grundlage: Altersvorsorgereformgesetz (Bundestag 27.3.2026, Bundesrat 8.5.2026), Einkommensteuertarif 2026, Basiszins 2026 lt. BMF.</p>
+</div></div>
+<footer class="dr-site-footer" style="background: #0A0A0A; color: #FFFFFF; padding-top: 64px; padding-bottom: 40px"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span role="img" aria-label="digitalrente" style="display: inline-flex; align-items: center"><svg aria-hidden="true" viewBox="490 492 4000 588" width="231" height="34" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#FFFFFF"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#FFFFFF"/></svg></span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D4D4D8">Brucknerallee 39<br>41236 Mönchengladbach<br><a href="tel:+4921663102507" style="color: inherit; text-decoration: none">02166-310 2507</a><br><a href="mailto:hallo@digitalrente.net" style="color: inherit; text-decoration: none">hallo@digitalrente.net</a></p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Leistungen</p><a href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Digitale bAV (DR.bav.portal)</a><a href="digitalrente-bkv_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Krankenversicherung</a><a href="index.html#loesungen" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Arbeitskraftabsicherung</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Rechner</p><a href="index.html#check" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">bAV-Check</a><a href="vorsorgekompass-rechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Vorsorgekompass</a><a href="kv-beitragsrechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">KV-Beitragsrechner</a><a href="digitalrente-altersvorsorgedepot-2027_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Altersvorsorgedepot 2027</a><a href="av-depot-rechner-2027.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">AV-Depot-Rechner 2027</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Wissen</p><a href="digitalrente-wissen-beitraege_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Beiträge</a><a href="digitalrente-wissen-glossar_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Glossar</a><!-- Downloads: Seite fehlt noch --><a href="index.html#faq" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">FAQ</a><!-- Faire Betriebsrente: Seite fehlt noch --><a href="index.html#ueber-uns" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Über uns</a></div>
+</div>
+<div class="dr-partner" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding-top: 24px; padding-bottom: 28px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A1A1AA">Mitglied &amp; Partner</span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/gwoe-mitgliedsunternehmen.png" alt="Gemeinwohl-Ökonomie – Mitgliedsunternehmen" width="122" height="60" loading="lazy" style="display: block; height: 60px; width: auto"></span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/partner-mehrwert.png" alt="Partner der MehrWert GmbH für Finanzberatung und Vermittlung" width="190" height="42" loading="lazy" style="display: block; height: 42px; width: auto"></span></div>
+<div style="border-top: 1px solid #27272A; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #A1A1AA"><span>© 2026 digitalrente.net</span><span style="display: flex; gap: 24px"><a href="index.html#impressum" style="color: #A1A1AA">Impressum</a><a href="datenschutz.html" style="color: #A1A1AA">Datenschutz</a><a href="erstinformation.html" style="color: #A1A1AA">Erstinformation</a></span></div>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fE=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:0}).format(Math.round(n))+' €';
+const fP=(n,d=1)=>(n==null||!isFinite(n))?'–':n.toFixed(d).replace('.',',')+' %';
+const fS=n=>(n>=0?'+ ':'− ')+fE(Math.abs(n));
+const S={spl:'0',erst:'konto',etf:false};
+let kids=[];
+
+/* ── Steuer 2026 ── */
+function estT(z){z=Math.floor(Math.max(0,z));if(z<=12348)return 0;if(z<=17799){const y=(z-12348)/1e4;return Math.floor((914.51*y+1400)*y);}if(z<=69878){const q=(z-17799)/1e4;return Math.floor((173.10*q+2397)*q+1034.87);}if(z<=277825)return Math.floor(0.42*z-11135.63);return Math.floor(0.45*z-19470.38);}
+function T(x,spl){const e=spl?2*estT(x/2):estT(x);const fr=spl?40700:20350;let s=0;if(e>fr)s=Math.min(0.055*e,0.119*(e-fr));return e+s;}
+function zvE(b){return Math.max(0,b-1230-0.093*Math.min(b,101400)-0.102*Math.min(b,69750)-36);}
+
+/* ── Rechenkern ── */
+function calc(p){
+  const N=p.ret-p.age, P=(p.end-p.ret)*12, months=N*12, spl=p.spl==='1';
+  const gm=Math.pow(1+p.r,1/12), cF=p.ter/12, cD=p.dep/12, cE=p.etfc/12;
+  const spb=p.spbUsed?0:1000, z=zvE(p.inc);
+  const flA=new Array(months+P+30).fill(0), flE=new Array(months+P+30).fill(0);
+  let gef=0,ung=0,cEig=0,cUng=0,cZul=0,costF=0,costD=0;
+  let etf=0,eBas=0,costE=0,vpTax=0;
+  let zulPrev=0,reinvNext=0;
+  const years=[], kidY=kids.map(()=>[]);
+  let sumEig=0,sumZul=0,sumErst=0,sumKZ=0;
+  for(let y=0;y<N;y++){
+    const base=p.m*12, reinv=Math.min(reinvNext,Math.max(0,6840-base)), eY=base+reinv;
+    const gE=Math.min(eY,1800), frac=eY>0?gE/eY:0;
+    let gz=0,kz=0,bonus=0;const kzList=[];
+    if(eY>=120){
+      gz=Math.min(gE,360)*0.5+Math.max(0,gE-360)*0.25;
+      kids.forEach((k,i)=>{const a=k.age+y;const ok=a<18||(k.bis25&&a<25);const v=ok?Math.min(gE,300):0;kz+=v;kzList[i]=v;kidY[i].push({y:2027+y,a,v});});
+      if(y===0&&p.age<25)bonus=200;
+    }else kids.forEach((k,i)=>kidY[i].push({y:2027+y,a:k.age+y,v:0}));
+    const zul=gz+kz+bonus;
+    const vort=T(z,spl)-T(Math.max(0,z-(gE+zul)),spl);
+    const erst=Math.max(0,vort-zul);
+    if(p.erst==='depot'&&y<N-1){reinvNext=erst;}else{reinvNext=0;const t=(y+1)*12+7;flA[t]+=erst;}
+    const eStart=etf;
+    for(let mo=0;mo<12;mo++){
+      const t=y*12+mo+1;
+      let g1=gef*gm,u1=ung*gm;
+      costF+=(g1+u1)*cF;costD+=(g1+u1)*cD;
+      gef=g1*(1-cF-cD);ung=u1*(1-cF-cD);
+      const e1=etf*gm;costE+=e1*cE;etf=e1*(1-cE);
+      if(mo===6&&y>0){gef+=zulPrev;cZul+=zulPrev;}
+      let add=p.m;if(mo===6)add+=reinv;
+      gef+=add*frac;ung+=add*(1-frac);cEig+=add*frac;cUng+=add*(1-frac);
+      flA[t]-=p.m;flE[t]-=p.m;etf+=p.m;eBas+=p.m;
+    }
+    zulPrev=zul;
+    const wz=etf-eStart-12*p.m, be=Math.max(0,eStart*p.bz*0.7), vp=Math.max(0,Math.min(be,wz));
+    const vtax=Math.max(0,vp*0.7-spb)*0.26375;etf-=vtax;eBas+=vp;vpTax+=vtax;
+    sumEig+=eY;sumZul+=zul;sumErst+=erst;sumKZ+=kz;
+    years.push({y:2027+y,age:p.age+y+1,eY,gz,kz,bonus,zul,erst,vort,avd:gef+ung,eig:cEig+cUng,zulC:cZul,etf,vp,vtax});
+  }
+  gef+=zulPrev;cZul+=zulPrev;
+  if(years.length){const L=years[years.length-1];L.avd=gef+ung;L.zulC=cZul;}
+  const K=gef+ung, KE=etf;
+  // Auszahlung
+  const g=K>0?gef/K:1, eu=ung>0?Math.max(0,(ung-cUng)/ung):0, h=N>=12?0.5:1;
+  const taxShare=g+(1-g)*eu*h;
+  const pm=Math.pow(1+p.pr,1/12)*(1-cF-cD)-1, pmE=Math.pow(1+p.pr,1/12)*(1-cE)-1;
+  const pmt=(C,i)=>P<=0?0:(Math.abs(i)<1e-12?C/P:C*i/(1-Math.pow(1+i,-P)));
+  const L=p.lump?0.3*K:0, LE=p.lump?0.3*KE:0;
+  const rate=pmt(K-L,pm), rateE=pmt(KE-LE,pmE);
+  const kinderlos=kids.length===0, retY=2027+N;
+  const ba=Math.min(1,(84+0.5*(retY-2026))/100);
+  const grvA=p.grv*12;
+  const kvG=p.kv==='pkv'?0:grvA*(0.0875+(kinderlos?0.042:0.036));
+  const kvDepR=p.kv==='frei'?0.205:0;
+  const z0=Math.max(0,grvA*ba-102-36-kvG);
+  const T0=T(z0,spl);
+  const D=12*rate*taxShare, kvD=12*rate*kvDepR;
+  const z1=Math.max(0,grvA*ba+D-102-36-kvG-kvD), T1=T(z1,spl), depTax=T1-T0;
+  const Lt=L*taxShare, kvL=L*kvDepR, lumpTax=L>0?T(z1+Lt-kvL,spl)-T1:0;
+  const gfE=KE>0?Math.max(0,(KE-eBas)/KE):0;
+  const etfTaxY=Math.max(0,12*rateE*gfE*0.7-spb)*0.26375, kvE=12*rateE*gfE*kvDepR;
+  const lumpTaxE=LE>0?Math.max(0,(LE+12*rateE)*gfE*0.7-spb)*0.26375-etfTaxY:0, kvLE=LE*gfE*kvDepR;
+  // Zahlungsströme Auszahlung
+  flA[months]+=L-lumpTax-kvL;flE[months]+=LE-lumpTaxE-kvLE;
+  for(let k=1;k<=P;k++){flA[months+k]+=rate-depTax/12-kvD/12;flE[months+k]+=rateE-etfTaxY/12-kvE/12;}
+  // Restkapital
+  const pay=[];let ca=K-L,ce=KE-LE;pay.push({age:p.ret,a:ca,e:ce});
+  for(let k=1;k<=P;k++){ca=ca*(1+pm)-rate;ce=ce*(1+pmE)-rateE;if(k%12===0)pay.push({age:p.ret+k/12,a:Math.max(0,ca),e:Math.max(0,ce)});}
+  const netA=p.grv-kvG/12-T1/12+rate-kvD/12;
+  const netE=p.grv-kvG/12-T0/12+rateE-etfTaxY/12-kvE/12;
+  return {N,P,K,KE,cEig,cUng,cZul,costF,costD,costE,vpTax,years,kidY,sumEig,sumZul,sumErst,sumKZ,z,
+    rate,rateE,L,LE,gfE,lumpTax,lumpTaxE,depTax,etfTaxY,kvG,kvD,kvE,T0,T1,ba,retY,netA,netE,taxShare,
+    irrA:irr(flA),irrE:irr(flE),pay,gm:(T(z+100,spl)-T(z,spl))/100*100};
+}
+function irr(f){
+  const npv=i=>{let s=0,d=1;const q=1/(1+i);for(let t=0;t<f.length;t++){s+=f[t]*d;d*=q;}return s;};
+  let lo=-0.02,hi=0.03;if(npv(lo)*npv(hi)>0)return null;
+  for(let k=0;k<100;k++){const m=(lo+hi)/2;if(npv(lo)*npv(m)<=0)hi=m;else lo=m;}
+  return (Math.pow(1+(lo+hi)/2,12)-1)*100;
+}
+
+/* ── Kosten-Vergleichsläufe (gleiche Rechnung ohne einzelne Kostenart) ── */
+function endK(p){return calc(p).K;}
+
+/* ── Eingaben ── */
+function read(){
+  return {m:+$('m').value,age:+$('age').value,ret:+$('ret').value,inc:+$('incNum').value||0,spl:S.spl,erst:S.erst,
+    r:+$('r').value/100,ter:+$('ter').value/100,dep:+$('dep').value/100,etfc:+$('etfc').value/100,bz:+$('bz').value/100,
+    spbUsed:$('spbUsed').checked,grv:+$('grvNum').value||0,end:+$('end').value,pr:+$('pr').value/100,kv:$('kv').value,lump:$('lump').checked,inf:+$('inf').value/100};
+}
+function renderKids(){
+  const c=$('kids');c.innerHTML='';
+  kids.forEach((k,i)=>{
+    const d=document.createElement('div');d.className='kid';
+    d.innerHTML=`<div class="kid-top"><strong style="font-size:13px">Kind ${i+1}</strong><span style="font-size:12.5px">Alter bei Start 2027 <input type="number" min="0" max="24" value="${k.age}" data-i="${i}" class="kAge"></span></div>
+    <label class="check" style="margin:6px 0 0"><input type="checkbox" class="kB" data-i="${i}" ${k.bis25?'checked':''}> Kindergeld bis 25 (Ausbildung/Studium)</label><div class="st" id="kst${i}"></div>`;
+    c.appendChild(d);
+  });
+  c.querySelectorAll('.kAge').forEach(el=>el.addEventListener('input',e=>{kids[+e.target.dataset.i].age=Math.max(0,Math.min(24,parseInt(e.target.value)||0));update();}));
+  c.querySelectorAll('.kB').forEach(el=>el.addEventListener('change',e=>{kids[+e.target.dataset.i].bis25=e.target.checked;update();}));
+  $('kidCount').textContent=kids.length?kids.length+(kids.length===1?' Kind':' Kinder'):'Keine Kinder';
+}
+$('kidAdd').onclick=()=>{if(kids.length<6){kids.push({age:2,bis25:true});renderKids();update();}};
+$('kidRem').onclick=()=>{kids.pop();renderKids();update();};
+document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[s.dataset.k]=b.dataset.v;update();}));
+function pair(r,n){$(r).addEventListener('input',()=>{$(n).value=$(r).value;update();});$(n).addEventListener('input',()=>{const v=+$(n).value;if(v>=+$(r).min&&v<=+$(r).max)$(r).value=v;update();});}
+pair('m','mNum');pair('inc','incNum');pair('grv','grvNum');
+['age','ret','r','ter','dep','etfc','bz','end','pr','inf'].forEach(id=>$(id).addEventListener('input',update));
+['spbUsed','lump','kv'].forEach(id=>$(id).addEventListener('change',update));
+$('etfToggle').onclick=()=>{S.etf=!S.etf;const b=$('etfToggle');b.classList.toggle('on',S.etf);b.textContent=S.etf?'ETF-Vergleich ausblenden':'ETF-Vergleich einblenden';b.setAttribute('aria-pressed',S.etf);drawA(last);};
+
+/* ── Charts (Farben: digitalrente) ── */
+const C={eig:'#A1A1AA',zul:'#14B8A6',ertr:'#0F766E',etf:'#0A0A0A'};
+const GRID='#E4E4E7',AXIS='#71717A',GAP='#FFFFFF',INK='#0A0A0A';
+function niceMax(v){if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e;}
+const fK=v=>v>=1e6?(v/1e6).toFixed(1).replace('.',',')+' Mio.':v>=1e3?Math.round(v/1e3)+' Tsd.':Math.round(v)+'';
+let last=null;
+function axes(svg,W,H,m,maxY,xs,xl){
+  let s='';for(let i=0;i<=4;i++){const v=maxY*i/4,y=H-m.b-(H-m.t-m.b)*i/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${GRID}" stroke-width="1"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="${AXIS}">${fK(v)} €</text>`;}
+  xs.forEach((x,i)=>{s+=`<text x="${x}" y="${H-m.b+18}" text-anchor="middle" font-size="11" fill="${AXIS}">${xl[i]}</text>`;});
+  return s;
+}
+function drawA(R){
+  if(!R)return;const svg=$('svgA'),W=820,H=330,m={l:70,r:20,t:20,b:34};
+  const ys=R.years;if(!ys.length){svg.innerHTML='';return;}
+  const pts=[{age:R.years[0].age-1,eig:0,zulC:0,avd:0,etf:0},...ys];
+  const maxY=niceMax(Math.max(...pts.map(p=>Math.max(p.avd,S.etf?p.etf:0)))*1.05);
+  const X=i=>m.l+(W-m.l-m.r)*i/(pts.length-1),Y=v=>H-m.b-(H-m.t-m.b)*v/maxY;
+  const layer=(lo,hi,col)=>{let d='M'+pts.map((p,i)=>X(i)+','+Y(hi(p))).join(' L');for(let i=pts.length-1;i>=0;i--)d+=' L'+X(i)+','+Y(lo(pts[i]));return `<path d="${d} Z" fill="${col}" opacity=".92"/>`;};
+  const ticks=[];pts.forEach((p,i)=>{if(p.age%10===0||i===pts.length-1||i===0)ticks.push(i);});
+  const tk=ticks.filter((t,j)=>j===0||t-ticks[j-1]>=3||t===pts.length-1);
+  let s=axes(svg,W,H,m,maxY,tk.map(X),tk.map(i=>pts[i].age+' J.'));
+  const eig=p=>p.eig,zz=p=>p.eig+p.zulC,tot=p=>Math.max(p.avd,p.eig+p.zulC);
+  s+=layer(()=>0,eig,C.eig)+layer(eig,zz,C.zul)+layer(zz,tot,C.ertr);
+  // 2px surface gaps between layers
+  s+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(eig(p))).join(' L')}" fill="none" stroke="${GAP}" stroke-width="2"/>`;
+  s+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(zz(p))).join(' L')}" fill="none" stroke="${GAP}" stroke-width="2"/>`;
+  if(S.etf)s+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(p.etf)).join(' L')}" fill="none" stroke="${C.etf}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  const lx=X(pts.length-1),la=pts[pts.length-1];
+  s+=`<circle cx="${lx}" cy="${Y(la.avd)}" r="5" fill="#fff" stroke="${C.ertr}" stroke-width="2.5"/><text x="${lx-8}" y="${Y(la.avd)-10}" text-anchor="end" font-size="13" font-weight="800" fill="${INK}" font-family="Manrope,Arial,sans-serif">${fE(la.avd)}</text>`;
+  if(S.etf)s+=`<text x="${lx-8}" y="${Y(la.etf)+18}" text-anchor="end" font-size="12" font-weight="700" fill="${INK}" stroke="#fff" stroke-width="3" paint-order="stroke">ETF: ${fE(la.etf)}</text>`;
+  s+=`<line id="xhA" y1="${m.t}" y2="${H-m.b}" stroke="${INK}" stroke-width="1" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="hitA"/>`;
+  svg.innerHTML=s;
+  $('chartLeg').innerHTML=`<span><i class="sw" style="background:${C.eig}"></i>Eigenbeiträge</span><span><i class="sw" style="background:${C.zul}"></i>Staatliche Zulagen</span><span><i class="sw" style="background:${C.ertr}"></i>Kapitalerträge</span>${S.etf?`<span><i class="sw line" style="background:${C.etf}"></i>ETF-Sparplan (gleicher Eigenbeitrag)</span>`:''}`;
+  hover('A',svg,pts,X,i=>{const p=pts[i];return `<div class="t">Alter ${p.age} · ${i===0?'Start':2026+i}</div>
+    <div class="r"><span><i class="sw" style="background:${C.eig}"></i>Eigenbeiträge</span><b>${fE(p.eig)}</b></div>
+    <div class="r"><span><i class="sw" style="background:${C.zul}"></i>Zulagen</span><b>${fE(p.zulC)}</b></div>
+    <div class="r"><span><i class="sw" style="background:${C.ertr}"></i>Erträge</span><b>${fE(Math.max(0,p.avd-p.eig-p.zulC))}</b></div>
+    <div class="r" style="border-top:1px solid ${GRID};margin-top:3px;padding-top:3px"><span>AV-Depot</span><b>${fE(p.avd)}</b></div>
+    ${S.etf?`<div class="r"><span><i class="sw line" style="background:${C.etf}"></i>ETF-Sparplan</span><b>${fE(p.etf)}</b></div>`:''}`;});
+}
+function drawB(R){
+  const svg=$('svgB'),W=820,H=260,m={l:70,r:20,t:16,b:34},pts=R.pay;
+  if(pts.length<2){svg.innerHTML='';return;}
+  const maxY=niceMax(Math.max(...pts.map(p=>Math.max(p.a,p.e)))*1.05);
+  const X=i=>m.l+(W-m.l-m.r)*i/(pts.length-1),Y=v=>H-m.b-(H-m.t-m.b)*v/maxY;
+  const tk=pts.map((p,i)=>i).filter(i=>i%5===0||i===pts.length-1);
+  let s=axes(svg,W,H,m,maxY,tk.map(X),tk.map(i=>pts[i].age+' J.'));
+  s+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(p.e)).join(' L')}" fill="none" stroke="${C.etf}" stroke-width="2" stroke-dasharray="6 4"/>`;
+  s+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(p.a)).join(' L')}" fill="none" stroke="${C.zul}" stroke-width="3"/>`;
+  s+=`<line id="xhB" y1="${m.t}" y2="${H-m.b}" stroke="${INK}" stroke-width="1" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="hitB"/>`;
+  svg.innerHTML=s;
+  $('chartLegB').innerHTML=`<strong style="color:var(--text);font-size:13px;margin-right:6px;font-family:var(--h)">Restkapital im Auszahlplan</strong><span><i class="sw line" style="background:${C.zul}"></i>AV-Depot</span><span><i class="sw line" style="background:${C.etf}"></i>ETF-Sparplan</span>`;
+  hover('B',svg,pts,X,i=>`<div class="t">Alter ${pts[i].age}</div><div class="r"><span><i class="sw line" style="background:${C.zul}"></i>AV-Depot</span><b>${fE(pts[i].a)}</b></div><div class="r"><span><i class="sw line" style="background:${C.etf}"></i>ETF</span><b>${fE(pts[i].e)}</b></div>`);
+}
+function hover(k,svg,pts,X,html){
+  const hit=$('hit'+k),xh=$('xh'+k),tip=$('tip'+k),box=$('chart'+k);
+  const mv=ev=>{const r=svg.getBoundingClientRect(),sx=820/r.width;const x=(ev.clientX-r.left)*sx;let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(X(i)-x);if(d<bd){bd=d;bi=i;}});
+    xh.setAttribute('x1',X(bi));xh.setAttribute('x2',X(bi));xh.setAttribute('opacity',.35);tip.innerHTML=html(bi);tip.style.display='block';
+    const px=X(bi)/sx;const w=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,px+14>r.width-w?px-w-14:px+14),r.width-w)+'px';tip.style.top='10px';};
+  hit.addEventListener('mousemove',mv);hit.addEventListener('mouseleave',()=>{tip.style.display='none';xh.setAttribute('opacity',0);});
+}
+
+/* ── Ausgabe ── */
+function update(){
+  const p=read();
+  $('ageV').textContent=p.age+' Jahre';$('retV').textContent=p.ret+' Jahre';$('rV').textContent=fP(p.r*100,2);
+  $('terV').textContent=fP(p.ter*100,2);$('depV').textContent=fP(p.dep*100,2);$('etfcV').textContent=fP(p.etfc*100,2);
+  $('bzV').textContent=fP(p.bz*100,2);$('endV').textContent=p.end+' Jahre';$('prV').textContent=fP(p.pr*100,2);$('infV').textContent=fP(p.inf*100,2);
+  const y12=p.m*12;
+  $('mHint').className='hint '+(y12<=1800?'ok':'warn');
+  $('mHint').textContent=y12<1800?`Innerhalb der Fördergrenze (150 €/Monat). Noch ${fE(1800-y12)} im Jahr bis zur maximalen Grundzulage.`:y12===1800?'Genau an der Fördergrenze: maximale Grundzulage von 540 €.':`${fE(y12-1800)} im Jahr über der Fördergrenze – dieser Teil ist ungefördert (Höchsteinzahlung 6.840 €).`;
+  $('ageHint').textContent=p.age<25?'Unter 25: einmalig 200 € Berufseinsteiger-Bonus.':'';
+  const tc=p.ter+p.dep;
+  $('costSum').innerHTML=`Effektivkosten AV-Depot: <strong>${fP(tc*100,2)} p. a.</strong> ${tc>0.01?'<span style="color:var(--amber)">– über dem Kostendeckel des Standarddepots (1,0 %)</span>':'<span style="color:var(--accent)">– im Rahmen des Standarddepot-Deckels (1,0 %)</span>'}`;
+  if(p.ret-p.age<1){return;}
+  const R=calc(p);last=R;
+  $('incHint').textContent=`zu versteuerndes Einkommen ca. ${fE(R.z)} · Grenzsteuersatz ca. ${fP(R.gm,0)}`;
+  kids.forEach((k,i)=>{const yrs=R.kidY[i].filter(x=>x.v>0);const el=$('kst'+i);if(el)el.textContent=yrs.length?`Zulage ${yrs[0].y}–${yrs[yrs.length-1].y} · ${yrs.length} Jahre · ${fE(yrs.reduce((s,x)=>s+x.v,0))}`:'Keine Kinderzulage im Ansparzeitraum';});
+  const y1=R.years[0];
+  $('hebelSub').textContent=`Beitragsjahr 2027 · ${R.N} Jahre bis zum Auszahlbeginn mit ${p.ret}`;
+  $('kEig').textContent=fE(y1.eY);$('kEigS').textContent=fE(y1.eY/12)+' pro Monat';
+  $('kZul').textContent=fS(y1.zul);$('kZulS').textContent=`Grund ${fE(y1.gz)}${y1.kz?' · Kinder '+fE(y1.kz):''}${y1.bonus?' · Bonus 200 €':''}`;
+  $('kErst').textContent=fS(y1.erst);$('kErstS').textContent=y1.erst>0?(p.erst==='depot'?'fließt 2028 ins Depot':'aufs Konto, nicht im Depot'):'Zulage ist günstiger';
+  const net=y1.eY-y1.erst;$('kNet').textContent=fE(net/12);$('kNetS').textContent=`pro Monat · ${fE(net)} im Jahr · ${fE(y1.eY+y1.zul)} fließen ins Depot`;
+  $('fq1').textContent=y1.eY?fP(y1.zul/y1.eY*100):'–';$('fq2').textContent=y1.eY?fP((y1.zul+y1.erst)/y1.eY*100):'–';
+  $('fq3').textContent=R.sumEig?fP((R.sumZul+R.sumErst)/R.sumEig*100):'–';
+  $('irrA').textContent=fP(R.irrA,2);$('irrE').textContent=fP(R.irrE,2);
+  $('irrD').textContent=(R.irrA!=null&&R.irrE!=null)?((R.irrA-R.irrE>=0?'+ ':'− ')+Math.abs(R.irrA-R.irrE).toFixed(2).replace('.',',')+' %-Punkte'):'–';
+  $('gpInfo').innerHTML=`<strong>Günstigerprüfung 2027:</strong> absetzbar ${fE(Math.min(y1.eY,1800)+y1.zul)} (Eigenbeitrag bis 1.800 € + Zulagen). Steuerersparnis ${fE(y1.vort)} ${y1.vort>y1.zul?`> Zulagen ${fE(y1.zul)} → Erstattung <strong>${fE(y1.erst)}</strong>.`:`≤ Zulagen ${fE(y1.zul)} → keine Erstattung, die Zulage ist für Sie günstiger.`}`;
+  // Endkapital
+  const ertr=Math.max(0,R.K-R.cEig-R.cUng-R.cZul),kauf=R.K/Math.pow(1+p.inf,R.N);
+  $('bigL').textContent=`Endkapital mit ${p.ret} Jahren (${R.retY})`;$('bigV').textContent=fE(R.K);
+  $('bigS').textContent=`vor Steuern im Alter · entspricht heute ca. ${fE(kauf)} Kaufkraft`;
+  const tot=R.K||1;
+  $('split').innerHTML=`<div style="width:${(R.cEig+R.cUng)/tot*100}%;background:${C.eig}"></div><div style="width:${R.cZul/tot*100}%;background:${C.zul}"></div><div style="width:${ertr/tot*100}%;background:${C.ertr}"></div>`;
+  $('splitLeg').innerHTML=`<span><i class="sw" style="background:${C.eig}"></i>Eigenbeiträge ${fE(R.cEig+R.cUng)}</span><span><i class="sw" style="background:${C.zul}"></i>Zulagen ${fE(R.cZul)}</span><span><i class="sw" style="background:${C.ertr}"></i>Erträge ${fE(ertr)}</span>`;
+  $('vA').textContent=fE(R.K);$('vE').textContent=fE(R.KE);const dv=R.K-R.KE;$('vD').textContent=fS(dv);$('vD').className='num '+(dv>=0?'pos':'neg');
+  $('vHint').textContent=`ETF: ${fP(p.etfc*100,2)} Kosten, Vorabpauschale-Steuer bisher ${fE(R.vpTax)}. Endwerte vor Steuern im Alter – den Netto-Vergleich zeigt die Auszahlphase.`;
+  drawA(R);
+  // Kinder
+  if(!kids.length)$('kidTable').innerHTML='<div class="info">Fügen Sie links Kinder hinzu, um die Kinderzulage je Kind und Jahr zu sehen. Für jedes Kind mit Kindergeldanspruch gibt es bis zu 300 € im Jahr – bei Ausbildung oder Studium bis zum 25. Geburtstag.</div>';
+  else{
+    let h='<div class="scroll"><table class="tbl"><tr><th>Kind</th><th>Alter 2027</th><th>Zulage bis 18</th><th>Zulage 18–24</th><th>Jahre gesamt</th><th>Kinderzulage gesamt</th></tr>';
+    let sum=0;kids.forEach((k,i)=>{const L=R.kidY[i];const u18=L.filter(x=>x.a<18).reduce((s,x)=>s+x.v,0),o18=L.filter(x=>x.a>=18).reduce((s,x)=>s+x.v,0),n=L.filter(x=>x.v>0).length;sum+=u18+o18;
+      h+=`<tr><td>Kind ${i+1}${k.bis25?'':' <span style="color:var(--light)">(nur bis 18)</span>'}</td><td class="num">${k.age}</td><td class="num">${fE(u18)}</td><td class="num">${o18?fE(o18):'–'}</td><td class="num">${n}</td><td class="num"><b>${fE(u18+o18)}</b></td></tr>`;});
+    h+=`<tr class="sum"><td>Summe</td><td></td><td></td><td></td><td></td><td class="num">${fE(sum)}</td></tr></table></div>`;
+    const extra=kids.reduce((s,k,i)=>s+R.kidY[i].filter(x=>x.a>=18).reduce((a,x)=>a+x.v,0),0);
+    if(extra>0)h+=`<div class="info">Durch die Jahre 18 bis 24 erhalten Sie <strong>${fE(extra)}</strong> zusätzliche Kinderzulage. Ein Rechner, der nur bis 18 rechnet, unterschlägt diesen Betrag – samt Zinseszins.</div>`;
+    if(p.m*12<300)h+=`<div class="info warn">Für die volle Kinderzulage von 300 € je Kind sind mindestens 25 € Eigenbeitrag im Monat nötig.</div>`;
+    $('kidTable').innerHTML=h;
+  }
+  // Kosten
+  const p0=Object.assign({},p,{ter:0,dep:0}),pT=Object.assign({},p,{dep:0});
+  const K0=endK(p0),KT=endK(pT);
+  const lossT=K0-KT,lossD=KT-R.K;
+  const pE0=Object.assign({},p,{etfc:0});const KE0=calc(pE0).KE;
+  $('costTbl').innerHTML=`<tr><th>Kostenart</th><th>p. a.</th><th>direkt gezahlt</th><th>Wirkung aufs Endkapital</th></tr>
+   <tr><td>Fondskosten (TER)</td><td class="num">${fP(p.ter*100,2)}</td><td class="num">${fE(R.costF)}</td><td class="num neg">− ${fE(lossT)}</td></tr>
+   <tr><td>Depot-/Vertragskosten</td><td class="num">${fP(p.dep*100,2)}</td><td class="num">${fE(R.costD)}</td><td class="num neg">− ${fE(lossD)}</td></tr>
+   <tr class="sum"><td>AV-Depot gesamt</td><td class="num">${fP((p.ter+p.dep)*100,2)}</td><td class="num">${fE(R.costF+R.costD)}</td><td class="num neg">− ${fE(K0-R.K)}</td></tr>
+   <tr class="sub"><td>ETF-Vergleichsdepot</td><td class="num">${fP(p.etfc*100,2)}</td><td class="num">${fE(R.costE)}</td><td class="num">− ${fE(KE0-R.KE)}</td></tr>`;
+  $('costWarn').innerHTML=(p.ter+p.dep)>0.01?`<div class="info warn">Mit ${fP((p.ter+p.dep)*100,2)} liegen die Gesamtkosten über dem gesetzlichen Deckel von 1,0 % für das Standarddepot. Für frei gewählte Depots gilt kein Deckel – genau hier lohnt der Vergleich.</div>`:`<div class="info">„Direkt gezahlt“ sind die laufend abgezogenen Kosten. Die „Wirkung aufs Endkapital“ enthält zusätzlich die Erträge, die das abgezogene Geld nicht mehr erwirtschaften konnte.</div>`;
+  // Auszahlung
+  const yrs=(p.end-p.ret);
+  $('payTitle').textContent=`Ihre Auszahlung von ${p.ret} bis ${p.end} Jahren`;
+  $('paySub').textContent=`Auszahlplan über ${yrs} Jahre${p.lump?' nach 30 % Einmalauszahlung':''} · Steuern nach Tarif im Alter · Besteuerungsanteil gesetzliche Rente ${fP(R.ba*100,1)} (Rentenbeginn ${R.retY})`;
+  $('pBr').textContent=fE(R.rate);$('pBrS').textContent=`pro Monat · ETF: ${fE(R.rateE)} / Mon. · heute ca. ${fE(R.rate/Math.pow(1+p.inf,R.N))} Kaufkraft`;
+  $('pNA').textContent=fE(R.netA);$('pNE').textContent=fE(R.netE);
+  const dN=R.netA-R.netE;$('pD').textContent=fS(dN);$('pD').className='v num '+(dN>=0?'pos':'neg');$('pDS').textContent='netto, AV-Depot gegenüber ETF';
+  $('netTbl').innerHTML=`<tr><th></th><th>AV-Depot</th><th>ETF</th></tr>
+   <tr><td>Gesetzliche Rente brutto</td><td class="num">${fE(p.grv)}</td><td class="num">${fE(p.grv)}</td></tr>
+   <tr><td>Auszahlung aus dem Depot</td><td class="num">${fE(R.rate)}</td><td class="num">${fE(R.rateE)}</td></tr>
+   <tr><td>KV/PV</td><td class="num neg">− ${fE(R.kvG/12+R.kvD/12)}</td><td class="num neg">− ${fE(R.kvG/12+R.kvE/12)}</td></tr>
+   <tr><td>Einkommensteuer + Soli</td><td class="num neg">− ${fE(R.T1/12)}</td><td class="num neg">− ${fE(R.T0/12)}</td></tr>
+   <tr><td>Abgeltungsteuer</td><td class="num">–</td><td class="num neg">− ${fE(R.etfTaxY/12)}</td></tr>
+   <tr class="sum"><td>Netto gesamt</td><td class="num">${fE(R.netA)}</td><td class="num">${fE(R.netE)}</td></tr>`;
+  const effA=R.rate>0?R.depTax/(12*R.rate)*100:0,effE=R.rateE>0?R.etfTaxY/(12*R.rateE)*100:0;
+  $('taxTbl').innerHTML=`<tr><th></th><th>AV-Depot</th><th>ETF</th></tr>
+   <tr><td>Steuerpflichtiger Anteil der Auszahlung</td><td class="num">${fP(R.taxShare*100,0)}</td><td class="num">${fP(R.gfE*70,0)}</td></tr>
+   <tr><td>Steuer auf die Auszahlung / Monat</td><td class="num">${fE(R.depTax/12)}</td><td class="num">${fE(R.etfTaxY/12)}</td></tr>
+   <tr><td>Effektiver Steuersatz auf die Auszahlung</td><td class="num"><b>${fP(effA)}</b></td><td class="num"><b>${fP(effE)}</b></td></tr>
+   <tr><td>Rendite nach Steuern p. a.</td><td class="num"><b>${fP(R.irrA,2)}</b></td><td class="num"><b>${fP(R.irrE,2)}</b></td></tr>`;
+  $('lumpInfo').innerHTML=p.lump?`<div class="info">30 %-Einmalauszahlung zu Beginn: AV-Depot ${fE(R.L)} brutto, Steuer ca. ${fE(R.lumpTax)}${R.kvD?'':''} · ETF ${fE(R.LE)} brutto, Abgeltungsteuer ca. ${fE(R.lumpTaxE)}. Die Monatsraten oben gelten für das verbleibende Kapital.</div>`:
+    `<div class="info">Die Depot-Auszahlung ist beim AV-Depot voll steuerpflichtig, beim ETF nur der Gewinnanteil. Trotzdem liegt das AV-Depot meist vorn, weil Zulagen und steuerfreie Ansparphase mehr bringen, als die Steuer im Alter kostet. ${p.kv==='kvdr'?'Als Pflichtversicherte zahlen Sie auf die Depot-Auszahlung keine Kranken- und Pflegeversicherung.':''}</div>`;
+  drawB(R);
+  // Jahrestabelle
+  let t='<tr><th>Jahr</th><th>Alter</th><th>Eigenbeitrag</th><th>Grundzulage</th><th>Kinderzulage</th><th>Erstattung</th><th>AV-Depot</th><th>ETF</th><th>Vorab-Steuer ETF</th></tr>';
+  R.years.forEach(y=>{t+=`<tr><td>${y.y}</td><td>${y.age-1}</td><td class="num">${fE(y.eY)}</td><td class="num">${fE(y.gz+y.bonus)}</td><td class="num">${fE(y.kz)}</td><td class="num">${fE(y.erst)}</td><td class="num">${fE(y.avd)}</td><td class="num">${fE(y.etf)}</td><td class="num">${fE(y.vtax)}</td></tr>`;});
+  t+=`<tr class="sum"><td>Summe</td><td></td><td class="num">${fE(R.sumEig)}</td><td class="num">${fE(R.sumZul-R.sumKZ)}</td><td class="num">${fE(R.sumKZ)}</td><td class="num">${fE(R.sumErst)}</td><td class="num">${fE(R.K)}</td><td class="num">${fE(R.KE)}</td><td class="num">${fE(R.vpTax)}</td></tr>`;
+  $('yearTbl').innerHTML=t;
+}
+renderKids();update();
+
+</script>
+</body>
+</html>
+
