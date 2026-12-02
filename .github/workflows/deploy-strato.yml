@@ -3,7 +3,7 @@
 # Repository-Secrets (Settings > Secrets and variables > Actions):
 #   FTP_USERNAME    Benutzername aus dem STRATO-Kunden-Login (SFTP nutzt dieselben Zugangsdaten)
 #   FTP_PASSWORD    zugehöriges Passwort
-#   SFTP_SERVER     optional, Standard: ssh.strato.de
+#   SFTP_SERVER     optional, Standard: 51174348.ssh.w1.strato.hosting (SFTP-Server aus dem STRATO-Login)
 #   FTP_SERVER_DIR  optional: Zielordner auf dem Webspace (Standard: Hauptverzeichnis)
 name: Deploy zu STRATO
 
@@ -36,7 +36,7 @@ jobs:
 
       - name: Per SFTP zu STRATO hochladen
         env:
-          SFTP_HOST: ${{ secrets.SFTP_SERVER || 'ssh.strato.de' }}
+          SFTP_HOST: ${{ secrets.SFTP_SERVER || '51174348.ssh.w1.strato.hosting' }}
           SFTP_USER: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           TARGET_DIR: ${{ secrets.FTP_SERVER_DIR || '.' }}
@@ -48,7 +48,7 @@ jobs:
           open --env-password -u "$SFTP_USER" sftp://$SFTP_HOST
           LFTP
           if [ "${{ inputs.nur_test }}" = "true" ]; then
-            sed -i '1i debug 5\nset sftp:connect-program "ssh -a -x -vv"\nset net:max-retries 1' "$RUNNER_TEMP/deploy.lftp"
+            sed -i '1i debug 3' "$RUNNER_TEMP/deploy.lftp"
             echo 'cls -la "'"$TARGET_DIR"'"' >> "$RUNNER_TEMP/deploy.lftp"
           else
             echo "mirror --reverse --verbose --no-perms --parallel=4 --exclude '^\.git' --exclude-glob '*.md' --exclude-glob 'README*' --exclude-glob 'LICENSE*' ./ \"$TARGET_DIR\"" >> "$RUNNER_TEMP/deploy.lftp"
