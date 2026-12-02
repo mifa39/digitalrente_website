@@ -1013,7 +1013,7 @@ function fillPrintKopf(){
   const selbst=istSelbst();
   const prioTxt=(document.querySelector('.chip.on[data-g="prio"]')||{}).textContent||'';
   const rows=[['Alter',document.getElementById('alter').value+' Jahre'],['Renteneintritt mit',document.getElementById('rente').value+' Jahren'],['Bruttogehalt / Jahr',valNum('brutto')+' €'],
-    ['Steuerklasse',txtSel('sklasse')],['Familienstand',txtSel('fstand')],['Kinder',String(kinder.length)],
+    ['Steuerklasse',txtSel('sklasse')],['Familienstand',txtSel('fstand')],['Kinder',kinder.length?`${kinder.length} (davon ${kinder.filter(kidOk).length} förderberechtigt)`:'0'],
     ['Krankenversicherung',kvTxt],['Beruflicher Status',txtSel('status')],['Sparrate / Monat',valNum('sparbetrag')+' €'],
     ...(selbst?[]:[['AG-Zuschuss zur bAV',txtSel('ag-zuschuss')]]),['Priorität',prioTxt],['Produktkosten',kostenAn()?'Eigene Kostenangaben':'Standardwerte']];
   box.innerHTML=`<div class="print-kopf"><div><div class="pk-logo"><b>digital</b><span>rente</span></div><div class="pk-titel">VorsorgeKompass – Ihre persönliche Altersvorsorge-Analyse</div></div><div class="pk-meta">Erstellt am ${new Date().toLocaleDateString('de-DE')}<br>digitalrente.net</div></div>
@@ -1038,13 +1038,16 @@ function selChip(el){
   const er=document.getElementById('erg');
   if(g==='prio'&&er&&er.style.display==='block'&&er.innerHTML.trim())berechne(true);   // Ergebnis sofort an neue Priorität anpassen
 }
-function addKind(){kinder.push({alter:0});renderKinder();}
+// Kinder sind förderberechtigt (AVD-/Riester-Kinderzulage), solange Kindergeld bezogen wird: unter 18 immer,
+// von 18 bis unter 25 nur in Ausbildung, Studium o. Ä. (§ 32 Abs. 4 EStG) – per Häkchen bestätigt, Standard: ja.
+function kidOk(k){const a=parseInt(k.alter)||0;return a<18||(a<25&&k.kg!==false);}
+function addKind(){kinder.push({alter:0,kg:true});renderKinder();}
 function removeKind(){if(kinder.length>0){kinder.pop();renderKinder();}}
 function renderKinder(){
   const c=document.getElementById('kinder-container');c.innerHTML='';
   kinder.forEach((k,i)=>{
     const d=document.createElement('div');d.className='kind-row';
-    d.innerHTML=`<div><span class="kind-label">Kind ${i+1} – Alter (Jahre)</span><input type="number" value="${k.alter}" min="0" max="25" style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);outline:none;" onchange="kinder[${i}].alter=parseInt(this.value)||0;updateKidSummary()"></div>
+    d.innerHTML=`<div><span class="kind-label">Kind ${i+1} – Alter (Jahre)</span><input type="number" value="${k.alter}" min="0" max="40" style="width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);outline:none;" onchange="kinder[${i}].alter=parseInt(this.value)||0;renderKinder()"></div>
     <div><span class="kind-label">Status</span><div class="kind-status" id="kid-status-${i}"></div></div>`;
     c.appendChild(d);
   });
@@ -1055,12 +1058,11 @@ function updateKidSummary(){
     const el=document.getElementById('kid-status-'+i);if(!el)return;
     const a=parseInt(kinder[i].alter)||0;
     if(a<18){el.innerHTML='<span style="color:var(--accent);font-weight:500;font-size:12px">✓ Förderberechtigt – 300 €/Jahr Zulage</span>';}
-    else if(a<25){el.innerHTML='<span style="color:var(--amber);font-size:12px">Ggf. berechtigt (18–24 J.)</span>';}
-    else{el.innerHTML='<span style="color:var(--text-light);font-size:12px">Kein Kindergeldanspruch</span>';}
+    else if(a<25){el.innerHTML=`<label style="display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.4;cursor:pointer"><input type="checkbox" ${kinder[i].kg!==false?'checked':''} onchange="kinder[${i}].kg=this.checked;updateKidSummary()" style="margin-top:2px;accent-color:#0F5C55"><span>Kindergeld wird bezogen (Ausbildung, Studium o. Ä.)<br><span style="color:${kinder[i].kg!==false?'var(--accent)':'var(--text-light)'};font-weight:500">${kinder[i].kg!==false?'✓ Förderberechtigt – 300 €/Jahr Zulage':'Ohne Kindergeld keine Kinderzulage'}</span></span></label>`;}
+    else{el.innerHTML='<span style="color:var(--text-light);font-size:12px">Ab 25 Jahren kein Kindergeld – keine Kinderzulage</span>';}
   });
-  const f=kinder.filter(k=>(parseInt(k.alter)||0)<18).length;
-  const e=kinder.filter(k=>{const a=parseInt(k.alter)||0;return a>=18&&a<25;}).length;
-  document.getElementById('kinder-summary').textContent=kinder.length>0?`${kinder.length} Kind(er) eingetragen – ${f} sicher förderberechtigt, ${e} ggf. (18–24 J.)`:'';}
+  const f=kinder.filter(kidOk).length;
+  document.getElementById('kinder-summary').textContent=kinder.length>0?`${kinder.length} Kind(er) eingetragen – ${f} förderberechtigt (Kindergeld bis zum 25. Geburtstag; ab 18 nur in Ausbildung, Studium o. Ä.)`:'';}
 
 function kvChange(){
   const art=document.getElementById('kv-art').value;
@@ -1431,9 +1433,9 @@ function berechne(noScroll){
   const epVorh=parseFloat(document.getElementById('ep-vorh').value)||0;
   const prio=ST.prio;
 
-  const fK=kinder.filter(k=>(parseInt(k.alter)||0)<18).length;
-  const eK=kinder.filter(k=>{const a=parseInt(k.alter)||0;return a>=18&&a<25;}).length;
-  const gFK=fK+eK;
+  const fK=kinder.filter(kidOk).length;   // förderberechtigte Kinder (Kindergeld)
+  const eK=0;
+  const gFK=fK;
 
   const jahre=Math.max(1,rente-alter);
   const ss=stSatz(brutto,sk);
@@ -1575,7 +1577,7 @@ function berechne(noScroll){
         <tr><td>Rentenversicherung AN / Jahr</td><td>${selbstSt?'0 € (nicht pflichtversichert)':fmt(rvB)+' €'}</td></tr>
         <tr><td>${selbstSt?'Pflegeversicherung (voller Beitrag) / Jahr':'Pflege- + Arbeitslosenvers. / Jahr'}</td><td>${fmt(pvB+alvB)} €</td></tr>
         <tr><td>${selbstSt?'Sozialabgaben gesamt / Jahr':'Sozialabgaben AN gesamt / Jahr'}</td><td>${fmt(sozAbzug)} €</td></tr>
-        ${kinder.length>0?`<tr><td>Förderberechtigt (AVD/Riester)</td><td>${fK} sicher + ${eK} ggf.</td></tr>`:''}
+        ${kinder.length>0?`<tr><td>Förderberechtigte Kinder (Kindergeld)</td><td>${fK} von ${kinder.length}</td></tr>`:''}
       </table>
     </div>
     ${sparQ>35?'<div class="info-box warn" style="margin-top:10px">Sparrate sehr hoch – dauerhafte Tragbarkeit prüfen.</div>':sparQ<10&&jahre>10?'<div class="info-box warn" style="margin-top:10px">Sparquote unter 10 % vom Netto – für langfristige Altersvorsorge oft zu gering.</div>':''}
