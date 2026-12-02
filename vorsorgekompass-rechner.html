@@ -607,8 +607,8 @@ body{background:var(--page)}
 .card{background:#fff;border:1px solid #E7EAEA;border-left:1px solid #E7EAEA;border-radius:20px;box-shadow:0 1px 2px rgba(10,10,10,.04),0 8px 24px rgba(15,92,85,.06);padding:30px 32px}
 .card:hover{box-shadow:0 1px 2px rgba(10,10,10,.04),0 12px 32px rgba(15,92,85,.10)}
 .main-wrap > .card{position:relative}
-.main-wrap > .card > .card-header{padding-bottom:16px;border-bottom:1px solid #EEF0F0}
-.main-wrap > .card > .card-header::after{counter-increment:schritt;content:"Schritt " counter(schritt) " von 4";margin-left:auto;font:700 11px/1 Manrope,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--petrol);background:#E6F1F0;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.main-wrap > .card:not(.card-opt) > .card-header{padding-bottom:16px;border-bottom:1px solid #EEF0F0}
+.main-wrap > .card:not(.card-opt) > .card-header::after{counter-increment:schritt;content:"Schritt " counter(schritt) " von 4";margin-left:auto;font:700 11px/1 Manrope,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--petrol);background:#E6F1F0;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .card h2{font-family:Manrope,Arial,Verdana,sans-serif;font-size:19px;font-weight:800}
 .card-icon{width:38px;height:38px;border-radius:12px}
 .fld input,.fld select{background:#fff;border-color:#D9DEDE;border-radius:10px;padding:10px 12px}
@@ -624,7 +624,7 @@ body{background:var(--page)}
 .erg-header p{color:rgba(255,255,255,.8)}
 .bst-card{background:#fff}
 @media (max-width:760px){.hero-guide{grid-template-columns:1fr;gap:10px}.hero{padding:44px 18px 40px}}
-@media (max-width:600px){.erg-header{flex-wrap:wrap;padding:18px}.erg-header .pdf-btn{margin-left:0}.card{padding:20px 16px}.main-wrap > .card > .card-header{flex-wrap:wrap}.main-wrap > .card > .card-header::after{margin-left:0;order:-1;flex:0 0 100%;background:none;padding:0 0 2px;color:var(--teal)}}
+@media (max-width:600px){.erg-header{flex-wrap:wrap;padding:18px}.erg-header .pdf-btn{margin-left:0}.card{padding:20px 16px}.main-wrap > .card:not(.card-opt) > .card-header{flex-wrap:wrap}.main-wrap > .card:not(.card-opt) > .card-header::after{margin-left:0;order:-1;flex:0 0 100%;background:none;padding:0 0 2px;color:var(--teal)}}
 
 /* ── Druck / PDF (Browser „Als PDF speichern“): echte Seitenumbrüche, nur Ergebnis ── */
 .print-only{display:none}
@@ -664,6 +664,54 @@ body{background:var(--page)}
   .print-eingaben dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;font-size:10.5px}
   .print-eingaben dt{color:#71717A}.print-eingaben dd{font-weight:600;margin:0 0 3px}
 }
+
+/* ── Optionaler Kostenmodus + Förder-Optimierung ── */
+.card-opt{border-style:dashed;border-color:#C9D5D4;background:#FBFCFC}
+.card-opt summary{list-style:none;cursor:pointer;margin-bottom:0}
+.card-opt summary::-webkit-details-marker{display:none}
+.card-opt details[open] summary{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #EEF0F0}
+.opt-badge{margin-left:auto;font:700 11px/1 Manrope,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#D6336C;background:#FCE7EF;padding:6px 10px;border-radius:999px}
+.opt-chev{font-size:16px;color:#0F5C55;transition:transform .2s}
+details[open] .opt-chev{transform:rotate(180deg)}
+.opt-intro{font-size:13.5px;color:var(--text-muted);margin-bottom:12px;line-height:1.6}
+.k-switch{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-family:Manrope,Arial,sans-serif;font-size:14px;cursor:pointer}
+.k-switch input{width:18px;height:18px;accent-color:#0F5C55}
+.k-status{font-size:12px;color:var(--text-light);margin:4px 0 12px}
+#kosten-felder.off{opacity:.55}
+.k-prod{border:1px solid #E7EAEA;border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.k-prod-h{font:800 14px Manrope,Arial,sans-serif;color:#0A0A0A;margin-bottom:10px}
+.k-prod-h span{font:500 12px Raleway,Arial,sans-serif;color:var(--text-light);margin-left:8px}
+.k-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.k-grid .fld label{text-transform:none;letter-spacing:0;font-size:12px;line-height:1.35}
+.k-grid .fld small{font-size:11px;color:var(--text-light)}
+.k-actions{margin-top:6px}
+.opt-card{margin-top:28px;border:2px solid #14B8A6;border-radius:20px;background:linear-gradient(180deg,#F0FBF9,#fff 120px);padding:24px 26px}
+.opt-card h3{font:800 19px Manrope,Arial,sans-serif;margin-bottom:6px}
+.opt-card .opt-lead{font-size:13.5px;color:var(--text-muted);margin-bottom:14px}
+.opt-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:6px}
+.opt-row .fld{min-width:200px}
+.opt-btn{background:linear-gradient(135deg,#0F5C55,#12786E);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:800 14px Manrope,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(15,92,85,.2)}
+.opt-btn:hover{background:#0D5650}
+.opt-res{margin-top:16px}
+.opt-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.opt-kpi{background:#fff;border:1px solid #DDE8E6;border-radius:12px;padding:12px;text-align:center}
+.opt-kpi b{display:block;font:800 18px Manrope,Arial,sans-serif;color:#0F5C55}
+.opt-kpi span{font-size:11px;color:var(--text-muted)}
+.opt-kpi.plus b{color:#0F766E}
+.opt-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.opt-table th{white-space:normal;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-light);text-align:right;padding:6px 6px;border-bottom:2px solid var(--border-strong)}
+.opt-table th:first-child,.opt-table td:first-child{text-align:left}
+.opt-table td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+.opt-table td:first-child{white-space:normal;font-weight:700}
+.opt-table td small{display:block;font-weight:500;color:var(--text-light);font-size:10.5px}
+.opt-table tr.sum td{font-weight:800;border-top:2px solid var(--border-strong)}
+.opt-card .cost-note{text-align:left}
+.opt-avd{margin-top:16px;background:#fff;border:1px solid #DDE8E6;border-left:4px solid #14B8A6;border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.6}
+.opt-avd-h{font:800 13px Manrope,Arial,sans-serif;color:#0F5C55;margin-bottom:4px}
+.opt-avd ul{margin:0 0 0 18px}
+.opt-vs{font-size:12.5px;color:var(--text-muted);margin-top:4px}
+@media (max-width:600px){.opt-kpis{grid-template-columns:1fr}.opt-card{padding:18px 14px}.opt-table{font-size:11px}.opt-table td,.opt-table th{padding:6px 3px}}
+@media print{.opt-row,.opt-btn{display:none !important}.opt-card{break-inside:auto;border-width:1px;padding:14px 16px}.opt-kpis,.opt-table tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -878,6 +926,51 @@ body{background:var(--page)}
     </div>
   </div>
 
+  <!-- ── Optional: Erweiterter Kostenmodus ── -->
+  <div class="card card-opt" id="kosten-card">
+    <details id="kosten-det">
+      <summary class="card-header">
+        <div class="card-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#155E75" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1.2 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6v2M12 16v2"/></svg></div>
+        <h2>Erweiterter Modus: eigene Kosten</h2><span class="opt-badge">Optional</span><span class="opt-chev" aria-hidden="true">▾</span>
+      </summary>
+      <p class="opt-intro">Standardmäßig rechnet der Vorsorgekompass mit pauschalen Kosten je Produkt. Wenn Sie ein konkretes Angebot vorliegen haben, tragen Sie hier die Kosten aus dem Produktinformationsblatt ein. Ihre Angaben ersetzen dann die Standardwerte in allen Berechnungen und im Förderprodukte-Vergleich.</p>
+      <label class="k-switch"><input type="checkbox" id="kosten-an" onchange="kostenToggle()"><span>Eigene Kostenangaben verwenden</span></label>
+      <div class="k-status" id="kosten-status">Aus: Es gelten die Standardwerte.</div>
+      <div id="kosten-felder" class="off">
+        <div class="k-prod"><div class="k-prod-h">Betriebliche Altersvorsorge<span>Direktversicherung / Pensionskasse</span></div><div class="k-grid">
+<div class="fld"><label for="k-bav-abschl">Abschluss-/Vertriebskosten (% der Beitragssumme)</label><input type="text" inputmode="decimal" id="k-bav-abschl" value="0" oninput="kostenEdit()"><small>wird auf die ersten 5 Jahre verteilt</small></div>
+<div class="fld"><label for="k-bav-verw">Verwaltungskosten (% je Beitrag)</label><input type="text" inputmode="decimal" id="k-bav-verw" value="0" oninput="kostenEdit()"></div>
+<div class="fld"><label for="k-bav-pa">Laufende Kosten auf das Guthaben inkl. Fonds (% p.a.)</label><input type="text" inputmode="decimal" id="k-bav-pa" value="2" oninput="kostenEdit()"><small>Standardwert: 2,0</small></div>
+<div class="fld"><label for="k-bav-fix">Stückkosten (€ / Jahr)</label><input type="text" inputmode="decimal" id="k-bav-fix" value="0" oninput="kostenEdit()"></div>
+</div></div>
+        <div class="k-prod"><div class="k-prod-h">Basis-Rente (Rürup)<span>Fondsgebundene Rentenversicherung</span></div><div class="k-grid">
+<div class="fld"><label for="k-rurup-abschl">Abschluss-/Vertriebskosten (% der Beitragssumme)</label><input type="text" inputmode="decimal" id="k-rurup-abschl" value="0" oninput="kostenEdit()"><small>wird auf die ersten 5 Jahre verteilt</small></div>
+<div class="fld"><label for="k-rurup-verw">Verwaltungskosten (% je Beitrag)</label><input type="text" inputmode="decimal" id="k-rurup-verw" value="0" oninput="kostenEdit()"></div>
+<div class="fld"><label for="k-rurup-pa">Laufende Kosten auf das Guthaben inkl. Fonds (% p.a.)</label><input type="text" inputmode="decimal" id="k-rurup-pa" value="2" oninput="kostenEdit()"><small>Standardwert: 2,0</small></div>
+<div class="fld"><label for="k-rurup-fix">Stückkosten (€ / Jahr)</label><input type="text" inputmode="decimal" id="k-rurup-fix" value="0" oninput="kostenEdit()"></div>
+</div></div>
+        <div class="k-prod"><div class="k-prod-h">Riester-Rente<span>Bestandsvertrag / Angebot</span></div><div class="k-grid">
+<div class="fld"><label for="k-riester-abschl">Abschluss-/Vertriebskosten (% der Beitragssumme)</label><input type="text" inputmode="decimal" id="k-riester-abschl" value="0" oninput="kostenEdit()"><small>wird auf die ersten 5 Jahre verteilt</small></div>
+<div class="fld"><label for="k-riester-verw">Verwaltungskosten (% je Beitrag)</label><input type="text" inputmode="decimal" id="k-riester-verw" value="0" oninput="kostenEdit()"></div>
+<div class="fld"><label for="k-riester-pa">Laufende Kosten auf das Guthaben inkl. Fonds (% p.a.)</label><input type="text" inputmode="decimal" id="k-riester-pa" value="2" oninput="kostenEdit()"><small>Standardwert: 2,0</small></div>
+<div class="fld"><label for="k-riester-fix">Stückkosten (€ / Jahr)</label><input type="text" inputmode="decimal" id="k-riester-fix" value="0" oninput="kostenEdit()"></div>
+</div></div>
+        <div class="k-prod"><div class="k-prod-h">Altersvorsorgedepot<span>ab 2027</span></div><div class="k-grid">
+<div class="fld"><label for="k-avd-pa">Effektivkosten inkl. Fonds und Vertrieb (% p.a.)</label><input type="text" inputmode="decimal" id="k-avd-pa" value="1" oninput="kostenEdit()"><small>Standarddepot: gesetzlich höchstens 1,0</small></div>
+<div class="fld"><label for="k-avd-verw">Ausgabeaufschlag (% je Beitrag)</label><input type="text" inputmode="decimal" id="k-avd-verw" value="0" oninput="kostenEdit()"></div>
+<div class="fld"><label for="k-avd-fix">Depot-/Kontoführung (€ / Jahr)</label><input type="text" inputmode="decimal" id="k-avd-fix" value="0" oninput="kostenEdit()"></div>
+        </div></div>
+        <div class="k-prod"><div class="k-prod-h">Freies ETF-/Aktien-Depot<span>Sparplan</span></div><div class="k-grid">
+<div class="fld"><label for="k-etf-pa">Laufende Fondskosten (TER, % p.a.)</label><input type="text" inputmode="decimal" id="k-etf-pa" value="0,5" oninput="kostenEdit()"><small>Standardwert: 0,5</small></div>
+<div class="fld"><label for="k-etf-order">Ordergebühr je Sparplan-Ausführung (€)</label><input type="text" inputmode="decimal" id="k-etf-order" value="0" oninput="kostenEdit()"></div>
+<div class="fld"><label for="k-etf-fix">Depotgebühr (€ / Jahr)</label><input type="text" inputmode="decimal" id="k-etf-fix" value="0" oninput="kostenEdit()"></div>
+        </div></div>
+      </div>
+      <div class="k-actions"><button type="button" class="chip chip-sm" onclick="kostenReset()">Standardwerte wiederherstellen</button></div>
+      <div class="info-box" style="margin-top:12px">Wo finde ich die Kosten? Im Produktinformationsblatt (bei Versicherungen) bzw. in der Kosteninformation des Anbieters. Kennen Sie nur die <strong>Effektivkosten</strong> (Renditeminderung in % p.a.), tragen Sie diese bei „Laufende Kosten“ ein und lassen die übrigen Felder auf 0, sonst werden Kosten doppelt gezählt.</div>
+    </details>
+  </div>
+
   <button class="cta-btn" onclick="berechne()">
     Meine persönliche Altersvorsorge-Analyse starten →
   </button>
@@ -918,7 +1011,7 @@ function fillPrintKopf(){
   const rows=[['Alter',document.getElementById('alter').value+' Jahre'],['Renteneintritt mit',document.getElementById('rente').value+' Jahren'],['Bruttogehalt / Jahr',valNum('brutto')+' €'],
     ['Steuerklasse',txtSel('sklasse')],['Familienstand',txtSel('fstand')],['Kinder',String(kinder.length)],
     ['Krankenversicherung',kvTxt],['Beruflicher Status',txtSel('status')],['Sparrate / Monat',valNum('sparbetrag')+' €'],
-    ...(selbst?[]:[['AG-Zuschuss zur bAV',txtSel('ag-zuschuss')]]),['Priorität',prioTxt]];
+    ...(selbst?[]:[['AG-Zuschuss zur bAV',txtSel('ag-zuschuss')]]),['Priorität',prioTxt],['Produktkosten',kostenAn()?'Eigene Kostenangaben':'Standardwerte']];
   box.innerHTML=`<div class="print-kopf"><div><div class="pk-logo"><b>digital</b><span>rente</span></div><div class="pk-titel">VorsorgeKompass – Ihre persönliche Altersvorsorge-Analyse</div></div><div class="pk-meta">Erstellt am ${new Date().toLocaleDateString('de-DE')}<br>digitalrente.net</div></div>
   <div class="print-eingaben"><h4>Ihre Eingaben</h4><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></div>`;
 }
@@ -1172,11 +1265,115 @@ function kvKosten(brutto){
   return{an:basis*satz/100/2,art:'GKV',svSatz:satz/2/100};
 }
 function svG(brutto,kvArt){const kv=kvArt==='pkv'?0:kvKosten(brutto).svSatz;return kv+0.018+0.093+0.013;}
+// Altersvorsorgedepot-Zulagen (Altersvorsorgereformgesetz, ab 2027): Grundzulage 50 Cent je Euro bis 360 € Eigenbeitrag,
+// 25 Cent je weiteren Euro bis 1.800 €; Kinderzulage 1 € je Euro bis 300 € je Kind; Zulagen erst ab 120 € Eigenbeitrag im Jahr.
 function avdZ(eigenJahr,fK){
+  if(!(eigenJahr>=120))return{s1:0,s2:0,gz:0,kz:0,gesamt:0};
   const s1=Math.min(eigenJahr,360)*0.5,s2=Math.max(0,Math.min(eigenJahr,1800)-360)*0.25;
-  const gz=Math.round(s1+s2),kz=fK*300;return{s1:Math.round(s1),s2:Math.round(s2),gz,kz,gesamt:gz+kz};
+  const gz=Math.round(s1+s2),kz=Math.round(Math.min(eigenJahr,fK*300));return{s1:Math.round(s1),s2:Math.round(s2),gz,kz,gesamt:gz+kz};
 }
-function ek(m,j,bR,k){const r=(bR-k)/12,n=j*12;if(r<=0)return m*n;return m*(Math.pow(1+r,n)-1)/r;}
+function ek(m,j,bR,k){
+  if(typeof k==='number'){const r=(bR-k)/12,n=j*12;if(r<=0)return m*n;return m*(Math.pow(1+r,n)-1)/r;}
+  // Eigene Kosten: Abschluss-/Vertriebskosten (% der Beitragssumme, auf die ersten 5 Jahre verteilt), Kosten je Beitrag (%),
+  // Ordergebühr (€ je Monat), laufende Kosten auf das Guthaben (% p.a.), Stückkosten (€ / Jahr)
+  const n=Math.round(j*12),r=(bR-(k.pa||0)/100)/12,nA=Math.min(60,n),abs=(k.abschl||0)/100*m*n;
+  let bal=0;
+  for(let i=0;i<n;i++){bal=bal*(1+r)+m*(1-(k.verw||0)/100)-(k.order||0)-(i<nA?abs/nA:0)-(k.fix||0)/12;}
+  return Math.max(0,bal);
+}
+/* ── Erweiterter Kostenmodus ── */
+const KDEF={bav:{pa:2.0,abschl:0,verw:0,fix:0,order:0},rurup:{pa:2.0,abschl:0,verw:0,fix:0,order:0},riester:{pa:2.0,abschl:0,verw:0,fix:0,order:0},
+  avd:{pa:1.0,abschl:0,verw:0,fix:0,order:0},etf:{pa:0.5,abschl:0,verw:0,fix:0,order:0}};
+const KSTD={bav:'Kosten 2,0 % p.a.',rurup:'Kosten 2,0 % p.a.',riester:'Kosten 2,0 % p.a.',avd:'Kosten 1,0 % p.a.',etf:'Kosten 0,5 % p.a.'};
+function kostenAn(){const c=document.getElementById('kosten-an');return !!(c&&c.checked);}
+function kv_(p,f){const el=document.getElementById('k-'+p+'-'+f);if(!el)return KDEF[p][f];const v=parseFloat(String(el.value).replace(',','.'));return Number.isFinite(v)&&v>=0?v:KDEF[p][f];}
+function KO(p){if(!kostenAn())return KDEF[p].pa/100;const o={};for(const f of Object.keys(KDEF[p]))o[f]=kv_(p,f);return o;}
+function kL(p){return kostenAn()?'Ihren Kostenangaben':KSTD[p];}                       // „nach Kosten 2,0 % p.a.“
+function kS(p){return kostenAn()?'eigene Kostenangaben':KSTD[p].replace('Kosten ','').replace(/,0 %/,p==='avd'?',0 %':' %');}
+function nT(p,b){return kostenAn()?`${b} % Brutto · eigene Kosten`:`${b} % Brutto · ${(b-KDEF[p].pa).toFixed(1).replace('.',',')} % netto`;}
+
+/* ── Förder-Optimierung: Netto-Budget greedy auf die Bausteine mit dem höchsten Förder-Hebel verteilen ── */
+let OPT=null;
+const BAV_SV=4056,BAV_ST=8112;   // 4 % / 8 % der BBG RV 2026
+function optTopf(c){
+  // liefert je Baustein: Gesamtbeitrag pro Monat in Abhängigkeit vom Netto-Eigenaufwand pro Monat
+  const t=[];
+  const ss=c.ss/100;
+  if(c.bavOk){
+    const a=c.oberRV?0:c.ag/100,h1=(1+a)/Math.max(0.2,1-ss-c.svEff),h2=1/Math.max(0.2,1-ss);
+    const c1=BAV_SV/12,c2=BAV_ST/12;         // Beitragsgrenzen pro Monat
+    const n1=c1/h1,n2=n1+(c2-c1)/h2;
+    t.push({k:'bav',name:'Betriebliche Altersvorsorge',tag:'Steuer- und SV-Ersparnis'+(a>0?', AG-Zuschuss':''),maxN:n2,
+      f:n=>n<=n1?n*h1:Math.min(c2,c1+(n-n1)*h2)});
+  }
+  t.push({k:'avd',name:'Altersvorsorgedepot',tag:'Grund-'+(c.fK>0?' und Kinderzulage':'zulage'),maxN:150,f:n=>n+avdZ(n*12,c.fK).gesamt/12});
+  if(c.rurupCap>0)t.push({k:'rurup',name:'Basis-Rente (Rürup)',tag:'Sonderausgabenabzug',maxN:c.rurupCap/12*(1-ss),f:n=>n/(1-ss)});
+  t.push({k:'etf',name:'Freies ETF-Depot',tag:'ohne Förderung',maxN:1e9,f:n=>n});
+  return t;
+}
+function optVerteilen(c,B){
+  const t=optTopf(c),x={};t.forEach(p=>x[p.k]=0);
+  const step=5;let rest=B;
+  while(rest>1e-9){
+    const d=Math.min(step,rest);let best=null,bg=-1;
+    for(const p of t){
+      if(x[p.k]+d>p.maxN+1e-9)continue;
+      // AVD: Zulage erst ab 10 € / Monat – die ersten 10 € als Block bewerten
+      let dd=d;if(p.k==='avd'&&x.avd<10){dd=Math.min(10-x.avd,rest);}
+      const g=(p.f(x[p.k]+dd)-p.f(x[p.k]))/dd;
+      if(g>bg+1e-9){bg=g;best={p,dd};}
+    }
+    if(!best)break;
+    x[best.p.k]+=best.dd;rest-=best.dd;
+  }
+  return t.filter(p=>x[p.k]>0.5).map(p=>({k:p.k,name:p.name,tag:p.tag,n:x[p.k],b:p.f(x[p.k])}));
+}
+function optEinzeln(c,B){
+  // Vergleich: gesamtes Budget in den einen Baustein mit dem meisten Gesamtbeitrag (Überhang ins ETF-Depot)
+  let best=null;
+  for(const p of optTopf(c)){
+    const n=Math.min(B,p.maxN),r=[{k:p.k,name:p.name,tag:p.tag,n,b:p.f(n)}];
+    if(B-n>0.5&&p.k!=='etf')r.push({k:'etf',name:'Freies ETF-Depot',tag:'Überhang',n:B-n,b:B-n});
+    const sum=r.reduce((a,z)=>a+z.b,0);
+    if(!best||sum>best.sum+0.01)best={r,sum,k:p.k,name:p.name};
+  }
+  return best;
+}
+function optimieren(){
+  if(!OPT)return;
+  const B=Math.max(0,parseFloat(String(document.getElementById('opt-budget').value).replace(',','.'))||0);
+  const c=OPT,box=document.getElementById('opt-res');
+  if(B<10){box.innerHTML='<div class="info-box warn">Bitte ein Netto-Budget von mindestens 10 € pro Monat eingeben.</div>';return;}
+  const opt=optVerteilen(c,B),ein=optEinzeln(c,B);
+  const ekP=z=>ek(z.b,c.jahre,0.06,KO(z.k));
+  const sumO=opt.reduce((a,z)=>a+z.b,0),sumE=ein.sum;
+  const kapO=opt.reduce((a,z)=>a+ekP(z),0),kapE=ein.r.reduce((a,z)=>a+ekP(z),0);
+  const fO=sumO-B,fE=sumE-B,plus=fO-fE;
+  const gleich=plus<0.5;
+  const rows=opt.map(z=>`<tr><td>${z.name}<small>${z.tag}</small></td><td>${fm(z.n)} €</td><td>+ ${fm(z.b-z.n)} €</td><td>${fm(z.b)} €</td><td>~${fmt(ekP(z))} €</td></tr>`).join('');
+  const avd=opt.find(z=>z.k==='avd');
+  const avdTxt=avd?`<li>Altersvorsorgedepot: ${fm(avd.n)} € Eigenbeitrag im Monat bringen ${fm(avd.b-avd.n)} € Zulage (${Math.round((avd.b-avd.n)/avd.n*100)} %). Die ersten 30 € im Monat werden mit 50 % gefördert, jeder weitere Euro bis 150 € mit 25 %${c.fK>0?`, dazu 1 € Kinderzulage je eingezahltem Euro bis 25 € je Kind und Monat`:''}.${c.fK>0&&avd.n<25*c.fK-0.5?` Für die volle Kinderzulage wären ${fmt(25*c.fK)} € im Monat nötig; die Euros darüber hinaus werden hier aber schwächer gefördert als in der bAV.`:''}</li>`:'';
+  box.innerHTML=`<div class="opt-kpis">
+      <div class="opt-kpi"><b>${fm(fO)} €</b><span>Förderung &amp; Zuschüsse / Monat (optimiert)</span></div>
+      <div class="opt-kpi"><b>${fm(fE)} €</b><span>Vergleich: alles in „${ein.name}“</span></div>
+      <div class="opt-kpi plus"><b>${gleich?'± 0 €':'+ '+fm(plus)+' €'}</b><span>${gleich?'kein Zusatzvorteil':'mehr Förderung / Monat, ~'+fmt(plus*12*c.jahre)+' € in '+c.jahre+' Jahren'}</span></div>
+    </div>
+    ${gleich?`<div class="info-box">Ihre Förderung ist mit <strong>${ein.name}</strong> bereits ausgeschöpft: Eine Aufteilung auf weitere Bausteine bringt bei ${fm(B)} € Netto-Budget keine zusätzliche Förderung, weil dort jeder Euro aus Ihrem Netto stärker gehebelt wird als in den anderen Bausteinen.</div>`:
+      `<div class="info-box">Mit derselben Belastung Ihres Nettos fließen <strong>${fm(plus)} € mehr pro Monat</strong> in Ihre Vorsorge, wenn Sie das Budget wie unten aufteilen.</div>`}
+    <div class="vgl-scroll"><table class="opt-table"><tr><th>Baustein</th><th>Netto-Eigenaufwand / Monat</th><th>Förderung / Monat</th><th>Beitrag gesamt / Monat</th><th>Endkapital*</th></tr>
+      ${rows}<tr class="sum"><td>Optimierte Kombination</td><td>${fm(B)} €</td><td>+ ${fm(fO)} €</td><td>${fm(sumO)} €</td><td>~${fmt(kapO)} €</td></tr></table></div>
+    <div class="opt-vs">Zum Vergleich alles in „${ein.name}“${ein.r.length>1?' (Überhang ins ETF-Depot)':''}: ${fm(sumE)} € Beitrag / Monat, Endkapital ~${fmt(kapE)} €.</div>
+    <ul class="opt-vs" style="margin:10px 0 0 18px">${avdTxt}
+      ${c.bavOk?`<li>bAV: Je 1 € Netto fließen bis 338 € Monatsbeitrag (4 % BBG, steuer- und sozialabgabenfrei) etwa ${(optTopf(c)[0].f(10)/10).toFixed(2).replace('.',',')} € in den Vertrag, darüber bis 676 € nur noch steuerfrei.</li>`:''}
+      ${c.alter<25?'<li>Unter 25: Für das Altersvorsorgedepot gibt es zusätzlich einmalig 200 € Berufseinsteigerbonus (hier nicht eingerechnet).</li>':''}
+      <li>Riester ist nicht enthalten, weil ab 2027 das Altersvorsorgedepot an seine Stelle tritt.</li></ul>
+    <div class="cost-note" style="margin-top:8px">* Endkapital bei 6 % Bruttorendite nach ${kostenAn()?'Ihren Kostenangaben':'Standardkosten'}, vor Steuern und Sozialabgaben im Alter. Die nachgelagerte Besteuerung (bAV, Rürup, Altersvorsorgedepot) und die KV/PV auf bAV-Leistungen sind hier nicht berücksichtigt; Günstigerprüfung beim Altersvorsorgedepot ebenfalls nicht. Orientierungsrechnung, keine Beratung.</div>`;
+}
+function kostenToggle(){const on=kostenAn();document.getElementById('kosten-felder').classList.toggle('off',!on);
+  document.getElementById('kosten-status').textContent=on?'Aktiv: Ihre Kostenangaben ersetzen die Standardwerte.':'Aus: Es gelten die Standardwerte.';}
+function kostenEdit(){const c=document.getElementById('kosten-an');if(!c.checked){c.checked=true;kostenToggle();}}
+function kostenReset(){for(const p of Object.keys(KDEF))for(const f of Object.keys(KDEF[p])){const el=document.getElementById('k-'+p+'-'+f);if(el)el.value=String(KDEF[p][f]).replace('.',',');}
+  document.getElementById('kosten-an').checked=false;kostenToggle();}
 function grv(brutto,jahre,epV){
   const avg=51944,epJ=Math.min(brutto/avg,2.0),epNeu=epJ*jahre,epG=epV+epNeu,rw=42.52;
   return{epJ:Math.round(epJ*100)/100,epNeu:Math.round(epNeu*10)/10,epG:Math.round(epG*10)/10,rente:Math.round(epG*rw),rw};
@@ -1260,10 +1457,10 @@ function berechne(noScroll){
     const gesamtE=euG+agZ+vwlAJ;
     const nettoAuf=Math.max(0,euG-stErs-svErs);
     const bM=gesamtE/12;
-    erg.push({titel:'Betriebliche Altersvorsorge (Entgeltumwandlung + VWL)',sub:`Steuerfrei + SV-frei bis 4.056 € / Jahr (${agZuschPct>0?'Sparrate inkl. '+agZuschPct+' % AG-Zuschuss':'ohne AG-Zuschuss'})`,pills:[{t:'Empfohlen',c:'green'},{t:`Hebel ${nettoAuf>0?(gesamtE/nettoAuf).toFixed(1)+'x':'–'}`,c:'blue'}],score:92,bars:[{l:oberRV?'Steuer (SV entfällt)':oberBBG?'Steuer + RV/AV-SV':'Steuer+SV-Ersparnis',v:Math.min(100,Math.round((ss+svEff*100)*1.4)),c:'#155E75'},{l:'AG-Förderung+VWL',v:Math.min(100,agZuschPct*2+(vwlAJ>0?15:0)),c:'#0F766E'},{l:'Flexibilität',v:25,c:'#0F5C55'}],bav:{euG,stErs,svErs,svPct:Math.round(svEff*1000)/10,agZ,vwlAJ,vwlEJ,gesamtE,nettoAuf,agZuschPct,oberBBG,oberRV,bM,b3:ek(bM,jahre,0.03,0.02),b6:ek(bM,jahre,0.06,0.02),b8:ek(bM,jahre,0.08,0.02),jahre},ht:`Nachgelagerte Besteuerung. Niedrigeres SV-Brutto kann leicht geringere GRV-Ansprüche ergeben.`});
-    erg[erg.length-1].crit={steuer:Math.min(100,Math.round((ss+svEff*100)*1.4)),flexibel:25,rendite:rendScore(bruttoRend(nettoAuf/12,jahre,ek(bM,jahre,0.06,0.02))),sicher:60};
+    erg.push({titel:'Betriebliche Altersvorsorge (Entgeltumwandlung + VWL)',sub:`Steuerfrei + SV-frei bis 4.056 € / Jahr (${agZuschPct>0?'Sparrate inkl. '+agZuschPct+' % AG-Zuschuss':'ohne AG-Zuschuss'})`,pills:[{t:'Empfohlen',c:'green'},{t:`Hebel ${nettoAuf>0?(gesamtE/nettoAuf).toFixed(1)+'x':'–'}`,c:'blue'}],score:92,bars:[{l:oberRV?'Steuer (SV entfällt)':oberBBG?'Steuer + RV/AV-SV':'Steuer+SV-Ersparnis',v:Math.min(100,Math.round((ss+svEff*100)*1.4)),c:'#155E75'},{l:'AG-Förderung+VWL',v:Math.min(100,agZuschPct*2+(vwlAJ>0?15:0)),c:'#0F766E'},{l:'Flexibilität',v:25,c:'#0F5C55'}],bav:{euG,stErs,svErs,svPct:Math.round(svEff*1000)/10,agZ,vwlAJ,vwlEJ,gesamtE,nettoAuf,agZuschPct,oberBBG,oberRV,bM,b3:ek(bM,jahre,0.03,KO('bav')),b6:ek(bM,jahre,0.06,KO('bav')),b8:ek(bM,jahre,0.08,KO('bav')),jahre},ht:`Nachgelagerte Besteuerung. Niedrigeres SV-Brutto kann leicht geringere GRV-Ansprüche ergeben.`});
+    erg[erg.length-1].crit={steuer:Math.min(100,Math.round((ss+svEff*100)*1.4)),flexibel:25,rendite:rendScore(bruttoRend(nettoAuf/12,jahre,ek(bM,jahre,0.06,KO('bav')))),sicher:60};
     erg[erg.length-1].why='Basiswert 92/100 für Angestellte: Steuer- und SV-Ersparnis sowie ein möglicher AG-Zuschuss machen die bAV meist zum wirksamsten Baustein. Abzüge gibt es für die geringe Flexibilität (nachgelagerte Besteuerung, KV/PV auf Auszahlungen). Der Basiswert ändert sich nicht, wenn Sie Zuschuss oder Sparrate anpassen – das sehen Sie im Hebel und in den Beträgen.';
-    erg[erg.length-1].vgl={name:'Betriebliche Altersvorsorge (bAV)',short:'bAV',col:'#0F766E',tag:agZuschPct>0?'Entgeltumwandlung inkl. AG-Zuschuss':'Entgeltumwandlung ohne AG-Zuschuss',jahre,eigenM:nettoAuf/12,foerdM:(stErs+svErs+agZ+vwlAJ)/12,gesM:gesamtE/12,K:[ek(bM,jahre,0.03,0.02),ek(bM,jahre,0.06,0.02),ek(bM,jahre,0.08,0.02)],defn:'Eigenbeitrag abzüglich Steuer- und SV-Ersparnis (ohne AG-Zuschuss und VWL des Arbeitgebers)'};
+    erg[erg.length-1].vgl={name:'Betriebliche Altersvorsorge (bAV)',short:'bAV',col:'#0F766E',tag:agZuschPct>0?'Entgeltumwandlung inkl. AG-Zuschuss':'Entgeltumwandlung ohne AG-Zuschuss',jahre,eigenM:nettoAuf/12,foerdM:(stErs+svErs+agZ+vwlAJ)/12,gesM:gesamtE/12,K:[ek(bM,jahre,0.03,KO('bav')),ek(bM,jahre,0.06,KO('bav')),ek(bM,jahre,0.08,KO('bav'))],defn:'Eigenbeitrag abzüglich Steuer- und SV-Ersparnis (ohne AG-Zuschuss und VWL des Arbeitgebers)'};
   }
 
   // Rürup – immer
@@ -1271,10 +1468,10 @@ function berechne(noScroll){
     const rurupMax=Math.min(sparJahr,sk===3?61652:30826);
     const abzug=Math.round(rurupMax*(ss/100));
     const rM=rurupMax/12;
-    erg.push({titel:'Basis-Rente (Rürup)',sub:`Sonderausgabenabzug bis ${sk===3?'61.652':'30.826'} € / Jahr · Kosten: 2 % p.a.`,pills:[{t:status==='selbststaendig'||status==='freiberuflich'?'Ideal für Selbstständige':'Steuerlich attraktiv',c:'blue'}],score:status==='selbststaendig'||status==='freiberuflich'?92:70,bars:[{l:'Steuerersparnis',v:Math.min(100,ss*2.5),c:'#155E75'},{l:'Sicherheit',v:80,c:'#0F766E'},{l:'Flexibilität',v:20,c:'#0F5C55'}],rurup:{rurupMax,abzug,rM,r3:ek(rM,jahre,0.03,0.02),r6:ek(rM,jahre,0.06,0.02),r8:ek(rM,jahre,0.08,0.02),jahre,ss},ht:`Nicht vererbbar/beleihbar. Vollständige nachgelagerte Besteuerung.${status==='angestellt'?' Für Angestellte interessant ab ~42 % Grenzsteuersatz.':''}`});
-    erg[erg.length-1].crit={steuer:Math.min(100,Math.round(ss*2.5)),flexibel:20,rendite:rendScore(bruttoRend((rurupMax-abzug)/12,jahre,ek(rM,jahre,0.06,0.02))),sicher:80};
+    erg.push({titel:'Basis-Rente (Rürup)',sub:`Sonderausgabenabzug bis ${sk===3?'61.652':'30.826'} € / Jahr · Kosten: ${kS('rurup')}`,pills:[{t:status==='selbststaendig'||status==='freiberuflich'?'Ideal für Selbstständige':'Steuerlich attraktiv',c:'blue'}],score:status==='selbststaendig'||status==='freiberuflich'?92:70,bars:[{l:'Steuerersparnis',v:Math.min(100,ss*2.5),c:'#155E75'},{l:'Sicherheit',v:80,c:'#0F766E'},{l:'Flexibilität',v:20,c:'#0F5C55'}],rurup:{rurupMax,abzug,rM,r3:ek(rM,jahre,0.03,KO('rurup')),r6:ek(rM,jahre,0.06,KO('rurup')),r8:ek(rM,jahre,0.08,KO('rurup')),jahre,ss},ht:`Nicht vererbbar/beleihbar. Vollständige nachgelagerte Besteuerung.${status==='angestellt'?' Für Angestellte interessant ab ~42 % Grenzsteuersatz.':''}`});
+    erg[erg.length-1].crit={steuer:Math.min(100,Math.round(ss*2.5)),flexibel:20,rendite:rendScore(bruttoRend((rurupMax-abzug)/12,jahre,ek(rM,jahre,0.06,KO('rurup')))),sicher:80};
     erg[erg.length-1].why=(status==='selbststaendig'||status==='freiberuflich')?'Basiswert 92/100: Für Selbstständige und Freiberufler ohne Zugang zu bAV und Riester besonders geeignet, weil Beiträge hoch als Sonderausgaben absetzbar sind.':'Basiswert 70/100 für Angestellte: Steuerlich attraktiv, aber nicht vererbbar, nicht beleihbar und ohne Kapitalauszahlung. Sinnvoll vor allem bei hohem Grenzsteuersatz (ab ca. 42 %) und nach Ausschöpfen der bAV.';
-    erg[erg.length-1].vgl={name:'Basis-Rente (Rürup)',short:'Rürup',col:'#155E75',tag:'Sonderausgabenabzug',jahre,eigenM:(rurupMax-abzug)/12,foerdM:abzug/12,gesM:rurupMax/12,K:[ek(rM,jahre,0.03,0.02),ek(rM,jahre,0.06,0.02),ek(rM,jahre,0.08,0.02)],defn:'Einzahlung abzüglich Steuerersparnis'};
+    erg[erg.length-1].vgl={name:'Basis-Rente (Rürup)',short:'Rürup',col:'#155E75',tag:'Sonderausgabenabzug',jahre,eigenM:(rurupMax-abzug)/12,foerdM:abzug/12,gesM:rurupMax/12,K:[ek(rM,jahre,0.03,KO('rurup')),ek(rM,jahre,0.06,KO('rurup')),ek(rM,jahre,0.08,KO('rurup'))],defn:'Einzahlung abzüglich Steuerersparnis'};
   }
 
   // Riester – immer
@@ -1285,10 +1482,10 @@ function berechne(noScroll){
     const rM=(eigenMin+total)/12;
     const garantie=(eigenMin+total)*jahre;
     const fQ=jahre>=30?'ca. 40–60 %':jahre>=20?'ca. 25–45 %':jahre>=10?'ca. 10–30 %':'unter 20 %';
-    erg.push({titel:'Riester-Rente',sub:`Zulage: ${fmt(total)} € / Jahr · Kosten: 2 % p.a. · Beitragsgarantie`,pills:[{t:!riesterBer?'Nur f. Förderberechtigte':gFK>=2?'Attraktiv mit Kindern':'Für Pflichtversicherte',c:!riesterBer?'amber':gFK>=2?'green':'blue'}],score:!riesterBer?38:gFK>=2?76:63,bars:[{l:'Staatl. Förderung',v:gFK>=2?85:riesterBer?55:20,c:'#D6336C'},{l:'Sicherheit',v:90,c:'#0F766E'},{l:'Rendite',v:30,c:'#155E75'}],riester:{total,gz,kz,eigenMin,rM,r1:ek(rM,jahre,0.01,0.02),r3:ek(rM,jahre,0.03,0.02),r6:ek(rM,jahre,0.06,0.02),garantie,jahre,gFK,eK,fQ,riesterBer}});
-    erg[erg.length-1].crit={steuer:gFK>=2?85:riesterBer?55:20,flexibel:30,rendite:rendScore(bruttoRend(eigenMin/12,jahre,Math.max(ek(rM,jahre,0.06,0.02),garantie))),sicher:90};
+    erg.push({titel:'Riester-Rente',sub:`Zulage: ${fmt(total)} € / Jahr · Kosten: ${kS('riester')} · Beitragsgarantie`,pills:[{t:!riesterBer?'Nur f. Förderberechtigte':gFK>=2?'Attraktiv mit Kindern':'Für Pflichtversicherte',c:!riesterBer?'amber':gFK>=2?'green':'blue'}],score:!riesterBer?38:gFK>=2?76:63,bars:[{l:'Staatl. Förderung',v:gFK>=2?85:riesterBer?55:20,c:'#D6336C'},{l:'Sicherheit',v:90,c:'#0F766E'},{l:'Rendite',v:30,c:'#155E75'}],riester:{total,gz,kz,eigenMin,rM,r1:ek(rM,jahre,0.01,KO('riester')),r3:ek(rM,jahre,0.03,KO('riester')),r6:ek(rM,jahre,0.06,KO('riester')),garantie,jahre,gFK,eK,fQ,riesterBer}});
+    erg[erg.length-1].crit={steuer:gFK>=2?85:riesterBer?55:20,flexibel:30,rendite:rendScore(bruttoRend(eigenMin/12,jahre,Math.max(ek(rM,jahre,0.06,KO('riester')),garantie))),sicher:90};
     erg[erg.length-1].why=!riesterBer?'Basiswert 38/100: Ihr Status lässt keinen direkten Riester-Förderanspruch erkennen. Ohne Zulagen sinkt der Wert deutlich.':gFK>=2?'Basiswert 76/100: Zwei oder mehr zulageberechtigte Kinder erhöhen die Förderung und damit den Wert gegenüber dem Standardfall (Basiswert 63/100). Abzüge für Kosten und Garantiebegrenzung der Fondsquote.':'Basiswert 63/100 für Förderberechtigte ohne mehrere Kinder: Zulagen und Beitragsgarantie stehen höheren Kosten und einer begrenzten Fondsquote gegenüber.';
-    erg[erg.length-1].vgl={name:'Riester-Rente',short:'Riester',col:'#D6336C',tag:'Zulagen · Beitragsgarantie',jahre,warn:!riesterBer,eigenM:eigenMin/12,foerdM:total/12,gesM:rM,K:[Math.max(ek(rM,jahre,0.03,0.02),garantie),Math.max(ek(rM,jahre,0.06,0.02),garantie),Math.max(ek(rM,jahre,0.08,0.02),garantie)],defn:'Mindesteigenbeitrag ohne Zulagen (ohne Steuervorteil der Günstigerprüfung)'};
+    erg[erg.length-1].vgl={name:'Riester-Rente',short:'Riester',col:'#D6336C',tag:'Zulagen · Beitragsgarantie',jahre,warn:!riesterBer,eigenM:eigenMin/12,foerdM:total/12,gesM:rM,K:[Math.max(ek(rM,jahre,0.03,KO('riester')),garantie),Math.max(ek(rM,jahre,0.06,KO('riester')),garantie),Math.max(ek(rM,jahre,0.08,KO('riester')),garantie)],defn:'Mindesteigenbeitrag ohne Zulagen (ohne Steuervorteil der Günstigerprüfung)'};
   }
 
   // AVD
@@ -1296,18 +1493,18 @@ function berechne(noScroll){
     const avdEJ=Math.min(sparJahr,1800);
     const avd=avdZ(avdEJ,fK);const avdEvtl=avdZ(avdEJ,gFK);
     const avdM=(avdEJ+avd.gesamt)/12+Math.max(0,sparJahr-1800)/12;
-    erg.push({titel:'Altersvorsorgedepot (ab 01.01.2027)',sub:`Zulage: ${fmt(avd.gesamt)} € / Jahr${fK!==gFK?' (ggf. '+fmt(avdEvtl.gesamt)+' €)':''} · Kosten: 1,0 % p.a.`,pills:[{t:'Ab 2027 – Riester-Nachfolger',c:'green'},{t:'Keine Garantie',c:'amber'}],score:87,bars:[{l:'Staatl. Förderung',v:Math.min(100,Math.round(avd.gesamt/9)),c:'#D6336C'},{l:'Renditechance',v:75,c:'#155E75'},{l:'Flexibilität',v:65,c:'#0F5C55'}],avd:{eigen:avdEJ,s1:avd.s1,s2:avd.s2,kz:avd.kz,kzEvtl:avdEvtl.kz,gesamt:avd.gesamt,gEvtl:avdEvtl.gesamt,fK,eK,avdM,jahre,ss,rentenSt,junger:alter<25,v3:ek(avdM,jahre,0.03,0.01),v6:ek(avdM,jahre,0.06,0.01),v8:ek(avdM,jahre,0.08,0.01)},ht:null});
-    erg[erg.length-1].crit={steuer:Math.min(100,Math.round(avd.gesamt/9)),flexibel:65,rendite:rendScore(bruttoRend(sparbetrag,jahre,ek(avdM,jahre,0.06,0.01))),sicher:40};
+    erg.push({titel:'Altersvorsorgedepot (ab 01.01.2027)',sub:`Zulage: ${fmt(avd.gesamt)} € / Jahr${fK!==gFK?' (ggf. '+fmt(avdEvtl.gesamt)+' €)':''} · Kosten: ${kS('avd')}`,pills:[{t:'Ab 2027 – Riester-Nachfolger',c:'green'},{t:'Keine Garantie',c:'amber'}],score:87,bars:[{l:'Staatl. Förderung',v:Math.min(100,Math.round(avd.gesamt/9)),c:'#D6336C'},{l:'Renditechance',v:75,c:'#155E75'},{l:'Flexibilität',v:65,c:'#0F5C55'}],avd:{eigen:avdEJ,s1:avd.s1,s2:avd.s2,kz:avd.kz,kzEvtl:avdEvtl.kz,gesamt:avd.gesamt,gEvtl:avdEvtl.gesamt,fK,eK,avdM,jahre,ss,rentenSt,junger:alter<25,v3:ek(avdM,jahre,0.03,KO('avd')),v6:ek(avdM,jahre,0.06,KO('avd')),v8:ek(avdM,jahre,0.08,KO('avd'))},ht:null});
+    erg[erg.length-1].crit={steuer:Math.min(100,Math.round(avd.gesamt/9)),flexibel:65,rendite:rendScore(bruttoRend(sparbetrag,jahre,ek(avdM,jahre,0.06,KO('avd')))),sicher:40};
     erg[erg.length-1].why='Basiswert 87/100: Gleiche staatliche Förderung wie Riester, aber niedrigere Kosten (1,0 % p.a.), keine Garantiepflicht und Aktienquote bis 100 %. Abzüge, weil das Produkt erst ab 2027 verfügbar ist und keine Garantie bietet.';
-    erg[erg.length-1].vgl={name:'Altersvorsorgedepot (ab 2027)',short:'AV-Depot',col:'#0D9488',tag:'Zulagen · ohne Garantie',jahre,eigenM:sparbetrag,foerdM:avd.gesamt/12,gesM:avdM,K:[ek(avdM,jahre,0.03,0.01),ek(avdM,jahre,0.06,0.01),ek(avdM,jahre,0.08,0.01)],defn:'Ihre Sparrate ohne staatliche Zulagen'};
+    erg[erg.length-1].vgl={name:'Altersvorsorgedepot (ab 2027)',short:'AV-Depot',col:'#0D9488',tag:'Zulagen · ohne Garantie',jahre,eigenM:sparbetrag,foerdM:avd.gesamt/12,gesM:avdM,K:[ek(avdM,jahre,0.03,KO('avd')),ek(avdM,jahre,0.06,KO('avd')),ek(avdM,jahre,0.08,KO('avd'))],defn:'Ihre Sparrate ohne staatliche Zulagen'};
   }
 
   // ETF
   {
-    erg.push({titel:'Freies ETF-/Aktien-Depot',sub:`Sparrate ${fmt(sparbetrag)} € / Monat · Kosten: 0,5 % p.a.`,pills:[{t:'Flexibel',c:'blue'},{t:'Keine Bindung',c:'amber'}],score:78,bars:[{l:'Rendite',v:82,c:'#155E75'},{l:'Flexibilität',v:100,c:'#0F5C55'},{l:'Steuerersparnis',v:10,c:'#D6336C'}],etf:{v3:ek(sparbetrag,jahre,0.03,0.005),v6:ek(sparbetrag,jahre,0.06,0.005),v8:ek(sparbetrag,jahre,0.08,0.005),jahre},ht:null});
-    erg[erg.length-1].crit={steuer:10,flexibel:100,rendite:rendScore(bruttoRend(sparbetrag,jahre,ek(sparbetrag,jahre,0.06,0.005))),sicher:25};
+    erg.push({titel:'Freies ETF-/Aktien-Depot',sub:`Sparrate ${fmt(sparbetrag)} € / Monat · Kosten: ${kS('etf')}`,pills:[{t:'Flexibel',c:'blue'},{t:'Keine Bindung',c:'amber'}],score:78,bars:[{l:'Rendite',v:82,c:'#155E75'},{l:'Flexibilität',v:100,c:'#0F5C55'},{l:'Steuerersparnis',v:10,c:'#D6336C'}],etf:{v3:ek(sparbetrag,jahre,0.03,KO('etf')),v6:ek(sparbetrag,jahre,0.06,KO('etf')),v8:ek(sparbetrag,jahre,0.08,KO('etf')),jahre},ht:null});
+    erg[erg.length-1].crit={steuer:10,flexibel:100,rendite:rendScore(bruttoRend(sparbetrag,jahre,ek(sparbetrag,jahre,0.06,KO('etf')))),sicher:25};
     erg[erg.length-1].why='Basiswert 78/100: Hohe Rendite und volle Flexibilität (jederzeit verfügbar), aber keine Förderung und keine Steuerersparnis in der Ansparphase. Dient als Vergleichsmaßstab zu den geförderten Bausteinen.';
-    erg[erg.length-1].vgl={name:'Freies ETF-/Aktien-Depot',short:'ETF-Depot',col:'#0F5C55',tag:'ohne Förderung (Referenz)',jahre,ref:true,eigenM:sparbetrag,foerdM:0,gesM:sparbetrag,K:[ek(sparbetrag,jahre,0.03,0.005),ek(sparbetrag,jahre,0.06,0.005),ek(sparbetrag,jahre,0.08,0.005)],defn:'Ihre Sparrate (keine Förderung)'};
+    erg[erg.length-1].vgl={name:'Freies ETF-/Aktien-Depot',short:'ETF-Depot',col:'#0F5C55',tag:'ohne Förderung (Referenz)',jahre,ref:true,eigenM:sparbetrag,foerdM:0,gesM:sparbetrag,K:[ek(sparbetrag,jahre,0.03,KO('etf')),ek(sparbetrag,jahre,0.06,KO('etf')),ek(sparbetrag,jahre,0.08,KO('etf'))],defn:'Ihre Sparrate (keine Förderung)'};
   }
 
   // Priorität anwenden: Basiswert ± bis zu 12 Punkte, je nachdem wie gut der Baustein zum gewählten Kriterium passt (50 = neutral)
@@ -1410,11 +1607,11 @@ function berechne(noScroll){
           <tr style="font-weight:600"><td>Effektiver Hebel</td><td colspan="2">${d.nettoAuf>0?(d.gesamtE/d.nettoAuf).toFixed(1)+'x':'–'}</td></tr>
         </table>
       </div>
-      <div class="szen-label-row">Projiziertes Endkapital bAV nach ${d.jahre} Jahren (${fmt(d.bM)} € / Monat, nach Kosten 2,0 % p.a.)</div>
+      <div class="szen-label-row">Projiziertes Endkapital bAV nach ${d.jahre} Jahren (${fmt(d.bM)} € / Monat, nach ${kL('bav')})</div>
       <div class="szen-grid">
-        ${szH('Konservativ','~'+fmt(d.b3)+' €','3 % Brutto · 1,0 % netto','s1')}
-        ${szH('Ausgewogen','~'+fmt(d.b6)+' €','6 % Brutto · 4,0 % netto','s2')}
-        ${szH('Renditeorientiert','~'+fmt(d.b8)+' €','8 % Brutto · 6,0 % netto','s3')}
+        ${szH('Konservativ','~'+fmt(d.b3)+' €',nT('bav',3),'s1')}
+        ${szH('Ausgewogen','~'+fmt(d.b6)+' €',nT('bav',6),'s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.b8)+' €',nT('bav',8),'s3')}
       </div>
       <div class="cost-note">Endkapital vor nachgelagerter Besteuerung im Alter</div>
       ${d.oberRV?'<div class="info-box warn" style="margin-top:8px">Bruttogehalt über der Beitragsbemessungsgrenze der Rentenversicherung (101.400 € / Jahr): Es entsteht <strong>keine Sozialversicherungsersparnis</strong>, nur die Steuerersparnis wirkt. Da der Arbeitgeber ebenfalls keine SV spart, entfällt der gesetzliche Pflichtzuschuss von 15 % in der Regel (nur freiwillige/tarifliche Zuschüsse).</div>':d.oberBBG?'<div class="info-box warn" style="margin-top:8px">Bruttogehalt über der KV/PV-Beitragsbemessungsgrenze (69.750 € / Jahr): Die SV-Ersparnis für Kranken- und Pflegeversicherung entfällt, es bleibt nur die Ersparnis in der Renten- und Arbeitslosenversicherung (bis 101.400 € Brutto).</div>':''}`;
@@ -1427,11 +1624,11 @@ function berechne(noScroll){
         <tr style="color:var(--accent)"><td>Steuerersparnis / Jahr (${d.ss} %)</td><td>– ${fmt(d.abzug)} €</td></tr>
         <tr style="font-weight:600"><td>Effektiver Netto-Eigenaufwand / Jahr</td><td>${fmt(d.rurupMax-d.abzug)} €</td></tr>
       </table></div>
-      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (${fmt(d.rM)} € / Monat, nach Kosten 2,0 % p.a.)</div>
+      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (${fmt(d.rM)} € / Monat, nach ${kL('rurup')})</div>
       <div class="szen-grid">
-        ${szH('Konservativ','~'+fmt(d.r3)+' €','3 % Brutto · 1,0 % netto','s1')}
-        ${szH('Ausgewogen','~'+fmt(d.r6)+' €','6 % Brutto · 4,0 % netto','s2')}
-        ${szH('Renditeorientiert','~'+fmt(d.r8)+' €','8 % Brutto · 6,0 % netto','s3')}
+        ${szH('Konservativ','~'+fmt(d.r3)+' €',nT('rurup',3),'s1')}
+        ${szH('Ausgewogen','~'+fmt(d.r6)+' €',nT('rurup',6),'s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.r8)+' €',nT('rurup',8),'s3')}
       </div>
       <div class="cost-note">Endkapital vor nachgelagerter Besteuerung im Alter</div>`;
     }
@@ -1447,11 +1644,11 @@ function berechne(noScroll){
         <tr style="font-weight:600"><td>Gesamteinzahlung / Monat (Eigen + Zulage)</td><td>${fmt(d.rM)} €</td></tr>
         <tr><td>Beitragsgarantie (nominaler Mindestwert)</td><td>~${fmt(d.garantie)} €</td></tr>
       </table></div>
-      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (${fmt(d.rM)} € / Monat, nach Kosten 2,0 % p.a.)</div>
+      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (${fmt(d.rM)} € / Monat, nach ${kL('riester')})</div>
       <div class="szen-grid">
         ${szH('Niedrig','~'+fmt(Math.max(d.r1,d.garantie))+' €','1 % Brutto (Garantie)','s1')}
-        ${szH('Mittel','~'+fmt(d.r3)+' €','3 % Brutto · 1,0 % netto','s2')}
-        ${szH('Optimistisch','~'+fmt(d.r6)+' €','6 % Brutto · 4,0 % netto','s3')}
+        ${szH('Mittel','~'+fmt(d.r3)+' €',nT('riester',3),'s2')}
+        ${szH('Optimistisch','~'+fmt(d.r6)+' €',nT('riester',6),'s3')}
       </div>
       <div class="cost-note">Szenario 1 %: Beitragsgarantie greift (~${fmt(d.garantie)} € Mindestwert)</div>
       <div class="gar-box" style="margin-top:12px">
@@ -1477,22 +1674,22 @@ function berechne(noScroll){
         <tr style="font-weight:600"><td>Staatliche Gesamtzulage / Jahr</td><td style="color:var(--blue)">${fmt(d.gesamt)} €${d.eK>0?' (ggf. '+fmt(d.gEvtl)+' €)':''}</td></tr>
         <tr><td>Monatl. Einzahlung (inkl. Zulage)</td><td>${fmt(d.avdM)} € / Monat</td></tr>
       </table></div>
-      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (nach Kosten 1,0 % p.a.)</div>
+      <div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (nach ${kL('avd')})</div>
       <div class="szen-grid">
-        ${szH('Konservativ','~'+fmt(d.v3)+' €','3 % Brutto · 2,0 % netto','s1')}
-        ${szH('Ausgewogen','~'+fmt(d.v6)+' €','6 % Brutto · 5,0 % netto','s2')}
-        ${szH('Renditeorientiert','~'+fmt(d.v8)+' €','8 % Brutto · 7,0 % netto','s3')}
+        ${szH('Konservativ','~'+fmt(d.v3)+' €',nT('avd',3),'s1')}
+        ${szH('Ausgewogen','~'+fmt(d.v6)+' €',nT('avd',6),'s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.v8)+' €',nT('avd',8),'s3')}
       </div>
       <div class="info-box" style="margin-top:10px">Ansparphase steuerfrei. Auszahlung ab 65 J. – geförderter Anteil vollständig mit persönlichem Steuersatz besteuert (nachgelagert, im Alter ca. ~${d.rentenSt} %). Keine Beitragsgarantie, keine 30 %-Teilfreistellung. Einmalig bis zu 30 % des Kapitals zu Auszahlungsbeginn entnehmbar.</div>`;
     }
 
     if(e.etf){
       const d=e.etf;
-      html+=`<div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (nach Kosten 0,5 % p.a., vor Steuer)</div>
+      html+=`<div class="szen-label-row">Projiziertes Endkapital nach ${d.jahre} Jahren (nach ${kL('etf')}, vor Steuer)</div>
       <div class="szen-grid">
-        ${szH('Konservativ','~'+fmt(d.v3)+' €','3 % Brutto · 2,5 % netto','s1')}
-        ${szH('Ausgewogen','~'+fmt(d.v6)+' €','6 % Brutto · 5,5 % netto','s2')}
-        ${szH('Renditeorientiert','~'+fmt(d.v8)+' €','8 % Brutto · 7,5 % netto','s3')}
+        ${szH('Konservativ','~'+fmt(d.v3)+' €',nT('etf',3),'s1')}
+        ${szH('Ausgewogen','~'+fmt(d.v6)+' €',nT('etf',6),'s2')}
+        ${szH('Renditeorientiert','~'+fmt(d.v8)+' €',nT('etf',8),'s3')}
       </div>
       <div class="cost-note">Abgeltungsteuer bei Entnahme: ~18,5 % effektiv (30 % Teilfreistellung bei Aktien-ETFs)</div>
       <div class="info-box" style="margin-top:8px">Jederzeit entnehmbar, keine Bindung ans Rentenalter. Szenarien sind Bruttowerte vor Steuer auf Gewinne.</div>`;
@@ -1523,6 +1720,25 @@ function berechne(noScroll){
     text:`<strong>Ihr Krankenversicherungsstatus:</strong> ${kvTxt} Annahmen für die Steuerberechnung: Alterseinkünfte ca. ${fmt(rentJ)} € / Jahr (${status==='beamte'?'Pension pauschal 60 % des Bruttos':'GRV-Prognose'}), steuerpflichtiger Anteil ${Math.round((status==='beamte'?1:baFrac)*1000)/10} % bei Rentenbeginn ${rentenJahr}, zu versteuerndes Einkommen ohne Auszahlung ca. ${fmt(vBase)} €.`};
   ctx.freiNote=kvArt==='gkv'?`<strong>* Hochrechnung KV-Freibetrag / PV-Freigrenze (Annahme):</strong> Bei der bAV-Kapitalleistung bleibt in der KV ein monatlicher Freibetrag beitragsfrei, in der PV gilt dieselbe Summe als Freigrenze (wird sie überschritten, ist der gesamte Versorgungsbezug beitragspflichtig). 2026: ${fm(FREI0)} € pro Monat (1/20 der Bezugsgröße von 3.955 €). Da die Auszahlung erst in ${jahre} Jahren (Rentenbeginn ${rentenJahr}) erfolgt, ist der Wert pauschal mit <strong>${(FREI_DYN*100).toFixed(0)} % p.a.</strong> hochgerechnet: ${fm(FREI0)} € × 1,03<sup>${jahre}</sup> = <strong>${fm(freiRB)} € pro Monat</strong>. Der Freibetrag wird auf die monatlichen Versorgungsbezüge (Kapital ÷ 120) angewendet; er gilt nur für Pflichtversicherte (KVdR). Beitragssätze, Beitragsbemessungsgrenze und Steuertarif sind nicht hochgerechnet und bleiben auf dem Stand 2026.`:kvArt==='frei'?`<strong>* KV-Freibetrag / PV-Freigrenze:</strong> Für freiwillig gesetzlich Versicherte gibt es keinen Freibetrag; der Versorgungsbezug (Kapital ÷ 120) wird voll verbeitragt.`:'';
   html+=vergleichHtml(['bAV','Rürup','Riester','AV-Depot','ETF-Depot'].map(s=>erg.find(x=>x.vgl&&x.vgl.short===s)).filter(Boolean).map(x=>x.vgl),jahre,ctx);
+  {
+    const bavOk=status==='angestellt'&&bavVorh!=='nein';
+    OPT={ss,svEff,oberRV,ag:agZuschPct,bavOk,fK,jahre,alter,rurupCap:Math.max(0,(sk===3?61652:30826)-(status==='angestellt'?2*rvB:0))};
+    let B=sparbetrag;
+    if(bavOk){const t=optTopf(OPT)[0];let lo=0,hi=sparbetrag;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(t.f(m)<sparbetrag)lo=m;else hi=m;}B=Math.round(lo);}
+    html+=`<div class="opt-card" id="opt">
+      <h3>Förderung optimieren</h3>
+      <p class="opt-lead">Optional: Der Vorsorgekompass prüft, ob sich Ihr monatliches Netto-Budget besser auf mehrere Bausteine verteilen lässt, zum Beispiel bAV plus ein kleiner Betrag ins Altersvorsorgedepot, um zusätzliche Zulagen mitzunehmen.</p>
+      <div class="opt-row"><div class="fld"><label for="opt-budget">Netto-Budget / Monat (€)</label><input type="number" id="opt-budget" min="10" step="5" value="${B}"></div>
+      <button class="opt-btn" onclick="optimieren()">Förderung optimieren →</button></div>
+      <div class="cost-note">${bavOk?`Vorbelegt: Ihr Netto-Eigenaufwand für ${fmt(sparbetrag)} € bAV-Beitrag.`:'Vorbelegt: Ihre Sparrate.'}</div>
+      <div class="opt-res" id="opt-res"></div>
+      <div class="opt-avd"><div class="opt-avd-h">So wirkt die Zulage im Altersvorsorgedepot</div><ul>
+        <li><strong>Grundbeispiel:</strong> 30 € Eigenbeitrag im Monat (360 € im Jahr) bringen 15 € Grundzulage im Monat, also <strong>50 %</strong>. Jeder weitere Euro bis 150 € im Monat wird mit 25 % gefördert.</li>
+        <li><strong>Mindestbeitrag:</strong> Zulagen gibt es erst ab 10 € im Monat (120 € im Jahr).</li>
+        ${fK>0?(()=>{const v=25*fK,z=avdZ(v*12,fK);return `<li><strong>Kinderzulage (${fK} ${fK===1?'Kind':'Kinder'}):</strong> Sie wirkt ab dem Mindestbeitrag von 10 € im Monat: Jeder eingezahlte Euro wird um 1 € Kinderzulage ergänzt, bis 25 € je Kind und Monat. Volle Kinderzulage (${fmt(fK*300)} € im Jahr) also ab <strong>${fmt(v)} € Eigenbeitrag im Monat</strong>. Dann gibt es insgesamt ${fm(z.gesamt/12)} € Zulage im Monat (${Math.round(z.gesamt/(v*12)*100)} %).</li>`;})():''}
+      </ul></div>
+    </div>`;
+  }
   html+=`<div class="pdf-end" data-html2canvas-ignore="true"><button class="pdf-btn" onclick="downloadPdf()">⬇ Als PDF speichern / drucken</button></div>`;
   html+=`<div class="pdf-note">Erstellt am ${new Date().toLocaleDateString('de-DE')} mit dem VorsorgeKompass von digitalrente.net. Orientierungsrechnung auf Basis der Eingaben und der Gesetzeslage (Stand 2026), ohne Gewähr. Kein Ersatz für eine individuelle Steuer- oder Finanzberatung.</div>`;
 
