@@ -1,9 +1,10 @@
-# Überträgt die Website bei jeder Änderung auf main per FTPS zu STRATO (digitalrente.net).
-# Benötigte Repository-Secrets (Settings > Secrets and variables > Actions):
-#   FTP_SERVER      z. B. ftp.strato.de
-#   FTP_USERNAME    FTP-Benutzername aus dem STRATO-Kunden-Login
+# Überträgt die Website bei jeder Änderung auf main per SFTP zu STRATO (digitalrente.net).
+# STRATO nimmt kein FTP auf Port 21 mehr an, daher SFTP (Port 22) mit lftp.
+# Repository-Secrets (Settings > Secrets and variables > Actions):
+#   FTP_USERNAME    Benutzername aus dem STRATO-Kunden-Login (SFTP nutzt dieselben Zugangsdaten)
 #   FTP_PASSWORD    zugehöriges Passwort
-#   FTP_SERVER_DIR  optional: Zielordner auf dem Webspace, mit "/" am Ende (Standard: ./)
+#   SFTP_SERVER     optional, Standard: ssh.strato.de
+#   FTP_SERVER_DIR  optional: Zielordner auf dem Webspace (Standard: Hauptverzeichnis)
 name: Deploy zu STRATO
 
 on:
@@ -25,20 +26,22 @@ jobs:
       - name: Code holen
         uses: actions/checkout@v4
 
-      - name: Per FTPS zu STRATO hochladen
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            .github/**
-            **/node_modules/**
-            **/*.md
-            README*
-            LICENSE*
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Per SFTP zu STRATO hochladen
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_SERVER || 'ssh.strato.de' }}
+          SFTP_USER: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          TARGET_DIR: ${{ secrets.FTP_SERVER_DIR || '.' }}
+        run: |
+          cat > "$RUNNER_TEMP/deploy.lftp" <<LFTP
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:timeout 30
+          open --env-password -u "$SFTP_USER" sftp://$SFTP_HOST
+          mirror --reverse --verbose --no-perms --parallel=4 --exclude '^\.git' --exclude-glob '*.md' --exclude-glob 'README*' --exclude-glob 'LICENSE*' ./ "$TARGET_DIR"
+          bye
+          LFTP
+          lftp -f "$RUNNER_TEMP/deploy.lftp"
