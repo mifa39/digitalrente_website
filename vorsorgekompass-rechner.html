@@ -625,6 +625,45 @@ body{background:var(--page)}
 .bst-card{background:#fff}
 @media (max-width:760px){.hero-guide{grid-template-columns:1fr;gap:10px}.hero{padding:44px 18px 40px}}
 @media (max-width:600px){.erg-header{flex-wrap:wrap;padding:18px}.erg-header .pdf-btn{margin-left:0}.card{padding:20px 16px}.main-wrap > .card > .card-header{flex-wrap:wrap}.main-wrap > .card > .card-header::after{margin-left:0;order:-1;flex:0 0 100%;background:none;padding:0 0 2px;color:var(--teal)}}
+
+/* ── Druck / PDF (Browser „Als PDF speichern“): echte Seitenumbrüche, nur Ergebnis ── */
+.print-only{display:none}
+@page{size:A4 portrait;margin:16mm 13mm 18mm 13mm;
+  @bottom-left{content:"digitalrente.net · VorsorgeKompass";font:9px Raleway,Arial,sans-serif;color:#71717A}
+  @bottom-right{content:"Seite " counter(page) " von " counter(pages);font:9px Raleway,Arial,sans-serif;color:#71717A}}
+@media print{
+  html,body{background:#fff !important;font-size:11.5px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none !important;animation:none !important;transition:none !important}
+  header.dr-site-header,.dr-site-footer,footer,.hero,.disclaimer,.main-wrap > .card,.cta-btn,.footer,.pdf-btn,.pdf-end,.vgl-jump,[data-html2canvas-ignore],.score-q,.score-help-box{display:none !important}
+  .print-only{display:block}
+  .main-wrap{max-width:none;padding:0;margin:0}
+  #erg{display:block !important}
+  .erg-header{margin-top:0 !important;padding:12px 16px;border-radius:10px}
+  .erg-header h2{font-size:17px}
+  .card,.bst-card{border:1px solid #DDE3E3 !important;border-radius:10px;padding:14px 16px;margin-bottom:10px;background:#fff}
+  .bst-card.top{border:2px solid #14B8A6 !important}
+  .card-header{margin-bottom:10px}
+  .card h2{font-size:15px}
+  .vgl-scroll{overflow:visible}
+  .vgl-table{min-width:0;font-size:9.5px}
+  .vgl-table td,.vgl-table th{padding:5px 4px}
+  .vgl-table td:first-child{min-width:0}
+  /* Seitenumbrüche */
+  h2,h3,.bst-header,.szen-label-row,.bst-titel-druck,.score-note,.vgl-sec,.vgl-sub,.card-header,.sv-box-title,.dt-head{break-after:avoid;page-break-after:avoid}
+  .p-met,.profile-grid,.szen-grid,.szen,.d-box,.sv-box,.grv-box,.gar-box,.info-box,.rend-box,.bar-list,.vgl-bars,.vgl-bar-row,.detail-table tr,.vgl-table tr,.cost-note,.pdf-note,.print-eingaben,.b-row{break-inside:avoid;page-break-inside:avoid}
+  .vgl-page{margin-top:0;break-before:page;page-break-before:always}
+  p,.info-box,.vgl-sub{orphans:3;widows:3}
+  a{color:inherit;text-decoration:none}
+  .print-kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0F5C55;padding-bottom:10px;margin-bottom:14px}
+  .print-kopf .pk-logo{font:800 22px/1 Sora,Manrope,Arial,sans-serif;color:#0A0A0A;letter-spacing:-.01em}
+  .print-kopf .pk-logo b{font-weight:800}.print-kopf .pk-logo span{font-weight:400}
+  .print-kopf .pk-meta{text-align:right;font-size:10px;color:#52525B;line-height:1.5}
+  .print-kopf .pk-titel{font:800 13px Manrope,Arial,sans-serif;color:#0F5C55}
+  .print-eingaben{border:1px solid #DDE3E3;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+  .print-eingaben h4{font:800 11px Manrope,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0F5C55;margin-bottom:6px}
+  .print-eingaben dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 18px;font-size:10.5px}
+  .print-eingaben dt{color:#71717A}.print-eingaben dd{font-weight:600;margin:0 0 3px}
+}
 </style>
 </head>
 <body>
@@ -843,6 +882,7 @@ body{background:var(--page)}
   </button>
 
   <!-- ── Ergebnisse ── -->
+  <div class="print-only" id="print-kopf"></div>
   <div id="erg"></div>
 
 </main>
@@ -865,38 +905,30 @@ body{background:var(--page)}
 <div style="border-top: 1px solid #27272A; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #A1A1AA"><span>© 2026 digitalrente.net</span><span style="display: flex; gap: 24px"><a href="index.html#impressum" style="color: #A1A1AA">Impressum</a><a href="datenschutz.html" style="color: #A1A1AA">Datenschutz</a><a href="erstinformation.html" style="color: #A1A1AA">Erstinformation</a></span></div>
 </div></footer>
 
-<script src="js/html2pdf.bundle.min.js"></script>
 <script>
+function txtSel(id){const e=document.getElementById(id);return e&&e.selectedIndex>=0?e.options[e.selectedIndex].text:'';}
+function valNum(id){return new Intl.NumberFormat('de-DE').format(parseFloat(document.getElementById(id).value)||0);}
+function fillPrintKopf(){
+  const box=document.getElementById('print-kopf');if(!box)return;
+  const kvArt=document.getElementById('kv-art').value;
+  const kvTxt=txtSel('kv-art')+(kvArt==='pkv'?`, ${valNum('kv-pkv')} € / Monat`:`, ${txtSel('kv-kasse').replace('Eigenen Satz eingeben',(document.getElementById('kv-custom').value||'')+' %')}`);
+  const selbst=istSelbst();
+  const prioTxt=(document.querySelector('.chip.on[data-g="prio"]')||{}).textContent||'';
+  const rows=[['Alter',document.getElementById('alter').value+' Jahre'],['Renteneintritt mit',document.getElementById('rente').value+' Jahren'],['Bruttogehalt / Jahr',valNum('brutto')+' €'],
+    ['Steuerklasse',txtSel('sklasse')],['Familienstand',txtSel('fstand')],['Kinder',String(kinder.length)],
+    ['Krankenversicherung',kvTxt],['Beruflicher Status',txtSel('status')],['Sparrate / Monat',valNum('sparbetrag')+' €'],
+    ...(selbst?[]:[['AG-Zuschuss zur bAV',txtSel('ag-zuschuss')]]),['Priorität',prioTxt]];
+  box.innerHTML=`<div class="print-kopf"><div><div class="pk-logo"><b>digital</b><span>rente</span></div><div class="pk-titel">VorsorgeKompass – Ihre persönliche Altersvorsorge-Analyse</div></div><div class="pk-meta">Erstellt am ${new Date().toLocaleDateString('de-DE')}<br>digitalrente.net</div></div>
+  <div class="print-eingaben"><h4>Ihre Eingaben</h4><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></div>`;
+}
+window.addEventListener('beforeprint',fillPrintKopf);
+// PDF über den Druckdialog des Browsers („Als PDF speichern“): echter Text, saubere Seitenumbrüche
 function downloadPdf(){
-  const src=document.getElementById('erg');
-  const btns=[...document.querySelectorAll('#erg .pdf-btn')];
-  if(typeof html2pdf==='undefined'){window.print();return;}
-  const name='VorsorgeKompass-Ergebnis-'+new Date().toISOString().slice(0,10)+'.pdf';
-  btns.forEach(b=>{b.disabled=true;b.textContent='PDF wird erstellt …';});
-  // saubere Kopie außerhalb des Layouts, damit nichts abgeschnitten wird
-  const host=document.createElement('div');
-  host.className='pdf-mode';
-  host.style.cssText='position:absolute;left:0;top:0;width:700px;overflow:visible;background:#fff;padding:0;margin:0;z-index:-1;';
-  const clone=src.cloneNode(true);
-  clone.removeAttribute('id');
-  clone.style.cssText='display:block;width:700px;margin:0;padding:0;';
-  clone.querySelectorAll('[data-html2canvas-ignore]').forEach(n=>n.remove());
-  host.appendChild(clone);
-  document.body.appendChild(host);
-  const prevScroll=window.scrollY;
-  window.scrollTo(0,0);
-  html2pdf().set({
-    margin:[10,8,12,8],
-    filename:name,
-    image:{type:'jpeg',quality:0.95},
-    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0},
-    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-    pagebreak:{mode:['css','legacy'],avoid:['.bst-card','.szen-grid','.d-box','.gar-box','.grv-box','.sv-box','.profile-grid']}
-  }).from(clone).save().catch(()=>window.print()).finally(()=>{
-    host.remove();
-    window.scrollTo(0,prevScroll);
-    btns.forEach(b=>{b.disabled=false;b.textContent='⬇ PDF Ergebnis herunterladen';});
-  });
+  fillPrintKopf();
+  const t=document.title;
+  document.title='VorsorgeKompass-Ergebnis-'+new Date().toISOString().slice(0,10);
+  window.print();
+  setTimeout(()=>{document.title=t;},1000);
 }
 const ST={prio:'steuer'};
 let kinder=[];
@@ -1292,7 +1324,7 @@ function berechne(noScroll){
       <p>Bausteine sortiert nach Eignung für Ihr Profil</p>
     </div>
     <button class="vgl-jump" data-html2canvas-ignore="true" onclick="document.getElementById('vgl').scrollIntoView({behavior:'smooth',block:'start'})">Förderprodukte-Vergleich ↓</button>
-    <button class="pdf-btn" data-html2canvas-ignore="true" onclick="downloadPdf()">⬇ PDF Ergebnis herunterladen</button>
+    <button class="pdf-btn" data-html2canvas-ignore="true" onclick="downloadPdf()">⬇ Als PDF speichern / drucken</button>
   </div>
 
   <div class="card" style="margin-bottom:20px">
@@ -1319,7 +1351,7 @@ function berechne(noScroll){
     ${sparQ>35?'<div class="info-box warn" style="margin-top:10px">Sparrate sehr hoch – dauerhafte Tragbarkeit prüfen.</div>':sparQ<10&&jahre>10?'<div class="info-box warn" style="margin-top:10px">Sparquote unter 10 % vom Netto – für langfristige Altersvorsorge oft zu gering.</div>':''}
   </div>
 
-  <h3 style="font-family:\'Raleway\',Arial,Verdana,sans-serif;font-size:20px;font-weight:800;margin:0 0 16px;color:var(--text)">Ihre Vorsorge-Bausteine</h3>
+  <h3 class="bst-titel-druck" style="font-family:\'Raleway\',Arial,Verdana,sans-serif;font-size:20px;font-weight:800;margin:0 0 16px;color:var(--text)">Ihre Vorsorge-Bausteine</h3>
   <p class="score-note">Der Wert im Kreis (0–100) ist ein <strong>Orientierungswert für die Eignung</strong> des Bausteins in Ihrer Situation – kein Rechenergebnis, keine Rendite und kein Hebel. Er berücksichtigt Ihre gewählte Priorität (bis zu ±12 Punkte) und dient der Sortierung; berechnet werden die Beträge, Endkapitalwerte und Renditen darunter.<span data-html2canvas-ignore="true"> Ein Klick auf den Kreis zeigt die Erläuterung zum jeweiligen Baustein.</span></p>`;
 
   erg.forEach((e,i)=>{
@@ -1487,7 +1519,7 @@ function berechne(noScroll){
     text:`<strong>Ihr Krankenversicherungsstatus:</strong> ${kvTxt} Annahmen für die Steuerberechnung: Alterseinkünfte ca. ${fmt(rentJ)} € / Jahr (${status==='beamte'?'Pension pauschal 60 % des Bruttos':'GRV-Prognose'}), steuerpflichtiger Anteil ${Math.round((status==='beamte'?1:baFrac)*1000)/10} % bei Rentenbeginn ${rentenJahr}, zu versteuerndes Einkommen ohne Auszahlung ca. ${fmt(vBase)} €.`};
   ctx.freiNote=kvArt==='gkv'?`<strong>* Hochrechnung KV-Freibetrag / PV-Freigrenze (Annahme):</strong> Bei der bAV-Kapitalleistung bleibt in der KV ein monatlicher Freibetrag beitragsfrei, in der PV gilt dieselbe Summe als Freigrenze (wird sie überschritten, ist der gesamte Versorgungsbezug beitragspflichtig). 2026: ${fm(FREI0)} € pro Monat (1/20 der Bezugsgröße von 3.955 €). Da die Auszahlung erst in ${jahre} Jahren (Rentenbeginn ${rentenJahr}) erfolgt, ist der Wert pauschal mit <strong>${(FREI_DYN*100).toFixed(0)} % p.a.</strong> hochgerechnet: ${fm(FREI0)} € × 1,03<sup>${jahre}</sup> = <strong>${fm(freiRB)} € pro Monat</strong>. Der Freibetrag wird auf die monatlichen Versorgungsbezüge (Kapital ÷ 120) angewendet; er gilt nur für Pflichtversicherte (KVdR). Beitragssätze, Beitragsbemessungsgrenze und Steuertarif sind nicht hochgerechnet und bleiben auf dem Stand 2026.`:kvArt==='frei'?`<strong>* KV-Freibetrag / PV-Freigrenze:</strong> Für freiwillig gesetzlich Versicherte gibt es keinen Freibetrag; der Versorgungsbezug (Kapital ÷ 120) wird voll verbeitragt.`:'';
   html+=vergleichHtml(['bAV','Rürup','Riester','AV-Depot','ETF-Depot'].map(s=>erg.find(x=>x.vgl&&x.vgl.short===s)).filter(Boolean).map(x=>x.vgl),jahre,ctx);
-  html+=`<div class="pdf-end" data-html2canvas-ignore="true"><button class="pdf-btn" onclick="downloadPdf()">⬇ PDF Ergebnis herunterladen</button></div>`;
+  html+=`<div class="pdf-end" data-html2canvas-ignore="true"><button class="pdf-btn" onclick="downloadPdf()">⬇ Als PDF speichern / drucken</button></div>`;
   html+=`<div class="pdf-note">Erstellt am ${new Date().toLocaleDateString('de-DE')} mit dem VorsorgeKompass von digitalrente.net. Orientierungsrechnung auf Basis der Eingaben und der Gesetzeslage (Stand 2026), ohne Gewähr. Kein Ersatz für eine individuelle Steuer- oder Finanzberatung.</div>`;
 
   const el=document.getElementById('erg');
