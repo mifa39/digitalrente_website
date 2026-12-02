@@ -1215,7 +1215,9 @@ function berechne(noScroll){
   const ss=stSatz(brutto,sk);
   const kv=kvKosten(brutto);
   const svGes=svG(brutto,kvArt);
-  const pvB=brutto*0.018,rvB=brutto*0.093,alvB=brutto*0.013;
+  // Selbstständige/Freiberufler: keine AN-Pflichtbeiträge zu RV/ALV (Annahme: nicht rentenversicherungspflichtig), PV ohne AG-Anteil (voller Satz)
+  const selbstSt=status==='selbststaendig'||status==='freiberuflich';
+  const pvB=brutto*(selbstSt?0.036:0.018),rvB=selbstSt?0:brutto*0.093,alvB=selbstSt?0:brutto*0.013;
   const sozAbzug=kv.an+pvB+rvB+alvB;
   const netto=brutto-brutto*(ss/100)-sozAbzug;
   const sparJahr=sparbetrag*12;
@@ -1342,9 +1344,9 @@ function berechne(noScroll){
     <div class="d-box" style="margin-top:12px">
       <table class="detail-table">
         <tr><td>KV-Eigenanteil / Jahr</td><td>${fmt(kv.an)} € (${kv.art})</td></tr>
-        <tr><td>Rentenversicherung AN / Jahr</td><td>${fmt(rvB)} €</td></tr>
-        <tr><td>Pflege- + Arbeitslosenvers. / Jahr</td><td>${fmt(pvB+alvB)} €</td></tr>
-        <tr><td>Sozialabgaben AN gesamt / Jahr</td><td>${fmt(sozAbzug)} €</td></tr>
+        <tr><td>Rentenversicherung AN / Jahr</td><td>${selbstSt?'0 € (nicht pflichtversichert)':fmt(rvB)+' €'}</td></tr>
+        <tr><td>${selbstSt?'Pflegeversicherung (voller Beitrag) / Jahr':'Pflege- + Arbeitslosenvers. / Jahr'}</td><td>${fmt(pvB+alvB)} €</td></tr>
+        <tr><td>${selbstSt?'Sozialabgaben gesamt / Jahr':'Sozialabgaben AN gesamt / Jahr'}</td><td>${fmt(sozAbzug)} €</td></tr>
         ${kinder.length>0?`<tr><td>Förderberechtigt (AVD/Riester)</td><td>${fK} sicher + ${eK} ggf.</td></tr>`:''}
       </table>
     </div>
