@@ -586,6 +586,46 @@ header.dr-site-header>div>a:first-child svg{max-width:calc(100vw - 190px);height
 header.dr-site-header>div{column-gap:12px !important}
 }
 </style>
+<style>
+/* ── Auffrischung 2026-12: neutraler Grund, Petrol-Hero, weiße Karten, Schritt-Nummern ── */
+:root{--surface:#FFFFFF;--surface2:#F3F5F5;--page:#F6F7F7;--petrol:#0F5C55;--petrol-dark:#0A3F3A;--teal:#14B8A6;--magenta:#D6336C}
+body{background:var(--page)}
+.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(20,184,166,.35),transparent 60%),radial-gradient(700px 380px at -10% 110%,rgba(214,51,108,.16),transparent 60%),linear-gradient(135deg,var(--petrol) 0%,var(--petrol-dark) 100%);color:#fff;border-bottom:0;padding:64px 40px 56px}
+.hero-eyebrow{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.hero-eyebrow::first-letter{color:var(--teal)}
+.hero h1{font-family:Manrope,Arial,Verdana,sans-serif;color:#fff}
+.hero h1 em{background:none;color:#5EEAD4;padding:0}
+.hero p{color:rgba(255,255,255,.85);max-width:640px}
+.hero-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.9)}
+.hero-guide{max-width:900px;margin:0 auto 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.hero-step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.hero-step-nr{flex:0 0 30px;height:30px;border-radius:50%;background:var(--teal);color:#062B27;font:800 14px/30px Manrope,Arial,sans-serif;text-align:center}
+.hero-step strong{display:block;font-family:Manrope,Arial,sans-serif;font-size:15px;color:#fff;margin-bottom:2px}
+.hero-step span{font-size:13px;line-height:1.5;color:rgba(255,255,255,.78)}
+.main-wrap{padding-top:32px;counter-reset:schritt}
+.disclaimer{background:#fff;border:1px solid var(--border);border-left:4px solid var(--magenta);border-radius:12px}
+.card{background:#fff;border:1px solid #E7EAEA;border-left:1px solid #E7EAEA;border-radius:20px;box-shadow:0 1px 2px rgba(10,10,10,.04),0 8px 24px rgba(15,92,85,.06);padding:30px 32px}
+.card:hover{box-shadow:0 1px 2px rgba(10,10,10,.04),0 12px 32px rgba(15,92,85,.10)}
+.main-wrap > .card{position:relative}
+.main-wrap > .card > .card-header{padding-bottom:16px;border-bottom:1px solid #EEF0F0}
+.main-wrap > .card > .card-header::after{counter-increment:schritt;content:"Schritt " counter(schritt) " von 4";margin-left:auto;font:700 11px/1 Manrope,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--petrol);background:#E6F1F0;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.card h2{font-family:Manrope,Arial,Verdana,sans-serif;font-size:19px;font-weight:800}
+.card-icon{width:38px;height:38px;border-radius:12px}
+.fld input,.fld select{background:#fff;border-color:#D9DEDE;border-radius:10px;padding:10px 12px}
+.fld input:hover,.fld select:hover{border-color:#B8C4C3}
+.fld input:focus,.fld select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,184,166,.18)}
+.d-box{background:#F3F5F5;border:1px solid #EAEDED}
+.info-box{background:#F3F5F5}
+.cta-btn{background:linear-gradient(135deg,var(--petrol),#12786E);color:#fff;border-radius:999px;box-shadow:0 8px 22px rgba(15,92,85,.25);font-family:Manrope,Arial,sans-serif;font-weight:800}
+.cta-btn:hover{background:linear-gradient(135deg,#0D5650,var(--petrol));color:#fff}
+.erg-header .pdf-btn{background:#fff;color:var(--petrol)}.erg-header .pdf-btn:hover{background:#D5F3EF}
+.erg-header{background:linear-gradient(135deg,var(--petrol),var(--petrol-dark));border:0;color:#fff}
+.erg-header h2{font-family:Manrope,Arial,sans-serif;color:#fff}
+.erg-header p{color:rgba(255,255,255,.8)}
+.bst-card{background:#fff}
+@media (max-width:760px){.hero-guide{grid-template-columns:1fr;gap:10px}.hero{padding:44px 18px 40px}}
+@media (max-width:600px){.erg-header{flex-wrap:wrap;padding:18px}.erg-header .pdf-btn{margin-left:0}.card{padding:20px 16px}.main-wrap > .card > .card-header{flex-wrap:wrap}.main-wrap > .card > .card-header::after{margin-left:0;order:-1;flex:0 0 100%;background:none;padding:0 0 2px;color:var(--teal)}}
+</style>
 </head>
 <body>
 <header class="dr-site-header" style="background: #FFFFFF; border-bottom: 1px solid #E4E4E7"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 18px; padding-bottom: 18px">
@@ -619,7 +659,12 @@ header.dr-site-header>div{column-gap:12px !important}
 <section class="hero">
   <span class="hero-eyebrow">● Altersvorsorge-Rechner</span>
   <h1>Ihre optimale<br><em>Altersvorsorge-Strategie</em></h1>
-  <p>Individuell, transparent und auf dem neuesten Stand – inkl. Altersvorsorgedepot 2027 und GRV-Rentenprognose.</p>
+  <p>Mit dem Vorsorgekompass sehen Sie in wenigen Minuten, welche Bausteine der Altersvorsorge zu Ihnen passen: von der gesetzlichen Rente über bAV, Rürup und Riester bis zum Altersvorsorgedepot 2027 und ETF-Sparplan. Kostenlos, anonym und ohne Anmeldung.</p>
+  <div class="hero-guide" aria-label="So funktioniert der Rechner">
+    <div class="hero-step"><div class="hero-step-nr">1</div><div><strong>Angaben eintragen</strong><span>Alter, Gehalt, Krankenversicherung, berufliche Situation und Ihre Sparrate.</span></div></div>
+    <div class="hero-step"><div class="hero-step-nr">2</div><div><strong>Analyse starten</strong><span>Der Rechner bewertet jeden Baustein nach Förderung, Steuer, Rendite und Flexibilität.</span></div></div>
+    <div class="hero-step"><div class="hero-step-nr">3</div><div><strong>Ergebnis vergleichen</strong><span>Rangfolge, Rentenprognose und Renditevergleich ansehen und als PDF speichern.</span></div></div>
+  </div>
   <div class="hero-chips">
     <span class="hero-chip">GRV-Rentenprognose</span>
     <span class="hero-chip">bAV + VWL + SV-Ersparnis</span>
@@ -900,17 +945,21 @@ function renderKvInfo(){
   const bbg=69750;const info=document.getElementById('kv-info');
   if(art==='pkv'){
     const mon=parseFloat(document.getElementById('kv-pkv').value)||400;
-    const ag=Math.min(mon/2,508.59);
-    info.innerHTML=`<table class="detail-table"><tr><td>PKV-Monatsbeitrag</td><td>${fmt(mon)} €</td></tr><tr><td>AG-Anteil</td><td>${fmt(ag)} €</td></tr><tr><td>Ihr Eigenanteil / Monat</td><td>${fmt(mon-ag)} €</td></tr><tr><td>Jahreskosten Eigenanteil</td><td>${fmt((mon-ag)*12)} €</td></tr></table>`;
+    const selbst=istSelbst();
+    const ag=selbst?0:Math.min(mon/2,508.59);
+    info.innerHTML=`<table class="detail-table"><tr><td>PKV-Monatsbeitrag</td><td>${fmt(mon)} €</td></tr><tr><td>AG-Anteil</td><td>${selbst?'0 € (kein Arbeitgeber)':fmt(ag)+' €'}</td></tr><tr><td>Ihr Eigenanteil / Monat</td><td>${fmt(mon-ag)} €</td></tr><tr><td>Jahreskosten Eigenanteil</td><td>${fmt((mon-ag)*12)} €</td></tr>${selbst?'<tr><td>Hinweis</td><td>Selbstständig/freiberuflich: Beitrag komplett selbst zu tragen</td></tr>':''}</table>`;
   } else {
     const sel=document.getElementById('kv-kasse').value;
     const satz=sel==='custom'?parseFloat(document.getElementById('kv-custom').value)||16.1:parseFloat(sel);
-    const basis=Math.min(brutto,bbg);const an=basis*satz/100/2;
-    info.innerHTML=`<table class="detail-table"><tr><td>Gesamtbeitragssatz</td><td>${satz.toFixed(1)} % (Zusatzbeitrag: ${(satz-14.6).toFixed(1)} %)</td></tr><tr><td>Beitragsbemessungsgrundlage</td><td>${fmt(basis)} € / Jahr</td></tr><tr><td>AN-Anteil / Jahr</td><td>${fmt(an)} €</td></tr><tr><td>AG-Anteil / Jahr</td><td>${fmt(an)} €</td></tr>${art==='frei'?'<tr><td>Hinweis</td><td>Freiwillig: voller Beitrag selbst zu tragen</td></tr>':''}</table>`;
+    const selbst=istSelbst(),voll=selbst||art==='frei';
+    const basis=Math.min(brutto,bbg);const ges=basis*satz/100;const an=voll?ges:ges/2,ag=ges-an;
+    const hinw=selbst?'Selbstständig/freiberuflich: voller Beitrag selbst zu tragen':art==='frei'?'Freiwillig: voller Beitrag selbst zu tragen':'';
+    info.innerHTML=`<table class="detail-table"><tr><td>Gesamtbeitragssatz</td><td>${satz.toFixed(1)} % (Zusatzbeitrag: ${(satz-14.6).toFixed(1)} %)</td></tr><tr><td>Beitragsbemessungsgrundlage</td><td>${fmt(basis)} € / Jahr</td></tr><tr><td>Ihr Anteil / Jahr</td><td>${fmt(an)} €</td></tr><tr><td>AG-Anteil / Jahr</td><td>${fmt(ag)} €</td></tr>${hinw?`<tr><td>Hinweis</td><td>${hinw}</td></tr>`:''}</table>`;
   }
 }
 function agZuschChange(){document.getElementById('ag-custom-wrap').style.display=document.getElementById('ag-zuschuss').value==='custom'?'':'none';}
-function statusChange(){document.getElementById('ag-felder').style.display=(document.getElementById('status').value==='selbststaendig'||document.getElementById('status').value==='freiberuflich')?'none':'';}
+function istSelbst(){const s=document.getElementById('status').value;return s==='selbststaendig'||s==='freiberuflich';}
+function statusChange(){document.getElementById('ag-felder').style.display=istSelbst()?'none':'';renderKvInfo();}
 document.getElementById('kv-kasse').addEventListener('change',kvChange);
 
 function fmt(n){return new Intl.NumberFormat('de-DE').format(Math.round(n))}
@@ -1081,11 +1130,12 @@ function stSatz(brutto,sk){
 }
 function kvKosten(brutto){
   const art=document.getElementById('kv-art').value,bbg=69750;
-  if(art==='pkv'){const mon=parseFloat(document.getElementById('kv-pkv').value)||400;const ag=Math.min(mon/2,508.59);return{an:(mon-ag)*12,art:'PKV',svSatz:0};}
+  const selbst=istSelbst();   // Selbstständige/Freiberufler: kein AG-Anteil, Beitrag komplett selbst
+  if(art==='pkv'){const mon=parseFloat(document.getElementById('kv-pkv').value)||400;const ag=selbst?0:Math.min(mon/2,508.59);return{an:(mon-ag)*12,art:'PKV',svSatz:0};}
   const sel=document.getElementById('kv-kasse').value;
   const satz=sel==='custom'?parseFloat(document.getElementById('kv-custom').value)||16.1:parseFloat(sel);
   const basis=Math.min(brutto,bbg);
-  if(art==='frei')return{an:basis*satz/100,art:'Freiwillig GKV',svSatz:satz/2/100};
+  if(art==='frei'||selbst)return{an:basis*satz/100,art:art==='frei'?'Freiwillig GKV':'GKV, voller Beitrag',svSatz:satz/2/100};
   return{an:basis*satz/100/2,art:'GKV',svSatz:satz/2/100};
 }
 function svG(brutto,kvArt){const kv=kvArt==='pkv'?0:kvKosten(brutto).svSatz;return kv+0.018+0.093+0.013;}
