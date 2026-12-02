@@ -11,6 +11,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      nur_test:
+        description: 'Nur Verbindung testen (nichts hochladen)'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-strato
@@ -41,7 +46,12 @@ jobs:
           set net:max-retries 2
           set net:timeout 30
           open --env-password -u "$SFTP_USER" sftp://$SFTP_HOST
-          mirror --reverse --verbose --no-perms --parallel=4 --exclude '^\.git' --exclude-glob '*.md' --exclude-glob 'README*' --exclude-glob 'LICENSE*' ./ "$TARGET_DIR"
-          bye
           LFTP
+          if [ "${{ inputs.nur_test }}" = "true" ]; then
+            sed -i '1i debug 5' "$RUNNER_TEMP/deploy.lftp"
+            echo 'cls -la "'"$TARGET_DIR"'"' >> "$RUNNER_TEMP/deploy.lftp"
+          else
+            echo "mirror --reverse --verbose --no-perms --parallel=4 --exclude '^\.git' --exclude-glob '*.md' --exclude-glob 'README*' --exclude-glob 'LICENSE*' ./ \"$TARGET_DIR\"" >> "$RUNNER_TEMP/deploy.lftp"
+          fi
+          echo bye >> "$RUNNER_TEMP/deploy.lftp"
           lftp -f "$RUNNER_TEMP/deploy.lftp"
