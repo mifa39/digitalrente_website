@@ -706,6 +706,9 @@ details[open] .opt-chev{transform:rotate(180deg)}
 .opt-table td small{display:block;font-weight:500;color:var(--text-light);font-size:10.5px}
 .opt-table tr.sum td{font-weight:800;border-top:2px solid var(--border-strong)}
 .opt-card .cost-note{text-align:left}
+.opt-avd{margin-top:16px;background:#fff;border:1px solid #DDE8E6;border-left:4px solid #14B8A6;border-radius:12px;padding:12px 16px;font-size:13px;line-height:1.6}
+.opt-avd-h{font:800 13px Manrope,Arial,sans-serif;color:#0F5C55;margin-bottom:4px}
+.opt-avd ul{margin:0 0 0 18px}
 .opt-vs{font-size:12.5px;color:var(--text-muted);margin-top:4px}
 @media (max-width:600px){.opt-kpis{grid-template-columns:1fr}.opt-card{padding:18px 14px}.opt-table{font-size:11px}.opt-table td,.opt-table th{padding:6px 3px}}
 @media print{.opt-row,.opt-btn{display:none !important}.opt-card{break-inside:auto;border-width:1px;padding:14px 16px}.opt-kpis,.opt-table tr{break-inside:avoid}}
@@ -1348,7 +1351,7 @@ function optimieren(){
   const gleich=plus<0.5;
   const rows=opt.map(z=>`<tr><td>${z.name}<small>${z.tag}</small></td><td>${fm(z.n)} €</td><td>+ ${fm(z.b-z.n)} €</td><td>${fm(z.b)} €</td><td>~${fmt(ekP(z))} €</td></tr>`).join('');
   const avd=opt.find(z=>z.k==='avd');
-  const avdTxt=avd?`<li>Altersvorsorgedepot: ${fm(avd.n)} € Eigenbeitrag im Monat bringen ${fm(avd.b-avd.n)} € Zulage (${Math.round((avd.b-avd.n)/avd.n*100)} %). Die ersten 30 € im Monat werden mit 50 % gefördert, jeder weitere Euro bis 150 € mit 25 %${c.fK>0?`, dazu 1 € Kinderzulage je eingezahltem Euro bis 25 € je Kind und Monat`:''}.</li>`:'';
+  const avdTxt=avd?`<li>Altersvorsorgedepot: ${fm(avd.n)} € Eigenbeitrag im Monat bringen ${fm(avd.b-avd.n)} € Zulage (${Math.round((avd.b-avd.n)/avd.n*100)} %). Die ersten 30 € im Monat werden mit 50 % gefördert, jeder weitere Euro bis 150 € mit 25 %${c.fK>0?`, dazu 1 € Kinderzulage je eingezahltem Euro bis 25 € je Kind und Monat`:''}.${c.fK>0&&avd.n<25*c.fK-0.5?` Für die volle Kinderzulage wären ${fmt(25*c.fK)} € im Monat nötig; die Euros darüber hinaus werden hier aber schwächer gefördert als in der bAV.`:''}</li>`:'';
   box.innerHTML=`<div class="opt-kpis">
       <div class="opt-kpi"><b>${fm(fO)} €</b><span>Förderung &amp; Zuschüsse / Monat (optimiert)</span></div>
       <div class="opt-kpi"><b>${fm(fE)} €</b><span>Vergleich: alles in „${ein.name}“</span></div>
@@ -1728,6 +1731,11 @@ function berechne(noScroll){
       <button class="opt-btn" onclick="optimieren()">Förderung optimieren →</button></div>
       <div class="cost-note">${bavOk?`Vorbelegt: Ihr Netto-Eigenaufwand für ${fmt(sparbetrag)} € bAV-Beitrag.`:'Vorbelegt: Ihre Sparrate.'}</div>
       <div class="opt-res" id="opt-res"></div>
+      <div class="opt-avd"><div class="opt-avd-h">So wirkt die Zulage im Altersvorsorgedepot</div><ul>
+        <li><strong>Grundbeispiel:</strong> 30 € Eigenbeitrag im Monat (360 € im Jahr) bringen 15 € Grundzulage im Monat, also <strong>50 %</strong>. Jeder weitere Euro bis 150 € im Monat wird mit 25 % gefördert.</li>
+        <li><strong>Mindestbeitrag:</strong> Zulagen gibt es erst ab 10 € im Monat (120 € im Jahr).</li>
+        ${fK>0?(()=>{const v=25*fK,z=avdZ(v*12,fK);return `<li><strong>Kinderzulage (${fK} ${fK===1?'Kind':'Kinder'}):</strong> Sie wirkt ab dem Mindestbeitrag von 10 € im Monat: Jeder eingezahlte Euro wird um 1 € Kinderzulage ergänzt, bis 25 € je Kind und Monat. Volle Kinderzulage (${fmt(fK*300)} € im Jahr) also ab <strong>${fmt(v)} € Eigenbeitrag im Monat</strong>. Dann gibt es insgesamt ${fm(z.gesamt/12)} € Zulage im Monat (${Math.round(z.gesamt/(v*12)*100)} %).</li>`;})():''}
+      </ul></div>
     </div>`;
   }
   html+=`<div class="pdf-end" data-html2canvas-ignore="true"><button class="pdf-btn" onclick="downloadPdf()">⬇ Als PDF speichern / drucken</button></div>`;
