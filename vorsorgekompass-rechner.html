@@ -1227,7 +1227,8 @@ function berechne(noScroll){
   const svRvAv=oberRV?0:0.093+0.013;
   const svKvPv=oberBBG?0:Math.max(0,svGes-0.093-0.013);
   const svEff=svRvAv+svKvPv;
-  const grvData=grv(brutto,jahre,epVorh);
+  // Selbstständige/Freiberufler: keine Pflichtbeiträge → keine neuen Entgeltpunkte, nur bereits erworbene Rentenpunkte
+  const grvData=grv(selbstSt?0:brutto,jahre,epVorh);
   const rentenSt=Math.max(15,ss-15);
 
   const erg=[];
@@ -1238,9 +1239,9 @@ function berechne(noScroll){
     erg[erg.length-1].crit={steuer:50,flexibel:10,rendite:50,sicher:100};
     erg[erg.length-1].why='Basiswert 95/100: Die Pension ist staatlich garantiert und läuft automatisch. Ergänzende private Vorsorge schließt die Versorgungslücke.';
   } else {
-    erg.push({titel:'Gesetzliche Rentenversicherung (GRV)',sub:'Pflichtbeitrag – bereits aktiv',pills:[{t:'Pflichtbaustein',c:'green'}],score:90,bars:[{l:'Sicherheit',v:90,c:'#0F766E'},{l:'Rendite',v:35,c:'#155E75'},{l:'Flexibilität',v:10,c:'#0F5C55'}],grvData,rvB,rente,ht:`AN-Beitrag: ${fmt(rvB)} € / Jahr. Rentenwert ab 01.07.2026: ${grvData.rw.toFixed(2).replace('.',',')} € / EP.`});
+    erg.push({titel:'Gesetzliche Rentenversicherung (GRV)',sub:selbstSt?'Keine Pflichtbeiträge – nur bereits erworbene Ansprüche':'Pflichtbeitrag – bereits aktiv',pills:[{t:selbstSt?'Bestehende Ansprüche':'Pflichtbaustein',c:'green'}],score:selbstSt?60:90,bars:[{l:'Sicherheit',v:90,c:'#0F766E'},{l:'Rendite',v:35,c:'#155E75'},{l:'Flexibilität',v:10,c:'#0F5C55'}],grvData,rvB,rente,ht:selbstSt?`Als Selbstständige/r bzw. Freiberufler/in zahlen Sie in der Regel keine Pflichtbeiträge. Die Prognose berücksichtigt daher nur Ihre bereits erworbenen Rentenpunkte (${String(epVorh).replace('.',',')} EP). Ausnahmen (z. B. rentenversicherungspflichtige Selbstständige, Künstlersozialkasse) oder freiwillige Beiträge sind nicht eingerechnet. Rentenwert ab 01.07.2026: ${grvData.rw.toFixed(2).replace('.',',')} € / EP.`:`AN-Beitrag: ${fmt(rvB)} € / Jahr. Rentenwert ab 01.07.2026: ${grvData.rw.toFixed(2).replace('.',',')} € / EP.`});
     erg[erg.length-1].crit={steuer:50,flexibel:10,rendite:35,sicher:90};
-    erg[erg.length-1].why='Basiswert 90/100: Pflichtbaustein mit hoher Sicherheit, aber geringer Flexibilität und begrenzter Rendite. Er ist bereits aktiv und wird nicht gewählt.';
+    erg[erg.length-1].why=selbstSt?'Basiswert 60/100: Ohne laufende Pflichtbeiträge wächst Ihr Rentenanspruch nicht weiter; berücksichtigt sind nur die bereits erworbenen Rentenpunkte. Für Selbstständige ist deshalb eigene Vorsorge (z. B. Rürup) besonders wichtig.':'Basiswert 90/100: Pflichtbaustein mit hoher Sicherheit, aber geringer Flexibilität und begrenzter Rendite. Er ist bereits aktiv und wird nicht gewählt.';
   }
 
   // bAV
@@ -1376,7 +1377,7 @@ function berechne(noScroll){
         <div class="grv-lbl">Bruttorente vor Steuern und KV-Beitrag im Alter</div>
         <table class="detail-table">
           <tr><td>Bereits erworbene EP</td><td>${epVorh.toFixed(1)} EP</td></tr>
-          <tr><td>EP pro Jahr (Brutto ${fmt(brutto)} € / Ø ${fmt(51944)} €)</td><td>${g.epJ} EP / J.</td></tr>
+          <tr><td>${selbstSt?'EP pro Jahr (keine Pflichtbeiträge als Selbstständige/r)':`EP pro Jahr (Brutto ${fmt(brutto)} € / Ø ${fmt(51944)} €)`}</td><td>${g.epJ} EP / J.</td></tr>
           <tr><td>Neue EP in ${jahre} Jahren</td><td>+ ${g.epNeu} EP</td></tr>
           <tr><td>Entgeltpunkte gesamt</td><td>${g.epG} EP</td></tr>
           <tr><td style="font-weight:600;color:var(--text)">Monatliche Bruttorente (überschlägig)</td><td>${fmt(g.rente)} €</td></tr>
