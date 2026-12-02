@@ -48,7 +48,7 @@ jobs:
           open --env-password -u "$SFTP_USER" sftp://$SFTP_HOST
           LFTP
           if [ "${{ inputs.nur_test }}" = "true" ]; then
-            sed -i '1i debug 5' "$RUNNER_TEMP/deploy.lftp"
+            sed -i '1i debug 5\nset sftp:connect-program "ssh -a -x -vv"\nset net:max-retries 1' "$RUNNER_TEMP/deploy.lftp"
             echo 'cls -la "'"$TARGET_DIR"'"' >> "$RUNNER_TEMP/deploy.lftp"
           else
             echo "mirror --reverse --verbose --no-perms --parallel=4 --exclude '^\.git' --exclude-glob '*.md' --exclude-glob 'README*' --exclude-glob 'LICENSE*' ./ \"$TARGET_DIR\"" >> "$RUNNER_TEMP/deploy.lftp"
