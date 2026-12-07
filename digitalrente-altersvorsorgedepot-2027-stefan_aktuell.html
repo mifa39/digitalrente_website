@@ -208,6 +208,9 @@ nav a[aria-current="page"]{color:#0F766E;font-weight:700}
 .avd .ct-note{margin:0;padding:12px 14px;background:var(--teal-light);border-radius:10px;font-size:15px;line-height:1.45}
 .avd .ct-note a{color:var(--teal-dark)}
 
+.avd .ct-fragen{list-style:none;margin:20px 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.avd .ct-fragen li{position:relative;padding:12px 16px 12px 46px;background:#FFFFFF;border:1px solid var(--line);border-radius:12px;font-weight:600;font-size:16px;line-height:1.35}
+.avd .ct-fragen li::before{content:"?";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:#14B8A6;color:#0A0A0A;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
 /* ===== Nachhaltigkeit (03.12.2026) ===== */
 .avd section.green{background:#0F5C55;color:#FFFFFF}
 .avd section.green .kicker{color:#14B8A6}
@@ -511,7 +514,12 @@ header.dr-site-header>div{column-gap:12px !important}
       <div class="kicker">Kontakt</div>
       <div class="section-head" style="margin-bottom:0">
         <h2>Lassen Sie sich persönlich beraten</h2>
-        <p>Ob Neuabschluss, Wechsel aus einem Riester-Vertrag oder die Frage, ob Sie förderberechtigt sind: Schreiben Sie mir. Sie erhalten innerhalb von zwei Werktagen eine Rückmeldung.</p>
+        <ul class="ct-fragen">
+          <li>Mit oder ohne Beitragsgarantie?</li>
+          <li>Lebenslange Rente oder Auszahlplan bis 85?</li>
+          <li>Welche nachhaltigen Fonds passen zu Ihnen?</li>
+        </ul>
+        <p>Die Zusammenstellung Ihres passenden Altersvorsorgedepots ist komplex. Ich helfe Ihnen gerne.</p>
       </div>
       <div class="ct-person">
         <img src="bilder/stefan-wildschuetz.png" alt="Stefan Wildschütz" width="96" height="96" loading="lazy">
