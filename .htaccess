@@ -1,0 +1,23 @@
+# digitalrente.net – Weiterleitungen und Kurzadressen
+# Stand: 07.12.2026
+# Hinweis: Diese Datei wird per GitHub-Workflow auf den STRATO-Webspace übertragen
+# und ersetzt dort eine eventuell vorhandene .htaccess im Hauptverzeichnis.
+
+RewriteEngine On
+
+# ---------------------------------------------------------------------------
+# Altersvorsorgedepot 2027 (Fassung Stefan Wildschütz)
+# Dauerhafte Adresse: https://www.digitalrente.net/altersvorsorgedepot
+# ---------------------------------------------------------------------------
+
+# 1. Kurzadresse zeigt die Seite an, die Adresszeile bleibt kurz
+RewriteRule ^altersvorsorgedepot$ /digitalrente-altersvorsorgedepot-2027-stefan_aktuell.html [L,NC]
+
+# 2. Schreibvarianten dauerhaft (301) auf die Kurzadresse
+RewriteRule ^altersvorsorgedepot/$ /altersvorsorgedepot [R=301,L,NC]
+RewriteRule ^altersvorsorgdepot/?$ /altersvorsorgedepot [R=301,L,NC]
+RewriteRule ^avdsw/?$ /altersvorsorgedepot [R=301,L,NC]
+
+# 3. Alte lange Adresse dauerhaft (301) auf die Kurzadresse
+RewriteCond %{THE_REQUEST} \s/digitalrente-altersvorsorgedepot-2027-stefan_aktuell\.html[\s?]
+RewriteRule ^ /altersvorsorgedepot [R=301,L]
