@@ -21,12 +21,3 @@ RewriteRule ^avdsw/?$ /altersvorsorgedepot [R=301,L,NC]
 # 3. Alte lange Adresse dauerhaft (301) auf die Kurzadresse
 RewriteCond %{THE_REQUEST} \s/digitalrente-altersvorsorgedepot-2027-stefan_aktuell\.html[\s?]
 RewriteRule ^ /altersvorsorgedepot [R=301,L]
-
-# ---------------------------------------------------------------------------
-# CRM-Cockpit (intern, liegt auf claude.ai)
-# Adressen: https://cockpit.digitalrente.net und https://www.digitalrente.net/cockpit
-# 302 (vorübergehend), damit die Adresse später auf eine eigene Version zeigen kann
-# ---------------------------------------------------------------------------
-RewriteCond %{HTTP_HOST} ^cockpit\.digitalrente\.net$ [NC]
-RewriteRule ^ https://claude.ai/artifact/BRpp5ePqhvggfrVbkQQnwJ [R=302,L]
-RewriteRule ^cockpit/?$ https://claude.ai/artifact/BRpp5ePqhvggfrVbkQQnwJ [R=302,L,NC]
