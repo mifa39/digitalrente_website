@@ -342,6 +342,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .glance a:hover{text-decoration:underline}
 @media (min-width:600px) and (max-width:1060px){.glance ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px}.glance li{grid-template-columns:1fr;gap:2px;border-bottom:0}}
 @media (min-width:1061px){.b-hero .blob2{display:none}}
+
+/* Farben Privat (grau) vs. bAV (türkis) */
+.eg-card.pv{background:#F4F4F5;border:2px solid #D4D4D8}
+.eg-card.pv h3 .n{background:#71717A}
+.eg-card.pv .eg-box.pay{background:#FFFFFF}
+.eg-card.pv .eg-box.gray{background:#52525B;color:#FFFFFF}
+.eg-card.hl{background:#E6F7F5;border:2px solid #14B8A6}
+.eg-card.hl h3 .n{background:#14B8A6;color:#0A0A0A}
+.eg-card.hl .eg-box.dark{background:#14B8A6;color:#0A0A0A}
+.eg-card.hl .eg-box.pay,.eg-card.hl .eg-box.outline{background:#FFFFFF}
+.cmp-row .cmp-l{color:#A1A1AA}
+.cmp-row.bav .cmp-l,.cmp-row.bav .cmp-in{color:#5EEAD4}
+.cmp-x b{color:#14B8A6}
+/* Vorteile hervorheben */
+.pov-adv{margin-top:26px;border-radius:20px;padding:20px 22px 22px;color:#FFFFFF}
+.ag .pov-adv{background:#0F766E}
+.an .pov-adv{background:#D6336C}
+.pov-adv .pov-sub{margin:0;color:#FFFFFF;opacity:.9}
+.pov-adv .ticks li{color:#FFFFFF}
+.pov-adv .ticks.plus li::before{background-color:#FFFFFF}
+.ag .pov-adv .ticks.plus li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%230F766E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
 </style>
 <link rel="stylesheet" href="schriften.css">
 <style id="dr-chrome">
@@ -430,7 +451,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <p class="g-h">Auf einen Blick</p>
 <ul>
 <li><b>bis 4&nbsp;%</b><span>der BBG steuer- und sozialabgabenfrei<em>2027: bis 354&nbsp;€ im Monat</em></span></li>
-<li><b>15&nbsp;%</b><span>Zuschuss vom Arbeitgeber, mindestens</span></li>
+<li><b>15&nbsp;%</b><span>gesetzlicher Mindestzuschuss vom Arbeitgeber</span></li>
 <li><b>2,1×</b><span>so viel Vorsorge wie privat gespart<em>Beispiel: 110,75&nbsp;€ netto → 230&nbsp;€</em></span></li>
 </ul>
 <a href="#entgeltumwandlung">Beispiel ansehen →</a>
@@ -537,7 +558,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <ul class="ticks">
 <li>Gesetzlicher Anspruch für jeden Arbeitnehmer</li>
 <li>Steuern und Sozialabgaben sparen, deshalb kostet die Vorsorge netto deutlich weniger</li>
-<li>Der Arbeitgeber gibt mindestens 15&nbsp;% Zuschuss dazu</li>
+<li>Der Arbeitgeber gibt den gesetzlichen Mindestzuschuss von 15&nbsp;% dazu</li>
 </ul>
 </article>
 </div>
@@ -573,7 +594,7 @@ header.dr-site-header>div{column-gap:12px !important}
 </div>
 </div>
 
-<div class="eg-card" data-o="6">
+<div class="eg-card pv" data-o="6">
 <h3><span class="n">2</span>Privat sparen</h3>
 <p class="eg-lead">Anna spart 110,75&nbsp;€ aus ihrem bereits versteuerten Netto, zum Beispiel in einem Banksparplan.</p>
 <div class="eg-rows">
@@ -594,7 +615,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <div class="eg-line save" data-o="15"><span>davon gespart: Lohnsteuer</span><b>−&nbsp;45,75&nbsp;€</b></div>
 <div class="eg-line sum" data-o="16"><span>= Netto sinkt nur um</span><b>110,75&nbsp;€</b></div>
 <div class="eg-box pay" data-o="17"><span>Auszahlung aufs Konto<small>Netto sinkt um 110,75&nbsp;€</small></span><b>2.222,50&nbsp;€</b></div>
-<div class="eg-line big" data-o="18"><span>+ Zuschuss Arbeitgeber 15&nbsp;%</span><b>+&nbsp;30,00&nbsp;€</b></div>
+<div class="eg-line big" data-o="18"><span>+ gesetzl. Mindestzuschuss 15&nbsp;%</span><b>+&nbsp;30,00&nbsp;€</b></div>
 <div class="eg-box dark" data-o="19"><span>Fließt in den Vertrag</span><b><span class="cnt" data-to="230">230,00</span>&nbsp;€</b></div>
 </div>
 </div>
@@ -611,7 +632,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <button type="button" class="eg-btn" id="eg-play"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nochmal abspielen</button>
 <button type="button" class="eg-btn ghost" id="eg-next">Nächster Schritt</button>
 </div>
-<figcaption id="eg-cap" class="small" style="max-width:none">Beispielrechnung 2026: Steuerklasse I, ledig, kinderlos, ohne Kirchensteuer, gesetzlich krankenversichert mit Ø-Zusatzbeitrag 2,9&nbsp;%. Arbeitgeberzuschuss 15&nbsp;% auf die Umwandlung. Der tatsächliche Aufwand hängt von Einkommen, Steuerklasse und Krankenkasse ab. Leistungen im Alter sind steuer- und ggf. kranken-/pflegeversicherungspflichtig, gesetzliche Rentenansprüche fallen durch die Umwandlung geringfügig niedriger aus. Keine Steuer- oder Rechtsberatung.</figcaption>
+<figcaption id="eg-cap" class="small" style="max-width:none">Beispielrechnung 2026: Steuerklasse I, ledig, kinderlos, ohne Kirchensteuer, gesetzlich krankenversichert mit Ø-Zusatzbeitrag 2,9&nbsp;%. Gesetzlicher Mindestzuschuss des Arbeitgebers 15&nbsp;% auf die Umwandlung. Der tatsächliche Aufwand hängt von Einkommen, Steuerklasse und Krankenkasse ab. Leistungen im Alter sind steuer- und ggf. kranken-/pflegeversicherungspflichtig, gesetzliche Rentenansprüche fallen durch die Umwandlung geringfügig niedriger aus. Keine Steuer- oder Rechtsberatung.</figcaption>
 </figure>
 
 <div class="calc-tool" id="rechner">
@@ -638,7 +659,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <li><i class="m1"></i>Ihr Nettoeinsatz<b id="lg1"></b></li>
 <li><i class="m2"></i>gesparte Lohnsteuer<b id="lg2"></b></li>
 <li><i class="m3"></i>gesparte Sozialabgaben<b id="lg3"></b></li>
-<li><i class="m4"></i>Zuschuss Arbeitgeber<b id="lg4"></b></li>
+<li><i class="m4"></i>Mindestzuschuss Arbeitgeber (15&nbsp;%)<b id="lg4"></b></li>
 </ul>
 <p class="ct-x">Aus <b>1&nbsp;€</b> netto werden <b id="ct-x">2,08&nbsp;€</b> Vorsorge.</p>
 </div>
@@ -646,7 +667,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <div class="gauge" aria-hidden="true"><span class="g-fill" id="ct-g"></span><span class="g-m g-m1"></span><span class="g-m g-m2"></span></div>
 <div class="gauge-l" aria-hidden="true"><span>0&nbsp;€</span><span id="ct-l1">338&nbsp;€</span><span id="ct-l2">676&nbsp;€</span></div>
 <p class="ct-msg" id="ct-msg" aria-live="polite"></p>
-<p class="small" style="margin:10px 0 0">Vereinfachte Rechnung: Steuerklasse I, kinderlos, ohne Kirchensteuer, Ø-Zusatzbeitrag 2,9&nbsp;%, Lohnsteuer- und Beitragssätze 2026 (für 2027 mit den neuen Höchstgrenzen). Zuschuss 15&nbsp;% auf den Teil, für den der Arbeitgeber Sozialabgaben spart. Ihr Arbeitgeber darf mehr geben.</p>
+<p class="small" style="margin:10px 0 0">Vereinfachte Rechnung: Steuerklasse I, kinderlos, ohne Kirchensteuer, Ø-Zusatzbeitrag 2,9&nbsp;%, Lohnsteuer- und Beitragssätze 2026 (für 2027 mit den neuen Höchstgrenzen). Gesetzlicher Mindestzuschuss 15&nbsp;% auf den Teil, für den der Arbeitgeber Sozialabgaben spart. Ihr Arbeitgeber darf mehr geben.</p>
 </div>
 </div></section>
 
@@ -695,17 +716,17 @@ header.dr-site-header>div{column-gap:12px !important}
 <p class="pov-sub">Das müssen Sie tun</p>
 <ul class="ticks">
 <li><strong>Entgeltumwandlung ermöglichen:</strong> Jeder rentenversicherte Mitarbeitende darf bis 4&nbsp;% der BBG umwandeln.</li>
-<li><strong>Mindestens 15&nbsp;% Zuschuss</strong> auf die Entgeltumwandlung weitergeben, soweit Sie Sozialabgaben sparen (Direktversicherung, Pensionskasse, Pensionsfonds).</li>
+<li><strong>Gesetzlicher Mindestzuschuss von 15&nbsp;%</strong> auf die Entgeltumwandlung weitergeben, soweit Sie Sozialabgaben sparen (Direktversicherung, Pensionskasse, Pensionsfonds).</li>
 <li><strong>Sauber dokumentieren:</strong> Versorgungsordnung, Entgeltumwandlungsvereinbarung, Information der Mitarbeitenden. Sie haften für die zugesagte Leistung.</li>
 </ul>
-<p class="pov-sub">Das haben Sie davon</p>
+<div class="pov-adv"><p class="pov-sub">Das haben Sie davon</p>
 <ul class="ticks plus">
 <li>Sie sparen selbst Sozialabgaben auf umgewandeltes Gehalt.</li>
 <li>Arbeitgeberbeiträge sind Betriebsausgaben und bis 4&nbsp;% der BBG frei von Sozialabgaben.</li>
 <li>Ab 2027 erhalten Sie für Beschäftigte mit bis zu 3.186&nbsp;€ brutto im Monat 30&nbsp;% Ihres zusätzlichen Beitrags als Förderung zurück (bis 360&nbsp;€ im Jahr pro Kopf).</li>
 <li>Zufriedenere Mitarbeitende, die länger bleiben.</li>
-</ul>
-<a class="btn" href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html">bAV digital verwalten</a>
+</ul></div>
+<a class="btn" href="https://digitalrente.net/">bAV digital verwalten</a>
 </article>
 <article class="pov-card an" id="arbeitnehmer">
 <div class="pov-head"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.8"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg><h3>Für Arbeitnehmer</h3></div>
@@ -715,14 +736,14 @@ header.dr-site-header>div{column-gap:12px !important}
 <li><strong>Ihr Geld gehört Ihnen:</strong> Was Sie selbst umwandeln, ist sofort unverfallbar, auch wenn Sie den Job wechseln.</li>
 <li><strong>Jobwechsel?</strong> Ihr Vertrag kann zum neuen Arbeitgeber mitgehen oder beitragsfrei weiterlaufen.</li>
 </ul>
-<p class="pov-sub">Ihre Vorteile</p>
+<div class="pov-adv"><p class="pov-sub">Ihre Vorteile</p>
 <ul class="ticks plus">
 <li>Weniger Steuern und Sozialabgaben, deshalb kostet Sie die Vorsorge nur gut die Hälfte (im Beispiel 110,75&nbsp;€ statt 200&nbsp;€).</li>
-<li>Mindestens 15&nbsp;% Zuschuss vom Arbeitgeber, also geschenktes Geld.</li>
+<li>Gesetzlicher Mindestzuschuss von 15&nbsp;% vom Arbeitgeber, also geschenktes Geld.</li>
 <li>Bequem: Der Beitrag geht automatisch über die Gehaltsabrechnung.</li>
-</ul>
+</ul></div>
 <div class="heads-up"><b>Gut zu wissen:</b> Im Alter wird die Betriebsrente versteuert und es fallen Kranken- und Pflegeversicherungsbeiträge an (mit Freibetrag). Weil im Ruhestand das Einkommen meist niedriger ist, ist auch der Steuersatz dann meist niedriger. Durch die Umwandlung fällt Ihre gesetzliche Rente etwas geringer aus.</div>
-<a class="btn" href="vorsorgekompass-rechner.html">Vorsorge berechnen</a>
+<a class="btn" href="https://digitalrente.net/vorsorgekompass-rechner.html">Vorsorge berechnen</a>
 </article>
 </div>
 </div></section>
@@ -733,7 +754,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <h2 class="h2">Häufige Fragen</h2>
 <div class="faq">
 <details><summary>Wie viel muss ich mindestens umwandeln?</summary><p>Wer den gesetzlichen Anspruch nutzt, muss im Jahr mindestens 1/160 der Bezugsgröße umwandeln. Das sind 2026 rund 297&nbsp;€ im Jahr, also knapp 25&nbsp;€ im Monat.</p></details>
-<details><summary>Welche Wege (Durchführungswege) gibt es?</summary><p>Es gibt fünf: Direktversicherung, Pensionskasse, Pensionsfonds, Unterstützungskasse und Direktzusage. Am häufigsten ist die Direktversicherung. Für sie gelten die Grenzen und der 15-%-Zuschuss auf dieser Seite.</p></details>
+<details><summary>Welche Wege (Durchführungswege) gibt es?</summary><p>Es gibt fünf: Direktversicherung, Pensionskasse, Pensionsfonds, Unterstützungskasse und Direktzusage. Am häufigsten ist die Direktversicherung. Für sie gelten die Grenzen und der gesetzliche Mindestzuschuss von 15&nbsp;%.</p></details>
 <details><summary>Was passiert in der Elternzeit oder bei langer Krankheit?</summary><p>Fließt kein Gehalt, fließt auch kein Beitrag. Der Vertrag ruht beitragsfrei. Sie können ihn auch mit eigenen Beiträgen weiterführen und später wieder normal fortsetzen.</p></details>
 <details><summary>Kann ich die Höhe später ändern?</summary><p>Ja. Den Betrag können Sie in Absprache mit Ihrem Arbeitgeber anpassen, zum Beispiel nach einer Gehaltserhöhung. Der Arbeitgeber darf verlangen, dass der Betrag im Kalenderjahr gleich bleibt.</p></details>
 <details><summary>Was ist, wenn mein Arbeitgeber mehr als 15&nbsp;% gibt?</summary><p>Umso besser. 15&nbsp;% ist nur das gesetzliche Minimum. Viele Arbeitgeber zahlen 20&nbsp;%, 30&nbsp;% oder einen festen Betrag. Bei einem automatischen Modell mit Widerspruchsrecht (Opting-out) ohne Tarifvertrag sind mindestens 20&nbsp;% Pflicht.</p></details>
@@ -746,7 +767,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <div><p class="eyebrow" style="color:#14B8A6">Für Unternehmen</p><h2>bAV einführen, ohne Papierkram</h2><p>Mit DR.bav.portal verwalten Sie Verträge, Zuschüsse und Mitarbeiterinformationen digital an einem Ort. Und mit DR.concept ist Ihre Versorgungsordnung rechtssicher.</p></div>
 <div class="cta-b"><a class="btn" href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html">Digitale bAV ansehen</a><a class="btn ghost" href="digitalrente-bav-check_aktuell.html">bAV-Check starten</a></div>
 </div>
-<p class="note" style="margin-top:40px;max-width:none"><strong>Hinweis:</strong> Diese Seite erklärt die bAV vereinfacht und ersetzt keine Steuer- oder Rechtsberatung. Maßgeblich sind die geltenden Gesetze, Tarifverträge und Regelungen im Unternehmen.<br><strong>Rechtsgrundlagen:</strong> §§ 1, 1a, 1b, 4, 20 BetrAVG · §§ 3 Nr. 63, 100 EStG · § 1 SvEV · Sozialversicherungs-Rechengrößenverordnungen 2026 und 2027. Mehr Details im Glossar: <a href="digitalrente-glossar-entgeltumwandlungsvereinbarung_aktuell.html" style="color:#0F766E">Entgeltumwandlungsvereinbarung</a>.</p>
+<p class="note" style="margin-top:40px;max-width:none"><strong>Hinweis:</strong> Diese Seite erklärt die bAV vereinfacht und ersetzt keine Steuer- oder Rechtsberatung. Maßgeblich sind die geltenden Gesetze, Tarifverträge und Regelungen im Unternehmen.<br><strong>Rechtsgrundlagen:</strong> §§ 1, 1a, 1b, 4, 20 BetrAVG · §§ 3 Nr. 63, 100 EStG · § 1 SvEV · Sozialversicherungs-Rechengrößenverordnungen 2026 und 2027. Mehr Details im Glossar: <a href="https://digitalrente.net/digitalrente-glossar-entgeltumwandlungsvereinbarung_aktuell.html" style="color:#0F766E">Entgeltumwandlungsvereinbarung</a>.</p>
 </div></section>
 </main>
 <script>
@@ -757,7 +778,7 @@ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnec
 /* Animierte Erklärgrafik */
 var eg=document.getElementById('erklaer');if(!eg)return;
 var els=[].slice.call(eg.querySelectorAll('[data-o]'));
-var steps=[{to:5,t:'Der Gehaltstopf: Vom Brutto gehen Lohnsteuer und Sozialabgaben ab.'},{to:11,t:'Privat sparen: Die Sparrate geht aus dem bereits versteuerten Netto ab.'},{to:19,t:'bAV: 200 € vom Brutto. Steuern und Abgaben sinken, der Arbeitgeber legt 15 % drauf.'},{to:20,t:'Ergebnis: gleicher Nettoeinsatz, aber gut doppelt so viel Vorsorge.'}];
+var steps=[{to:5,t:'Der Gehaltstopf: Vom Brutto gehen Lohnsteuer und Sozialabgaben ab.'},{to:11,t:'Privat sparen: Die Sparrate geht aus dem bereits versteuerten Netto ab.'},{to:19,t:'bAV: 200 € vom Brutto. Steuern und Abgaben sinken, der Arbeitgeber legt den gesetzlichen Mindestzuschuss von 15 % drauf.'},{to:20,t:'Ergebnis: gleicher Nettoeinsatz, aber gut doppelt so viel Vorsorge.'}];
 var timers=[],cur=-1,shown=-1,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var num=document.getElementById('eg-num'),txt=document.getElementById('eg-txt'),nx=document.getElementById('eg-next');
 function stepOf(o){for(var i=0;i<steps.length;i++)if(o<=steps[i].to)return i;return 3}
