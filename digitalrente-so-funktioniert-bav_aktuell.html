@@ -253,6 +253,81 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (max-width:900px){.ct-res{grid-template-columns:1fr 1fr !important}}
 .ct-res .netb{background:#FFFFFF;color:#0A0A0A}.ct-res .netb span{color:#B3204F;font-weight:700}
 .ct-save{margin:14px 0 0;font-size:16px;line-height:1.55;color:#D4D4D8}.ct-save b{color:#FFFFFF}
+
+/* Überarbeitung 2: Karten 2/3, Ergebnis, Nettobelastung */
+.ref{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0A0A0A;color:#FFFFFF;font-style:normal;font-size:12px;font-weight:800;vertical-align:1px;margin-left:2px}
+.eg-line.minus,.eg-line.minus b{color:#B3204F;font-weight:700}
+.eg-line.sum{border-top:2px solid #0F766E;padding-top:10px;font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;color:#0F766E;font-size:16px}
+.eg-box small{display:block;font-size:13px;color:#71717A;margin-top:3px;font-weight:400}
+.eg-box.pay{background:#FFFFFF;border:2px solid #A1A1AA;border-style:dashed}
+.eg-box.pay b{font-size:20px}
+.eg-box.gray{background:#F4F4F5}
+.eg-ban{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px 32px;align-items:center}
+.cmp{display:flex;flex-direction:column;gap:12px}
+.cmp-h{margin:0 0 2px;display:grid;grid-template-columns:70px 110px 1fr;gap:14px;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A1A1AA}
+.cmp-h span:first-child{color:#5EEAD4}
+.cmp-row{display:grid;grid-template-columns:70px 110px 1fr;gap:14px;align-items:center}
+.cmp-l{font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;font-size:18px}
+.cmp-in{font-family:Manrope,Arial,Verdana,sans-serif;font-weight:700;font-size:17px;color:#D4D4D8;white-space:nowrap}
+.cmp-bar{display:block;height:44px;background:#18181B;border-radius:10px;overflow:hidden}
+.cmp-bar>span{display:flex;align-items:center;height:100%;width:var(--w);background:#52525B;border-radius:10px;padding:0 14px;box-sizing:border-box;transition:width 1s cubic-bezier(.2,.7,.2,1) .2s}
+.cmp-row.bav .cmp-bar>span{background:#14B8A6;color:#0A0A0A}
+.cmp-bar b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:19px;font-weight:800;white-space:nowrap}
+.eg.anim .eg-ban:not(.on) .cmp-bar>span{width:0}
+.cmp-x{display:flex;flex-direction:column;gap:6px;border-left:1px solid #3F3F46;padding-left:28px}
+.cmp-x b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:56px;line-height:1;font-weight:800;color:#5EEAD4;letter-spacing:-.03em}
+.cmp-x span{font-size:15px;line-height:1.45;color:#D4D4D8}
+@media (max-width:760px){.eg-ban{grid-template-columns:1fr}.cmp-x{border-left:0;padding-left:0;border-top:1px solid #3F3F46;padding-top:16px;flex-direction:row;align-items:center;gap:14px}.cmp-x b{font-size:44px}
+.cmp-h,.cmp-row{grid-template-columns:52px 84px 1fr;gap:10px}.cmp-l{font-size:16px}.cmp-in{font-size:15px}.cmp-bar b{font-size:16px}.cmp-bar>span{padding:0 10px}}
+.ct-out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;margin-top:22px}
+@media (max-width:860px){.ct-out{grid-template-columns:1fr}}
+.ct-nb{background:#FFFFFF;color:#0A0A0A;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column}
+.ct-nb .k,.ct-mix .k{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B3204F;margin:0}
+.ct-nb>b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.ct-nb .u{font-size:15px;color:#52525B}
+.ct-cmp{margin-top:16px}
+.c-full{display:block;height:14px;border-radius:999px;background:repeating-linear-gradient(135deg,#D5F3EF 0 6px,#E6F7F5 6px 12px);overflow:hidden}
+.c-net{display:block;height:100%;background:#0A0A0A;border-radius:999px;transition:width .2s}
+.c-lbl{display:flex;justify-content:space-between;margin-top:6px;font-size:13.5px;color:#52525B}
+.c-lbl span:last-child{font-weight:800;color:#0F766E}
+.ct-nb p{margin:12px 0 0;font-size:15.5px;line-height:1.5;color:#3F3F46}.ct-nb p b{color:#0F766E}
+.ct-mix{background:#18181B;border-radius:20px;padding:22px 24px}
+.ct-mix .k{color:#A1A1AA}.ct-mix .k b{color:#FFFFFF;font-family:Manrope,Arial,Verdana,sans-serif;font-size:18px;letter-spacing:0;text-transform:none;margin-left:4px}
+.mix-bar{display:flex;gap:3px;height:48px;margin-top:16px}
+.mix-bar span{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;border-radius:8px;font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;font-size:15px;white-space:nowrap;transition:flex-grow .2s;flex-basis:0}
+.m1{background:#FFFFFF;color:#0A0A0A}.m2{background:#14B8A6;color:#0A0A0A}.m3{background:#5EEAD4;color:#0A0A0A}.m4{background:#D6336C;color:#FFFFFF}
+.mix-lg{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+@media (max-width:480px){.mix-lg{grid-template-columns:1fr}}
+.mix-lg li{display:flex;align-items:center;gap:8px;font-size:15px;color:#D4D4D8}
+.mix-lg li i{width:12px;height:12px;border-radius:3px;flex:none}
+.mix-lg li b{margin-left:auto;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.ct-x{margin:16px 0 0;padding-top:14px;border-top:1px solid #3F3F46;font-size:16px;color:#D4D4D8}.ct-x b{color:#5EEAD4;font-size:18px}
+.cmp-h .mo{display:none}
+.cmp-bar>span{min-width:max-content}
+.eg.anim .eg-ban:not(.on) .cmp-bar>span{min-width:0}
+@media (max-width:760px){.cmp-h .mo{display:inline}.cmp-h .dl{display:none}.cmp-h,.cmp-row{grid-template-columns:52px 78px 1fr}.cmp-h{font-size:10.5px;letter-spacing:.06em}}
+@media (max-width:480px){.mix-bar span{font-size:12.5px}}
+
+/* Phasengrafik mit Wertsteigerung */
+.phase .t-lab{font:800 15px Manrope,Arial,sans-serif}
+.phase .t-mono{font:700 13px 'JetBrains Mono',monospace;letter-spacing:1.5px}
+.phase .t-sm{font:500 15px Raleway,Arial,sans-serif}
+.phase .t-pill{font:700 14px Manrope,Arial,sans-serif}
+.ph-types{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media (max-width:700px){.ph-types{grid-template-columns:1fr}}
+.ph-types div{border-radius:16px;padding:14px 18px;background:#F5FBFA;border-left:5px solid #0A0A0A}
+.ph-types div+div{border-left-color:#14B8A6}
+.ph-types b{display:block;font-family:Manrope,Arial,Verdana,sans-serif;font-size:17px}
+.ph-types span{display:block;font-size:15px;line-height:1.5;color:#3F3F46;margin-top:4px}
+.ph-anim .ph-l{transition:stroke-dashoffset 2.2s cubic-bezier(.4,.1,.2,1)}
+.ph-anim .ph-r{transition-delay:2.1s;transition-duration:1.4s}
+.ph-anim .ph-pay,.ph-anim .ph-band,.ph-anim .ph-lab,.ph-anim .ph-rent{opacity:0;transition:opacity .8s ease}
+.ph-anim.go .ph-l{stroke-dashoffset:0 !important}
+.ph-anim.go .ph-pay{opacity:1}
+.ph-anim.go .ph-band{opacity:1;transition-delay:1.2s}
+.ph-anim.go .ph-lab{opacity:1;transition-delay:2s}
+.ph-anim.go .ph-rent{opacity:1;transition-delay:2.4s}
+@media (max-width:600px){.phase{padding:14px}.phase .t-lab{font-size:20px}.phase .t-mono{font-size:17px}.phase .t-sm{font-size:19px}}
 </style>
 <link rel="stylesheet" href="schriften.css">
 <style id="dr-chrome">
@@ -368,21 +443,49 @@ header.dr-site-header>div{column-gap:12px !important}
 </li>
 </ol>
 
-<figure class="phase">
-<svg viewBox="0 0 880 210" role="img" aria-labelledby="phase-t">
-<title id="phase-t">Grafik: In der Ansparphase wächst das Vorsorgeguthaben Jahr für Jahr, in der Rentenphase wird es als monatliche Rente ausgezahlt.</title>
-<line x1="20" y1="170" x2="860" y2="170" stroke="#E4E4E7" stroke-width="2"/>
-<g fill="#14B8A6">
-<rect x="40" y="150" width="34" height="20" rx="5"/><rect x="88" y="142" width="34" height="28" rx="5"/><rect x="136" y="132" width="34" height="38" rx="5"/><rect x="184" y="121" width="34" height="49" rx="5"/><rect x="232" y="108" width="34" height="62" rx="5"/><rect x="280" y="94" width="34" height="76" rx="5"/><rect x="328" y="79" width="34" height="91" rx="5"/><rect x="376" y="62" width="34" height="108" rx="5"/><rect x="424" y="44" width="34" height="126" rx="5"/><rect x="472" y="24" width="34" height="146" rx="5"/>
+<figure class="phase" id="phase">
+<svg viewBox="0 0 900 360" role="img" aria-labelledby="phase-t">
+<title id="phase-t">Grafik: In der Ansparphase wachsen die eingezahlten Beiträge durch Wertsteigerung. Fondsgebundene oder ETF-Verträge wachsen mit höherer Chance, schwanken aber stärker als klassische Verträge. In der Rentenphase wird das Guthaben als monatliche Rente ausgezahlt.</title>
+<defs>
+<linearGradient id="gPay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F766E" stop-opacity=".55"/><stop offset="1" stop-color="#0F766E" stop-opacity=".15"/></linearGradient>
+<linearGradient id="gRent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FCE7EF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+</defs>
+<rect x="640" y="30" width="250" height="270" fill="url(#gRent)" rx="0"/>
+<g stroke="#F4F4F5" stroke-width="1.5"><line x1="70" y1="235" x2="880" y2="235"/><line x1="70" y1="170" x2="880" y2="170"/><line x1="70" y1="105" x2="880" y2="105"/><line x1="70" y1="40" x2="880" y2="40"/></g>
+<path class="ph-band" d="M70.0 300.0 L84.2 298.4 L98.5 296.8 L112.8 295.0 L127.0 293.1 L141.2 291.0 L155.5 288.9 L169.8 286.6 L184.0 284.2 L198.2 281.6 L212.5 278.8 L226.8 275.9 L241.0 272.8 L255.2 269.5 L269.5 266.0 L283.8 262.3 L298.0 258.4 L312.2 254.2 L326.5 249.8 L340.8 245.1 L355.0 240.2 L369.2 235.4 L383.5 230.3 L397.8 225.0 L412.0 219.5 L426.2 213.7 L440.5 207.5 L454.8 201.1 L469.0 194.3 L483.2 187.2 L497.5 179.8 L511.8 172.0 L526.0 163.8 L540.2 155.1 L554.5 146.1 L568.8 136.6 L583.0 126.6 L597.2 116.1 L611.5 105.1 L625.8 93.6 L640.0 81.4 L640.0 141.7 L625.8 150.5 L611.5 158.9 L597.2 166.9 L583.0 174.4 L568.8 181.7 L554.5 188.6 L540.2 195.1 L526.0 201.4 L511.8 207.3 L497.5 213.0 L483.2 218.4 L469.0 223.5 L454.8 228.4 L440.5 233.0 L426.2 237.5 L412.0 241.7 L397.8 245.7 L383.5 249.6 L369.2 253.2 L355.0 256.7 L340.8 259.6 L326.5 262.4 L312.2 265.2 L298.0 267.8 L283.8 270.4 L269.5 272.9 L255.2 275.2 L241.0 277.6 L226.8 279.8 L212.5 282.0 L198.2 284.0 L184.0 286.1 L169.8 288.0 L155.5 289.9 L141.2 291.7 L127.0 293.5 L112.8 295.2 L98.5 296.9 L84.2 298.5 L70.0 300.0 Z" fill="#14B8A6" fill-opacity=".13"/>
+<path class="ph-pay" d="M70.0 300.0 L84.2 298.4 L98.5 296.9 L112.8 295.3 L127.0 293.8 L141.2 292.2 L155.5 290.6 L169.8 289.1 L184.0 287.5 L198.2 286.0 L212.5 284.4 L226.8 282.8 L241.0 281.3 L255.2 279.7 L269.5 278.2 L283.8 276.6 L298.0 275.0 L312.2 273.5 L326.5 271.9 L340.8 270.4 L355.0 268.8 L369.2 267.2 L383.5 265.7 L397.8 264.1 L412.0 262.6 L426.2 261.0 L440.5 259.4 L454.8 257.9 L469.0 256.3 L483.2 254.8 L497.5 253.2 L511.8 251.7 L526.0 250.1 L540.2 248.5 L554.5 247.0 L568.8 245.4 L583.0 243.9 L597.2 242.3 L611.5 240.7 L625.8 239.2 L640.0 237.6 L640.0 300 L70.0 300 Z" fill="url(#gPay)"/>
+<path class="ph-l ph-kl" d="M70.0 300.0 C77.1 300.0 77.1 298.4 84.2 298.4 C91.4 298.4 91.4 296.8 98.5 296.8 C105.6 296.8 105.6 295.2 112.8 295.2 C119.9 295.2 119.9 293.6 127.0 293.6 C134.1 293.6 134.1 291.9 141.2 291.9 C148.4 291.9 148.4 290.2 155.5 290.2 C162.6 290.2 162.6 288.4 169.8 288.4 C176.9 288.4 176.9 286.6 184.0 286.6 C191.1 286.6 191.1 284.8 198.2 284.8 C205.4 284.8 205.4 282.9 212.5 282.9 C219.6 282.9 219.6 281.0 226.8 281.0 C233.9 281.0 233.9 279.1 241.0 279.1 C248.1 279.1 248.1 277.1 255.2 277.1 C262.4 277.1 262.4 275.1 269.5 275.1 C276.6 275.1 276.6 273.0 283.8 273.0 C290.9 273.0 290.9 270.9 298.0 270.9 C305.1 270.9 305.1 268.8 312.2 268.8 C319.4 268.8 319.4 266.6 326.5 266.6 C333.6 266.6 333.6 264.4 340.8 264.4 C347.9 264.4 347.9 262.1 355.0 262.1 C362.1 262.1 362.1 259.8 369.2 259.8 C376.4 259.8 376.4 257.4 383.5 257.4 C390.6 257.4 390.6 255.0 397.8 255.0 C404.9 255.0 404.9 252.6 412.0 252.6 C419.1 252.6 419.1 250.0 426.2 250.0 C433.4 250.0 433.4 247.5 440.5 247.5 C447.6 247.5 447.6 244.9 454.8 244.9 C461.9 244.9 461.9 242.2 469.0 242.2 C476.1 242.2 476.1 239.5 483.2 239.5 C490.4 239.5 490.4 236.7 497.5 236.7 C504.6 236.7 504.6 233.9 511.8 233.9 C518.9 233.9 518.9 231.0 526.0 231.0 C533.1 231.0 533.1 228.1 540.2 228.1 C547.4 228.1 547.4 225.1 554.5 225.1 C561.6 225.1 561.6 222.0 568.8 222.0 C575.9 222.0 575.9 218.9 583.0 218.9 C590.1 218.9 590.1 215.7 597.2 215.7 C604.4 215.7 604.4 212.5 611.5 212.5 C618.6 212.5 618.6 209.2 625.8 209.2 C632.9 209.2 632.9 205.8 640.0 205.8" fill="none" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round"/>
+<path class="ph-l ph-fo" d="M70.0 300.0 L84.2 298.3 L98.5 296.5 L112.8 295.2 L127.0 293.7 L141.2 291.5 L155.5 289.1 L169.8 287.6 L184.0 286.5 L198.2 284.0 L212.5 279.6 L226.8 275.5 L241.0 273.8 L255.2 272.8 L269.5 269.7 L283.8 264.6 L298.0 261.4 L312.2 261.6 L326.5 261.3 L340.8 255.9 L355.0 247.1 L369.2 241.1 L383.5 239.8 L397.8 237.0 L412.0 228.2 L426.2 217.9 L440.5 214.9 L454.8 218.4 L469.0 218.0 L483.2 207.4 L497.5 194.4 L511.8 189.6 L526.0 189.7 L540.2 181.0 L554.5 160.3 L568.8 142.3 L583.0 140.3 L597.2 145.9 L611.5 140.2 L625.8 120.7 L640.0 111.6" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="ph-l ph-r" d="M640.0 205.8 C646.0 205.8 646.0 209.9 652.0 209.9 C658.0 209.9 658.0 214.0 664.0 214.0 C670.0 214.0 670.0 218.2 676.0 218.2 C682.0 218.2 682.0 222.5 688.0 222.5 C694.0 222.5 694.0 226.8 700.0 226.8 C706.0 226.8 706.0 231.2 712.0 231.2 C718.0 231.2 718.0 235.6 724.0 235.6 C730.0 235.6 730.0 240.1 736.0 240.1 C742.0 240.1 742.0 244.7 748.0 244.7 C754.0 244.7 754.0 249.4 760.0 249.4 C766.0 249.4 766.0 254.1 772.0 254.1 C778.0 254.1 778.0 258.9 784.0 258.9 C790.0 258.9 790.0 263.8 796.0 263.8 C802.0 263.8 802.0 268.7 808.0 268.7 C814.0 268.7 814.0 273.8 820.0 273.8 C826.0 273.8 826.0 278.9 832.0 278.9 C838.0 278.9 838.0 284.0 844.0 284.0 C850.0 284.0 850.0 289.3 856.0 289.3 C862.0 289.3 862.0 294.6 868.0 294.6 C874.0 294.6 874.0 300.0 880.0 300.0" fill="none" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 0"/>
+<path class="ph-l ph-r" d="M640.0 111.6 C646.0 111.6 646.0 118.6 652.0 118.6 C658.0 118.6 658.0 125.8 664.0 125.8 C670.0 125.8 670.0 133.3 676.0 133.3 C682.0 133.3 682.0 140.9 688.0 140.9 C694.0 140.9 694.0 148.8 700.0 148.8 C706.0 148.8 706.0 156.9 712.0 156.9 C718.0 156.9 718.0 165.3 724.0 165.3 C730.0 165.3 730.0 173.9 736.0 173.9 C742.0 173.9 742.0 182.8 748.0 182.8 C754.0 182.8 754.0 192.0 760.0 192.0 C766.0 192.0 766.0 201.4 772.0 201.4 C778.0 201.4 778.0 211.1 784.0 211.1 C790.0 211.1 790.0 221.1 796.0 221.1 C802.0 221.1 802.0 231.4 808.0 231.4 C814.0 231.4 814.0 242.0 820.0 242.0 C826.0 242.0 826.0 252.9 832.0 252.9 C838.0 252.9 838.0 264.2 844.0 264.2 C850.0 264.2 850.0 275.8 856.0 275.8 C862.0 275.8 862.0 287.7 868.0 287.7 C874.0 287.7 874.0 300.0 880.0 300.0" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="70" y1="300" x2="880" y2="300" stroke="#A1A1AA" stroke-width="2"/>
+<line x1="640" y1="22" x2="640" y2="306" stroke="#D6336C" stroke-width="2.5" stroke-dasharray="6 6"/>
+<g class="ph-lab">
+<circle cx="640.0" cy="111.6" r="7" fill="#14B8A6" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="640.0" cy="205.8" r="7" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="640.0" cy="237.6" r="6" fill="#0F766E" stroke="#FFFFFF" stroke-width="3"/>
+<text x="626.0" y="97.6" text-anchor="end" class="t-lab" fill="#0F766E">Fonds / ETF</text>
+<text x="626.0" y="193.8" text-anchor="end" class="t-lab" fill="#0A0A0A">Klassisch</text>
+<text x="626.0" y="267.6" text-anchor="end" class="t-lab" fill="#FFFFFF">Eingezahlt</text>
 </g>
-<g fill="#0F766E"><rect x="40" y="160" width="34" height="10" rx="0"/><rect x="88" y="152" width="34" height="18"/><rect x="136" y="146" width="34" height="24"/><rect x="184" y="140" width="34" height="30"/><rect x="232" y="134" width="34" height="36"/><rect x="280" y="128" width="34" height="42"/><rect x="328" y="122" width="34" height="48"/><rect x="376" y="116" width="34" height="54"/><rect x="424" y="110" width="34" height="60"/><rect x="472" y="104" width="34" height="66"/></g>
-<line x1="540" y1="14" x2="540" y2="178" stroke="#D6336C" stroke-width="3" stroke-dasharray="6 6"/>
-<circle cx="540" cy="14" r="8" fill="none" stroke="#D6336C" stroke-width="4"/>
-<g fill="#D5F3EF" stroke="#14B8A6" stroke-width="2"><rect x="570" y="120" width="34" height="50" rx="5"/><rect x="618" y="120" width="34" height="50" rx="5"/><rect x="666" y="120" width="34" height="50" rx="5"/><rect x="714" y="120" width="34" height="50" rx="5"/><rect x="762" y="120" width="34" height="50" rx="5"/><rect x="810" y="120" width="34" height="50" rx="5"/></g>
-<text x="40" y="198" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#0F766E" letter-spacing="1.5">ANSPARPHASE · BERUFSLEBEN</text>
-<text x="570" y="198" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#D6336C" letter-spacing="1.5">RENTENPHASE</text>
+<g class="ph-rent">
+<text x="868" y="62" text-anchor="end" class="t-mono" fill="#D6336C">RENTENPHASE</text>
+<text x="868" y="88" text-anchor="end" class="t-sm" fill="#3F3F46">Das Guthaben wird</text>
+<text x="868" y="108" text-anchor="end" class="t-sm" fill="#3F3F46">Monat für Monat als</text>
+<text x="868" y="128" text-anchor="end" class="t-sm" fill="#3F3F46">Rente ausgezahlt.</text>
+<text x="868" y="150" text-anchor="end" class="t-sm" fill="#D6336C" font-weight="700">Auf Wunsch lebenslang.</text>
+</g>
+<circle cx="640" cy="22" r="7" fill="#FFFFFF" stroke="#D6336C" stroke-width="3.5"/>
+<text x="70" y="330" class="t-mono" fill="#0F766E">ANSPARPHASE · BERUFSLEBEN</text>
+<text x="640" y="330" text-anchor="middle" class="t-mono" fill="#D6336C">RENTENBEGINN</text>
+<text x="880" y="330" text-anchor="end" class="t-mono" fill="#71717A">ALTER</text>
 </svg>
-<figcaption><span class="lg"><i style="background:#0F766E"></i>eingezahlte Beiträge</span><span class="lg"><i style="background:#14B8A6"></i>Erträge (Zinsen, Überschüsse)</span><span class="lg"><i style="background:#D5F3EF;border:2px solid #14B8A6"></i>monatliche Betriebsrente</span></figcaption>
+<figcaption><span class="lg"><i style="background:#0F766E;opacity:.6"></i>eingezahlte Beiträge</span><span class="lg"><i style="background:#0A0A0A"></i>klassisch: ruhiges, garantiertes Wachstum</span><span class="lg"><i style="background:#14B8A6"></i>fondsgebunden / ETF: mehr Chance, schwankt</span><span class="lg"><i style="background:#14B8A6;opacity:.25"></i>mögliche Schwankungsbreite</span></figcaption>
+<div class="ph-types">
+<div><b>Klassisch</b><span>Der Versicherer garantiert einen Teil der Leistung und legt das Geld sicherheitsorientiert an. Wachstum ruhig, aber geringer.</span></div>
+<div><b>Fondsgebunden / ETF</b><span>Die Beiträge fließen in Fonds oder ETFs. Über viele Jahre meist deutlich mehr Wertsteigerung, dafür Schwankungen. Oft mit Garantie-Anteil kombinierbar.</span></div>
+</div>
+<p class="small" style="margin-top:12px;max-width:none">Illustration, keine Prognose: 230&nbsp;€ Monatsbeitrag über 40 Jahre, angenommen 2&nbsp;% (klassisch) bzw. 5&nbsp;% (Fonds/ETF) pro Jahr nach Kosten. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
 </figure>
 </div></section>
 
@@ -455,13 +558,13 @@ header.dr-site-header>div{column-gap:12px !important}
 
 <div class="eg-card" data-o="6">
 <h3><span class="n">2</span>Privat sparen</h3>
-<p class="eg-lead">Anna spart 110,75&nbsp;€ aus dem bereits versteuerten Netto, zum Beispiel in einem Banksparplan.</p>
+<p class="eg-lead">Anna spart 110,75&nbsp;€ aus ihrem bereits versteuerten Netto, zum Beispiel in einem Banksparplan.</p>
 <div class="eg-rows">
-<div class="eg-box" data-o="7"><span>Sparrate aus dem Netto</span><b>110,75&nbsp;€</b></div>
-<p class="eg-hint" data-o="8">keine Ersparnis bei Steuern oder Abgaben</p>
-<div class="eg-box warm" data-o="9"><span>Weniger auf dem Konto</span><b>110,75&nbsp;€</b></div>
-<div class="eg-box" data-o="10"><span>Fließt in den Vertrag</span><b>110,75&nbsp;€</b></div>
-<div class="eg-line" data-o="11"><span>Auszahlung aufs Konto</span><b>2.222,50&nbsp;€</b></div>
+<div class="eg-line big" data-o="7"><span>Netto aus <i class="ref">1</i></span><b>2.333,25&nbsp;€</b></div>
+<div class="eg-line minus" data-o="8"><span>− Sparrate aus dem Netto</span><b>−&nbsp;110,75&nbsp;€</b></div>
+<p class="eg-hint" data-o="9">keine Ersparnis bei Steuern oder Abgaben</p>
+<div class="eg-box pay" data-o="10"><span>Auszahlung aufs Konto<small>Netto sinkt um 110,75&nbsp;€</small></span><b>2.222,50&nbsp;€</b></div>
+<div class="eg-box gray" data-o="11"><span>Fließt in den Vertrag</span><b>110,75&nbsp;€</b></div>
 </div>
 </div>
 
@@ -470,18 +573,22 @@ header.dr-site-header>div{column-gap:12px !important}
 <p class="eg-lead">200&nbsp;€ werden direkt vom Brutto umgewandelt, bevor Steuern und Abgaben berechnet werden.</p>
 <div class="eg-rows">
 <div class="eg-line big" data-o="13"><span>Umwandlung vom Brutto</span><b>200,00&nbsp;€</b></div>
-<div class="eg-line save" data-o="14"><span>keine Sozialabgaben (KV, RV, AV, PV)</span><b>−&nbsp;43,50&nbsp;€</b></div>
-<div class="eg-line save" data-o="15"><span>keine Lohnsteuer</span><b>−&nbsp;45,75&nbsp;€</b></div>
-<div class="eg-box outline" data-o="16"><span>Weniger auf dem Konto</span><b>110,75&nbsp;€</b></div>
-<div class="eg-line big" data-o="17"><span>+ Arbeitgeberzuschuss 15&nbsp;%</span><b>+&nbsp;30,00&nbsp;€</b></div>
-<div class="eg-box dark" data-o="18"><span>Fließt in den Vertrag</span><b><span class="cnt" data-to="230">230,00</span>&nbsp;€</b></div>
-<div class="eg-line" data-o="19"><span>Auszahlung aufs Konto</span><b>2.222,50&nbsp;€</b></div>
+<div class="eg-line save" data-o="14"><span>davon gespart: Sozialabgaben</span><b>−&nbsp;43,50&nbsp;€</b></div>
+<div class="eg-line save" data-o="15"><span>davon gespart: Lohnsteuer</span><b>−&nbsp;45,75&nbsp;€</b></div>
+<div class="eg-line sum" data-o="16"><span>= Netto sinkt nur um</span><b>110,75&nbsp;€</b></div>
+<div class="eg-box pay" data-o="17"><span>Auszahlung aufs Konto<small>Netto sinkt um 110,75&nbsp;€</small></span><b>2.222,50&nbsp;€</b></div>
+<div class="eg-line big" data-o="18"><span>+ Zuschuss Arbeitgeber 15&nbsp;%</span><b>+&nbsp;30,00&nbsp;€</b></div>
+<div class="eg-box dark" data-o="19"><span>Fließt in den Vertrag</span><b><span class="cnt" data-to="230">230,00</span>&nbsp;€</b></div>
 </div>
 </div>
 </div>
 <div class="eg-ban" data-o="20">
-<p class="eg-ban-l">Privat: 110,75&nbsp;€ Nettoeinsatz = 110,75&nbsp;€ Vorsorge.<br><span>bAV: 110,75&nbsp;€ Nettoeinsatz = 230,00&nbsp;€ Vorsorge.</span></p>
-<p class="eg-ban-r">Gleiche Auszahlung aufs Konto, aber <strong>2,1-mal so viel</strong> für die Altersvorsorge.</p>
+<div class="cmp">
+<p class="cmp-h"><span>Ergebnis</span><span><span class="dl">Nettoeinsatz</span><span class="mo">Einsatz</span></span><span><span class="dl">Das landet im Vertrag</span><span class="mo">Im Vertrag</span></span></p>
+<div class="cmp-row"><span class="cmp-l">Privat</span><span class="cmp-in">110,75&nbsp;€</span><span class="cmp-bar"><span style="--w:48.15%"><b>110,75&nbsp;€</b></span></span></div>
+<div class="cmp-row bav"><span class="cmp-l">bAV</span><span class="cmp-in">110,75&nbsp;€</span><span class="cmp-bar"><span style="--w:100%"><b>230,00&nbsp;€</b></span></span></div>
+</div>
+<div class="cmp-x"><b>2,1×</b><span>so viel Vorsorge, bei gleichem Nettoeinsatz und gleicher Auszahlung aufs Konto</span></div>
 </div>
 <div class="eg-ctrl">
 <button type="button" class="eg-btn" id="eg-play"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nochmal abspielen</button>
@@ -499,13 +606,26 @@ header.dr-site-header>div{column-gap:12px !important}
 <div><label for="ct-in" class="ct-lbl">Ich wandle monatlich um: <output id="ct-out">200&nbsp;€</output></label>
 <input id="ct-in" type="range" min="25" max="700" step="5" value="200"></div>
 </div>
-<div class="ct-res">
-<div><span>Ihr Beitrag (Brutto)</span><b id="ct-a">200&nbsp;€</b></div>
-<div><span>+ Zuschuss Arbeitgeber</span><b id="ct-z">30&nbsp;€</b></div>
-<div class="sum"><span>= in Ihren Vertrag</span><b id="ct-s">230&nbsp;€</b></div>
-<div class="netb"><span>Ihre Nettobelastung</span><b id="ct-n">111&nbsp;€</b></div>
+<div class="ct-out">
+<div class="ct-nb">
+<span class="k">Ihre Nettobelastung</span>
+<b id="ct-n">111&nbsp;€</b>
+<span class="u">pro Monat weniger auf dem Konto</span>
+<div class="ct-cmp" aria-hidden="true"><span class="c-full"><span class="c-net" id="ct-nw"></span></span><span class="c-lbl"><span id="ct-nl">statt 200 €</span><span id="ct-pc">−45 %</span></span></div>
+<p id="ct-nbt"></p>
 </div>
-<p class="ct-save" id="ct-save"></p>
+<div class="ct-mix">
+<p class="k">So entsteht Ihr Vertragsbeitrag von <b id="ct-s">230&nbsp;€</b></p>
+<div class="mix-bar" aria-hidden="true"><span class="m1" id="mx1"></span><span class="m2" id="mx2"></span><span class="m3" id="mx3"></span><span class="m4" id="mx4"></span></div>
+<ul class="mix-lg">
+<li><i class="m1"></i>Ihr Nettoeinsatz<b id="lg1"></b></li>
+<li><i class="m2"></i>gesparte Lohnsteuer<b id="lg2"></b></li>
+<li><i class="m3"></i>gesparte Sozialabgaben<b id="lg3"></b></li>
+<li><i class="m4"></i>Zuschuss Arbeitgeber<b id="lg4"></b></li>
+</ul>
+<p class="ct-x">Aus <b>1&nbsp;€</b> netto werden <b id="ct-x">2,08&nbsp;€</b> Vorsorge.</p>
+</div>
+</div>
 <div class="gauge" aria-hidden="true"><span class="g-fill" id="ct-g"></span><span class="g-m g-m1"></span><span class="g-m g-m2"></span></div>
 <div class="gauge-l" aria-hidden="true"><span>0&nbsp;€</span><span id="ct-l1">338&nbsp;€</span><span id="ct-l2">676&nbsp;€</span></div>
 <p class="ct-msg" id="ct-msg" aria-live="polite"></p>
@@ -613,6 +733,9 @@ header.dr-site-header>div{column-gap:12px !important}
 </div></section>
 </main>
 <script>
+(function(){var ph=document.getElementById('phase');if(!ph||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ph.classList.add('ph-anim');ph.querySelectorAll('.ph-l').forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();ph.classList.add('go')}},{rootMargin:'0px 0px -25% 0px'});io.observe(ph)})();
 (function(){
 /* Animierte Erklärgrafik */
 var eg=document.getElementById('erklaer');if(!eg)return;
@@ -651,8 +774,11 @@ var f=function(n){return Math.round(n).toLocaleString('de-DE')+' €'};
 function up(){var b=+B.value,a=+i.value,l=L[y],z=Math.round(0.15*Math.min(a,l.m1)),s=a+z,max=Math.round(l.m2*1.15);
 var o=net(b,b,l.bbg),w=net(b-a+Math.max(0,s-l.m2),b-a+Math.max(0,s-l.m1),l.bbg);
 var pay0=b-o.st-o.sv,pay1=(b-a)-w.st-w.sv,nb=pay0-pay1,stE=o.st-w.st,svE=o.sv-w.sv;
-$('ct-bo').textContent=f(b);$('ct-out').textContent=f(a);$('ct-a').textContent=f(a);$('ct-z').textContent=f(z);$('ct-s').textContent=f(s);$('ct-n').textContent=f(nb);
-$('ct-save').innerHTML='Sie sparen <b>'+f(stE)+'</b> Lohnsteuer und <b>'+f(svE)+'</b> Sozialabgaben. Aus jedem Euro, den Sie netto weniger haben, werden <b>'+(s/nb).toFixed(2).replace('.',',')+' €</b> Vorsorge.';
+$('ct-bo').textContent=f(b);$('ct-out').textContent=f(a);$('ct-s').textContent=f(s);$('ct-n').textContent=f(nb);
+var pc=Math.round((1-nb/a)*100);$('ct-nw').style.width=Math.max(0,Math.min(100,nb/a*100))+'%';$('ct-nl').textContent='statt '+f(a)+' Umwandlung';$('ct-pc').textContent='−'+pc+' %';
+$('ct-nbt').innerHTML='Sie sparen <b>'+f(Math.round(stE)+Math.round(svE))+'</b> an Steuern und Abgaben.';
+var parts=[nb,stE,svE,z];parts.forEach(function(v,k){var e=$('mx'+(k+1));e.style.flexGrow=Math.max(0,v);e.textContent=(v/s>.12)?f(v):'';$('lg'+(k+1)).textContent=f(v)});
+$('ct-x').textContent=(s/nb).toFixed(2).replace('.',',')+' €';
 var G=$('ct-g');G.style.width=Math.min(100,s/max*100)+'%';
 document.querySelector('.g-m1').style.left=(l.m1/max*100)+'%';document.querySelector('.g-m2').style.left=(l.m2/max*100)+'%';
 $('ct-l1').style.left=(l.m1/max*100)+'%';$('ct-l2').style.left=(l.m2/max*100)+'%';$('ct-l1').textContent=f(l.m1);$('ct-l2').textContent=f(l.m2);
