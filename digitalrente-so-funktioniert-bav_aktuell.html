@@ -363,6 +363,44 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .pov-adv .ticks li{color:#FFFFFF}
 .pov-adv .ticks.plus li::before{background-color:#FFFFFF}
 .ag .pov-adv .ticks.plus li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' fill='none' stroke='%230F766E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* Aufklappbare Teaser */
+.reveal{margin-top:32px}
+.teaser{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:18px 22px;padding:22px 26px;border-radius:24px;background:#FFFFFF;border:2px solid #14B8A6;box-shadow:0 10px 30px rgba(15,118,110,.10);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.teaser:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,118,110,.18);background:#F5FBFA}
+.teaser:focus-visible{outline:3px solid #0F766E;outline-offset:3px}
+.t-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#14B8A6;transition:transform .25s ease}
+.t-ic svg{width:28px;height:28px;fill:#0A0A0A;stroke:none;margin-left:3px}
+.teaser:hover .t-ic{transform:scale(1.08)}
+.teaser:hover .t-ic::after{content:"";position:absolute}
+.t-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.t-k{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#D6336C}
+.t-txt b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.02em;color:#0A0A0A}
+.t-sub{font-size:15.5px;line-height:1.45;color:#52525B}
+.t-chips{display:flex;flex-direction:column;gap:6px}
+.t-chips span{font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap;text-align:center}
+.c-pv{background:#E4E4E7;color:#3F3F46}.c-bav{background:#14B8A6;color:#0A0A0A}
+.t-cta{display:inline-flex;align-items:center;gap:8px;font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;font-size:15px;color:#0A0A0A;background:#0A0A0A;color:#FFFFFF;padding:12px 18px;border-radius:999px;white-space:nowrap}
+.teaser:hover .t-cta{background:#D6336C}
+.t-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+.t-close{display:none}
+.reveal.open .t-open{display:none}.reveal.open .t-close{display:inline}
+.reveal.open .t-cta svg{transform:rotate(180deg)}
+.reveal.open .teaser{border-radius:24px 24px 24px 24px}
+.teaser.dark{background:#0A0A0A;border-color:#0A0A0A}
+.teaser.dark:hover{background:#18181B}
+.teaser.dark .t-txt b{color:#FFFFFF}.teaser.dark .t-sub{color:#A1A1AA}
+.teaser.dark .t-ic{background:#14B8A6}
+.teaser.dark .t-ic svg{fill:none;stroke:#0A0A0A;stroke-width:2.4;stroke-linecap:round;margin-left:0}
+.teaser.dark .t-cta{background:#14B8A6;color:#0A0A0A}.teaser.dark:hover .t-cta{background:#D6336C;color:#FFFFFF}
+.teaser.dark .c-pv{background:#27272A;color:#D4D4D8}
+.reveal-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.reveal.open .reveal-body{grid-template-rows:1fr}
+.reveal-in{overflow:hidden;min-height:0}
+.reveal-body:not(.x) .reveal-in>*{margin-top:18px}
+.reveal:not(.open) .reveal-in{visibility:hidden;transition:visibility 0s .5s}
+@media (max-width:900px){.teaser{grid-template-columns:52px minmax(0,1fr);padding:18px}.t-ic{width:52px;height:52px}.t-chips{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.t-cta{grid-column:1/-1;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.reveal-body,.teaser,.t-ic{transition:none}}
 </style>
 <link rel="stylesheet" href="schriften.css">
 <style id="dr-chrome">
@@ -571,6 +609,14 @@ header.dr-site-header>div{column-gap:12px !important}
 <h2 class="h2">Aus 110,75&nbsp;€ netto werden in der bAV 230&nbsp;€ Vorsorge</h2>
 <p class="intro">Ein Beispiel: Anna verdient 3.500&nbsp;€ brutto im Monat. Sie möchte fürs Alter sparen. Wir vergleichen: Was passiert, wenn sie privat aus dem Netto spart, und was, wenn sie 200&nbsp;€ ihres Bruttogehalts in eine Betriebsrente umwandelt?</p>
 
+<div class="reveal" id="rv-eg">
+<button type="button" class="teaser" aria-expanded="false" aria-controls="rv-eg-body">
+<span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+<span class="t-txt"><span class="t-k">Beispielrechnung · 4 Schritte</span><b>Privat sparen oder bAV? Rechnung abspielen</b><span class="t-sub">Anna verdient 3.500&nbsp;€ brutto. Sehen Sie Schritt für Schritt, was mit ihrem Geld passiert.</span></span>
+<span class="t-chips" aria-hidden="true"><span class="c-pv">Privat 110,75&nbsp;€</span><span class="c-bav">bAV 230&nbsp;€</span></span>
+<span class="t-cta" aria-hidden="true"><span class="t-open">Abspielen</span><span class="t-close">Schließen</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+</button>
+<div class="reveal-body" id="rv-eg-body"><div class="reveal-in">
 <figure class="eg" id="erklaer" aria-labelledby="eg-cap">
 <div class="eg-top">
 <p class="eg-step" aria-live="polite"><span class="eg-num" id="eg-num">1</span><span id="eg-txt">Der Gehaltstopf: Vom Brutto gehen Lohnsteuer und Sozialabgaben ab.</span></p>
@@ -634,9 +680,19 @@ header.dr-site-header>div{column-gap:12px !important}
 </div>
 <figcaption id="eg-cap" class="small" style="max-width:none">Beispielrechnung 2026: Steuerklasse I, ledig, kinderlos, ohne Kirchensteuer, gesetzlich krankenversichert mit Ø-Zusatzbeitrag 2,9&nbsp;%. Gesetzlicher Mindestzuschuss des Arbeitgebers 15&nbsp;% auf die Umwandlung. Der tatsächliche Aufwand hängt von Einkommen, Steuerklasse und Krankenkasse ab. Leistungen im Alter sind steuer- und ggf. kranken-/pflegeversicherungspflichtig, gesetzliche Rentenansprüche fallen durch die Umwandlung geringfügig niedriger aus. Keine Steuer- oder Rechtsberatung.</figcaption>
 </figure>
+</div></div>
+</div>
 
+<div class="reveal" id="rv-calc">
+<button type="button" class="teaser dark" aria-expanded="false" aria-controls="rv-calc-body">
+<span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
+<span class="t-txt"><span class="t-k">Rechner · 1 Minute</span><b>Probieren Sie es aus: Was kostet Sie die bAV netto?</b><span class="t-sub">Bruttogehalt und Beitrag einstellen und sofort Nettobelastung, Ersparnis und Zuschuss sehen.</span></span>
+<span class="t-chips" aria-hidden="true"><span class="c-bav">Nettobelastung</span><span class="c-pv">Mindestzuschuss 15&nbsp;%</span></span>
+<span class="t-cta" aria-hidden="true"><span class="t-open">Öffnen</span><span class="t-close">Schließen</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+</button>
+<div class="reveal-body" id="rv-calc-body"><div class="reveal-in">
 <div class="calc-tool" id="rechner">
-<div class="ct-head"><h3>Probieren Sie es aus</h3>
+<div class="ct-head"><h3>Ihre Rechnung</h3>
 <div class="yr" role="group" aria-label="Jahr wählen"><button type="button" data-y="2026" aria-pressed="true">2026</button><button type="button" data-y="2027">2027</button></div></div>
 <div class="ct-sliders">
 <div><label for="ct-b" class="ct-lbl">Mein Bruttogehalt im Monat: <output id="ct-bo">3.500&nbsp;€</output></label>
@@ -659,7 +715,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <li><i class="m1"></i>Ihr Nettoeinsatz<b id="lg1"></b></li>
 <li><i class="m2"></i>gesparte Lohnsteuer<b id="lg2"></b></li>
 <li><i class="m3"></i>gesparte Sozialabgaben<b id="lg3"></b></li>
-<li><i class="m4"></i>Mindestzuschuss Arbeitgeber (15&nbsp;%)<b id="lg4"></b></li>
+<li><i class="m4"></i>Mindestzuschuss (15&nbsp;%)<b id="lg4"></b></li>
 </ul>
 <p class="ct-x">Aus <b>1&nbsp;€</b> netto werden <b id="ct-x">2,08&nbsp;€</b> Vorsorge.</p>
 </div>
@@ -668,6 +724,8 @@ header.dr-site-header>div{column-gap:12px !important}
 <div class="gauge-l" aria-hidden="true"><span>0&nbsp;€</span><span id="ct-l1">338&nbsp;€</span><span id="ct-l2">676&nbsp;€</span></div>
 <p class="ct-msg" id="ct-msg" aria-live="polite"></p>
 <p class="small" style="margin:10px 0 0">Vereinfachte Rechnung: Steuerklasse I, kinderlos, ohne Kirchensteuer, Ø-Zusatzbeitrag 2,9&nbsp;%, Lohnsteuer- und Beitragssätze 2026 (für 2027 mit den neuen Höchstgrenzen). Gesetzlicher Mindestzuschuss 15&nbsp;% auf den Teil, für den der Arbeitgeber Sozialabgaben spart. Ihr Arbeitgeber darf mehr geben.</p>
+</div>
+</div></div>
 </div>
 </div></section>
 
@@ -793,10 +851,11 @@ function reset(){clear();els.forEach(function(e){e.classList.remove('on')});show
 var lim=20;function play(from,until){clear();if(until!==undefined)lim=until;var d=0;for(var o=from;o<=lim;o++){(function(o){timers.push(setTimeout(function(){show(o)},d))})(o);d+=(o===5||o===11||o===19)?1500:520}}
 function all(){clear();for(var o=0;o<=20;o++)show(o)}
 eg.classList.add('anim');pot();
-if(red||!('IntersectionObserver' in window)){all()}else{
+var started=false;eg.start=function(){if(started)return;started=true;
+if(red||!('IntersectionObserver' in window)){all();return}
 var narrow=matchMedia('(max-width:1000px)').matches,cards=eg.querySelectorAll('.eg-card'),ends=[5,11,20];
 if(!narrow){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();play(0,20)}},{rootMargin:'0px 0px -30% 0px'});io.observe(eg)}
-else{var io2=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var k=[].indexOf.call(cards,e.target);io2.unobserve(e.target);if(ends[k]>lim||shown<0){if(ends[k]>shown)play(shown+1,Math.max(ends[k],shown<0?ends[k]:lim))}})},{rootMargin:'0px 0px -25% 0px'});cards.forEach(function(c){io2.observe(c)})}}
+else{var io2=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var k=[].indexOf.call(cards,e.target);io2.unobserve(e.target);if(ends[k]>lim||shown<0){if(ends[k]>shown)play(shown+1,Math.max(ends[k],shown<0?ends[k]:lim))}})},{rootMargin:'0px 0px -25% 0px'});cards.forEach(function(c){io2.observe(c)})}};
 document.getElementById('eg-play').addEventListener('click',function(){reset();setTimeout(function(){play(0,20)},150)});
 nx.addEventListener('click',function(){clear();var i=shown<0?0:stepOf(shown);if(shown>=steps[i].to)i=Math.min(3,i+1);var d=0;for(var o=shown+1;o<=steps[i].to;o++){(function(o){timers.push(setTimeout(function(){show(o)},d))})(o);d+=160}})
 })();
@@ -827,6 +886,9 @@ $('ct-msg').textContent=t}
 B.addEventListener('input',up);i.addEventListener('input',up);
 document.querySelectorAll('.yr button').forEach(function(b){b.addEventListener('click',function(){y=+b.dataset.y;document.querySelectorAll('.yr button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});up()})});
 up()})();
+(function(){document.querySelectorAll('.reveal').forEach(function(r){var b=r.querySelector('.teaser'),body=r.querySelector('.reveal-body');
+b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
+if(o){var eg=r.querySelector('#erklaer');if(eg&&eg.start)setTimeout(eg.start,450)}})})})();
 </script>
 <footer class="dr-site-footer" style="background: #0A0A0A; color: #FFFFFF; padding-top: 64px; padding-bottom: 40px"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
