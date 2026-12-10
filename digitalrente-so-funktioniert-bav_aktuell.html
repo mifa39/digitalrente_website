@@ -402,6 +402,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (max-width:900px){.teaser{grid-template-columns:52px minmax(0,1fr);padding:18px}.t-ic{width:52px;height:52px}.t-chips{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.t-cta{grid-column:1/-1;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.teaser,.t-ic{transition:none}}
 .reveal{scroll-margin-top:12px}
+
+/* Rechner: Nettobelastung -> Vertragsbeitrag */
+.ct-out2{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:16px;margin-top:22px;align-items:stretch}
+.ct-lev{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.ct-lev svg{width:56px;height:28px}
+.ct-lev b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:26px;font-weight:800;color:#FFFFFF;white-space:nowrap}
+.ct-lev span{font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;font-size:15px;color:#0A0A0A;background:#5EEAD4;padding:4px 10px;border-radius:999px}
+.ct-vb{background:#14B8A6;color:#0A0A0A;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column}
+.ct-vb .k{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0A0A0A;margin:0}
+.ct-vb>b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.ct-vb .u{font-size:15px;color:#134E4A}
+.vb-eq{margin:16px 0 0;padding:10px 12px;background:rgba(255,255,255,.55);border-radius:12px;font-size:15px;line-height:1.4}
+.vb-eq span:not(.pl){font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800}
+.vb-eq .pl{font-weight:800;margin:0 2px}
+.vb-y{margin:10px 0 0;font-size:15px}.vb-y b{font-family:Manrope,Arial,Verdana,sans-serif}
+.calc-tool .ct-mix{margin-top:16px}
+@media (max-width:860px){.ct-out2{grid-template-columns:1fr}.ct-lev{flex-direction:row;padding:4px 0}.ct-lev svg{transform:rotate(90deg);width:40px}}
 </style>
 <link rel="stylesheet" href="schriften.css">
 <style id="dr-chrome">
@@ -701,7 +718,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <div><label for="ct-in" class="ct-lbl">Ich wandle monatlich um: <output id="ct-out">200&nbsp;€</output></label>
 <input id="ct-in" type="range" min="25" max="700" step="5" value="200"></div>
 </div>
-<div class="ct-out">
+<div class="ct-out2">
 <div class="ct-nb">
 <span class="k">Ihre Nettobelastung</span>
 <b id="ct-n">111&nbsp;€</b>
@@ -709,8 +726,17 @@ header.dr-site-header>div{column-gap:12px !important}
 <div class="ct-cmp" aria-hidden="true"><span class="c-full"><span class="c-net" id="ct-nw"></span></span><span class="c-lbl"><span id="ct-nl">statt 200 €</span><span id="ct-pc">−45 %</span></span></div>
 <p id="ct-nbt"></p>
 </div>
+<div class="ct-lev" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M34 4l9 8-9 8" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="ct-lx">×&nbsp;2,08</b><span id="ct-lp">+108&nbsp;%</span></div>
+<div class="ct-vb">
+<span class="k">Ihr Vertragsbeitrag</span>
+<b id="ct-s">230&nbsp;€</b>
+<span class="u">fließen jeden Monat in Ihren Vertrag</span>
+<p class="vb-eq"><span id="ct-va">200 €</span> Umwandlung <span class="pl">+</span> <span id="ct-vz">30 €</span> Mindestzuschuss</p>
+<p class="vb-y">Im Jahr: <b id="ct-vy">2.760 €</b></p>
+</div>
+</div>
 <div class="ct-mix">
-<p class="k">So entsteht Ihr Vertragsbeitrag von <b id="ct-s">230&nbsp;€</b></p>
+<p class="k">Woher die <b id="ct-s2">230&nbsp;€</b> kommen</p>
 <div class="mix-bar" aria-hidden="true"><span class="m1" id="mx1"></span><span class="m2" id="mx2"></span><span class="m3" id="mx3"></span><span class="m4" id="mx4"></span></div>
 <ul class="mix-lg">
 <li><i class="m1"></i>Ihr Nettoeinsatz<b id="lg1"></b></li>
@@ -718,8 +744,7 @@ header.dr-site-header>div{column-gap:12px !important}
 <li><i class="m3"></i>gesparte Sozialabgaben<b id="lg3"></b></li>
 <li><i class="m4"></i>Mindestzuschuss (15&nbsp;%)<b id="lg4"></b></li>
 </ul>
-<p class="ct-x">Aus <b>1&nbsp;€</b> netto werden <b id="ct-x">2,08&nbsp;€</b> Vorsorge.</p>
-</div>
+<p class="ct-x">Aus <b>1&nbsp;€</b> netto werden <b id="ct-x">2,08&nbsp;€</b> Vorsorge. Das sind <b id="ct-xp">108&nbsp;%</b> mehr, als Sie selbst netto einsetzen.</p>
 </div>
 <div class="gauge" aria-hidden="true"><span class="g-fill" id="ct-g"></span><span class="g-m g-m1"></span><span class="g-m g-m2"></span></div>
 <div class="gauge-l" aria-hidden="true"><span>0&nbsp;€</span><span id="ct-l1">338&nbsp;€</span><span id="ct-l2">676&nbsp;€</span></div>
@@ -876,7 +901,8 @@ $('ct-bo').textContent=f(b);$('ct-out').textContent=f(a);$('ct-s').textContent=f
 var pc=Math.round((1-nb/a)*100);$('ct-nw').style.width=Math.max(0,Math.min(100,nb/a*100))+'%';$('ct-nl').textContent='statt '+f(a)+' Umwandlung';$('ct-pc').textContent='−'+pc+' %';
 $('ct-nbt').innerHTML='Sie sparen <b>'+f(Math.round(stE)+Math.round(svE))+'</b> an Steuern und Abgaben.';
 var parts=[nb,stE,svE,z];parts.forEach(function(v,k){var e=$('mx'+(k+1));e.style.flexGrow=Math.max(0,v);e.textContent=(v/s>.12)?f(v):'';$('lg'+(k+1)).textContent=f(v)});
-$('ct-x').textContent=(s/nb).toFixed(2).replace('.',',')+' €';
+var lev=s/nb,pp=Math.round((lev-1)*100);$('ct-x').textContent=lev.toFixed(2).replace('.',',')+' €';$('ct-xp').textContent=pp+' %';
+$('ct-lx').textContent='× '+lev.toFixed(2).replace('.',',');$('ct-lp').textContent='+'+pp+' %';$('ct-s2').textContent=f(s);$('ct-va').textContent=f(a);$('ct-vz').textContent=f(z);$('ct-vy').textContent=f(s*12);
 var G=$('ct-g');G.style.width=Math.min(100,s/max*100)+'%';
 document.querySelector('.g-m1').style.left=(l.m1/max*100)+'%';document.querySelector('.g-m2').style.left=(l.m2/max*100)+'%';
 $('ct-l1').style.left=(l.m1/max*100)+'%';$('ct-l2').style.left=(l.m2/max*100)+'%';$('ct-l1').textContent=f(l.m1);$('ct-l2').textContent=f(l.m2);
