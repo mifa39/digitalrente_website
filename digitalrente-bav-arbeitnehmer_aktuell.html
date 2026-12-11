@@ -455,6 +455,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .solo .pov-head{display:none}
 .solo .pov-card>.btn{justify-self:start}
 @media (min-width:900px){.solo .pov-adv{grid-row:1/span 4;margin-top:0}}
+
+/* Grundprinzip Arbeitnehmer: Eigenanteil + Arbeitgeber + Staat = Gesamtbeitrag */
+.gp{margin-top:40px}
+.gp-row{display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;align-items:stretch}
+.gp-card{background:#FFFFFF;border:1px solid #E4E4E7;border-top:6px solid var(--c);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:0 6px 22px rgba(15,118,110,.06)}
+.c-ei{--c:#3F3F46}.c-ag{--c:#D6336C}.c-st{--c:#14B8A6}
+.gp-ic svg{width:52px;height:52px;display:block}
+.gp-k{margin:10px 0 0;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#52525B}
+.gp-v{font-family:Manrope,Arial,Verdana,sans-serif;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.c-ag .gp-v{color:#B3204F}.c-st .gp-v{color:#0F766E}
+.gp-t{margin:4px 0 0;font-size:16px;line-height:1.5;color:#52525B}
+.gp-op,.gp-eq{display:grid;place-items:center;font-family:Manrope,Arial,Verdana,sans-serif;font-size:44px;font-weight:800;color:#14B8A6;line-height:1}
+.gp-eq{margin:14px 0}
+.gp-sum{background:#F5FBFA;border:2px solid #0F766E;border-radius:24px;padding:26px 28px}
+.gp-sum-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
+.gp-sum-h .gp-k{margin:0;color:#0F766E}
+.gp-sum .gp-v{font-size:42px;color:#0F766E}.gp-sum .gp-v small{font-size:16px;font-weight:600;color:#52525B;letter-spacing:0}
+.gp-bar{display:flex;gap:3px;height:52px;margin:18px 0 14px}
+.gp-bar span{flex:var(--g) 1 0px;display:flex;align-items:center;justify-content:center;border-radius:9px;min-width:0;overflow:hidden;white-space:nowrap;font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;font-size:16px;transition:flex-grow .8s cubic-bezier(.2,.7,.2,1)}
+.s-ei{background:#3F3F46;color:#FFFFFF}.s-ag{background:#D6336C;color:#FFFFFF}.s-st{background:#14B8A6;color:#0A0A0A}
+.gp-sum .gp-t{color:#3F3F46}.gp-sum .gp-t strong{color:#0F766E}
+.gp-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:#71717A}
+.gp.anim [data-g]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.gp.anim [data-g].on{opacity:1;transform:none}
+.gp.anim .gp-sum:not(.on) .gp-bar span{flex-grow:.0001}
+@media (prefers-reduced-motion:reduce){.gp.anim [data-g]{transform:none !important;transition:opacity .4s ease}}
+@media (max-width:900px){.gp-row{grid-template-columns:1fr}.gp-op{padding:8px 0;font-size:36px}.gp-sum{padding:22px 20px}.gp-sum .gp-v{font-size:34px}.gp-bar span{font-size:13.5px}}
 </style>
 <link rel="stylesheet" href="schriften.css">
 <style id="dr-chrome">
@@ -554,24 +581,44 @@ header.dr-site-header>div{column-gap:12px !important}
 <!-- 1. Grundprinzip -->
 <section class="sec" id="prinzip"><div class="wrap">
 <p class="eyebrow">1 · Das Grundprinzip</p>
-<h2 class="h2">Drei Beteiligte, ein Ziel: mehr Geld im Alter</h2>
-<p class="intro">Ihr Arbeitgeber zahlt jeden Monat Beiträge in einen Vorsorgevertrag für Sie. Ob das Geld von ihm kommt, aus Ihrem Bruttogehalt oder von beiden: Der Vertrag liegt bei einem Versorgungsträger, zum Beispiel einer Versicherung oder Pensionskasse. Im Ruhestand bekommen Sie daraus eine Rente oder eine Einmalzahlung.</p>
-<ol class="flow" aria-label="Ablauf der betrieblichen Altersvorsorge">
-<li class="flow-card">
-<span class="flow-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M6 42V18l12-8v8l12-8v8l12-8v32z" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 28h4M22 28h4M31 28h4M13 35h4M22 35h4M31 35h4" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-<b>Ihr Arbeitgeber</b><span>sagt die Betriebsrente zu und zahlt die Beiträge ein</span>
-</li>
-<li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M44 4l10 8-10 8" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Beiträge jeden Monat</em></li>
-<li class="flow-card">
-<span class="flow-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 4 6 12v10c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V12z" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 24l6 6 11-12" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-<b>Versorgungsträger</b><span>legt das Geld sicher an und lässt es bis zur Rente wachsen</span>
-</li>
-<li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M44 4l10 8-10 8" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Rente ab Ruhestand</em></li>
-<li class="flow-card">
-<span class="flow-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="15" r="8" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5"/><path d="M8 43c0-9 7.2-15 16-15s16 6 16 15z" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
-<b>Sie</b><span>bekommen im Alter eine zusätzliche Rente zur gesetzlichen Rente</span>
-</li>
-</ol>
+<h2 class="h2">Drei Quellen, ein Ziel: mehr Geld im Alter</h2>
+<p class="intro">In Ihre Betriebsrente fließt Geld aus drei Quellen: von Ihnen, von Ihrem Arbeitgeber und vom Staat. Zusammen ergeben sie Ihren Gesamtbeitrag. Das Beispiel zeigt Anna mit 3.500&nbsp;€ brutto, die 200&nbsp;€ aus ihrem Bruttogehalt umwandelt.</p>
+<div class="gp" id="gp" aria-label="So setzt sich Ihr bAV-Beitrag zusammen">
+<div class="gp-row">
+<article class="gp-card c-ei" data-g>
+<span class="gp-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="20" cy="14" r="7.5" fill="#F4F4F5" stroke="#3F3F46" stroke-width="2.5"/><path d="M5 42c0-8.5 6.7-14 15-14 3 0 5.8.7 8 2" fill="#F4F4F5" stroke="#3F3F46" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="35" r="9" fill="#FFFFFF" stroke="#3F3F46" stroke-width="2.5"/><path d="M38.5 31.5a4.5 4.5 0 1 0 0 7M30.5 34h6M30.5 36.5h6" fill="none" stroke="#3F3F46" stroke-width="2" stroke-linecap="round"/></svg></span>
+<p class="gp-k">Ihr Eigenanteil</p>
+<b class="gp-v">110,75&nbsp;€</b>
+<p class="gp-t">Sie wandeln einen festen Betrag Ihres Bruttogehalts um. Netto fehlen Ihnen dafür nur 110,75&nbsp;€.</p>
+</article>
+<span class="gp-op" aria-hidden="true" data-g>+</span>
+<article class="gp-card c-ag" data-g>
+<span class="gp-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M5 43V20l11-7v7l11-7v7l11-7v30z" fill="#FCE7EF" stroke="#B3204F" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30h4M21 30h4M30 30h4M12 36h4M21 36h4M30 36h4" stroke="#B3204F" stroke-width="2.5" stroke-linecap="round"/><path d="M42 43V6" stroke="#B3204F" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+<p class="gp-k">Arbeitgeberanteil</p>
+<b class="gp-v">30,00&nbsp;€</b>
+<p class="gp-t">Ihr Arbeitgeber legt den gesetzlichen Mindestzuschuss (15&nbsp;%) dazu, viele Betriebe auch mehr.</p>
+</article>
+<span class="gp-op" aria-hidden="true" data-g>+</span>
+<article class="gp-card c-st" data-g>
+<span class="gp-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M5 17 24 6l19 11z" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 21v15M19.5 21v15M28.5 21v15M37 21v15" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><path d="M5 41h38" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/></svg></span>
+<p class="gp-k">Staatliche Förderung</p>
+<b class="gp-v">89,25&nbsp;€</b>
+<p class="gp-t">Der Beitrag geht vom Brutto ab. So sparen Sie 45,75&nbsp;€ Lohnsteuer und 43,50&nbsp;€ Sozialabgaben.</p>
+</article>
+</div>
+<span class="gp-eq" aria-hidden="true" data-g>=</span>
+<div class="gp-sum" data-g>
+<div class="gp-sum-h"><p class="gp-k">Gesamtbeitrag Ihrer bAV</p><b class="gp-v">230,00&nbsp;€ <small>im Monat</small></b></div>
+<div class="gp-bar" aria-hidden="true"><span class="s-ei" style="--g:110.75">110,75&nbsp;€</span><span class="s-ag" style="--g:30">30&nbsp;€</span><span class="s-st" style="--g:89.25">89,25&nbsp;€</span></div>
+<p class="gp-t">Der Gesamtbeitrag fließt jeden Monat in Ihren Vorsorgevertrag bei einem Versorgungsträger, zum Beispiel einer Versicherung oder Pensionskasse. Im Ruhestand bekommen Sie daraus eine Rente oder eine Einmalzahlung. <strong>Aus 110,75&nbsp;€ netto werden 230&nbsp;€ Vorsorge, gut das Doppelte.</strong></p>
+</div>
+<p class="gp-note">Werte gerundet für Steuerklasse I, kinderlos, 2026. Zahlt Ihr Arbeitgeber die bAV ganz allein, entfällt Ihr Eigenanteil und Sie bekommen die Betriebsrente geschenkt.</p>
+</div>
+<script>
+(function(){var g=document.getElementById('gp');if(!g||!('IntersectionObserver' in window))return;g.classList.add('anim');
+var it=g.querySelectorAll('[data-g]');var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();
+it.forEach(function(x,i){setTimeout(function(){x.classList.add('on')},300+i*450)});},{threshold:.35});io.observe(g);})();
+</script>
 
 <figure class="phase" id="phase">
 <svg viewBox="0 0 900 360" role="img" aria-labelledby="phase-t">
