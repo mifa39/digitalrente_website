@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>So funktioniert die betriebliche Altersvorsorge – einfach erklärt | digitalrente</title>
-<meta name="description" content="Betriebliche Altersvorsorge einfach erklärt: Grundprinzip, arbeitgeberfinanzierte bAV, Entgeltumwandlung mit mindestens 15 % Arbeitgeberzuschuss und die Höchstgrenzen 2026 und 2027 – für Arbeitgeber und Arbeitnehmer.">
-<meta property="og:title" content="So funktioniert die bAV – einfach erklärt | digitalrente">
-<meta property="og:description" content="Grundprinzip, Entgeltumwandlung, 15 % Zuschuss und Höchstgrenzen 2026/2027 – mit Grafiken für Arbeitgeber und Arbeitnehmer.">
+<title>Betriebliche Altersvorsorge für Arbeitgeber – Pflichten, Kosten, Vorteile | digitalrente</title>
+<meta name="description" content="bAV für Arbeitgeber einfach erklärt: Pflicht zur Entgeltumwandlung, gesetzlicher Mindestzuschuss von 15 %, Kostenbeispiele, Höchstgrenzen 2026/2027 und Förderung für Geringverdienende.">
+<meta property="og:title" content="Betriebliche Altersvorsorge für Arbeitgeber – Pflichten, Kosten, Vorteile | digitalrente">
+<meta property="og:description" content="bAV für Arbeitgeber einfach erklärt: Pflicht zur Entgeltumwandlung, gesetzlicher Mindestzuschuss von 15 %, Kostenbeispiele, Höchstgrenzen 2026/2027 und Förderung für Geringverdienende.">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNEI4QTYiLz48cGF0aCBkPSJNMTUgMjEgTDI4IDMyIEwxNSA0MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz48cmVjdCB4PSIzMyIgeT0iNDAiIHdpZHRoPSIxNyIgaGVpZ2h0PSI2IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" type="image/svg+xml">
-<!-- Seite: So funktioniert die bAV (Stand 10.12.2026). Grenzwerte aus BBG RV 2026 (8.450 €/Monat) und 2027 (8.850 €/Monat). -->
+<!-- Seite: bAV einfach erklärt (Stand 11.12.2026). Grenzwerte aus BBG RV 2026 (8.450 €/Monat) und 2027 (8.850 €/Monat). -->
 <style>
 body{margin:0}
 html{scroll-behavior:smooth}
@@ -419,6 +419,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .vb-y{margin:10px 0 0;font-size:15px}.vb-y b{font-family:Manrope,Arial,Verdana,sans-serif}
 .calc-tool .ct-mix{margin-top:16px}
 @media (max-width:860px){.ct-out2{grid-template-columns:1fr}.ct-lev{flex-direction:row;padding:4px 0}.ct-lev svg{transform:rotate(90deg);width:40px}}
+
+/* Arbeitgeber: Kostenbeispiele */
+.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+@media (max-width:980px){.cost-grid{grid-template-columns:1fr}}
+.cost-card{border:1px solid #E4E4E7;border-radius:24px;padding:28px;background:#FFFFFF;box-shadow:0 10px 30px rgba(15,118,110,.07);display:flex;flex-direction:column}
+.cost-card .tag{margin:0;align-self:flex-start;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#0A0A0A;color:#FFFFFF;padding:4px 10px;border-radius:6px}
+.cost-card h3{margin:14px 0 0;font-family:Manrope,Arial,Verdana,sans-serif;font-size:23px;line-height:1.25;letter-spacing:-.02em}
+.cost-lead{margin:10px 0 18px;font-size:16px;line-height:1.55;color:#3F3F46}
+.cbar-row{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:center;margin-top:12px}
+.cbar-l{font-family:Manrope,Arial,Verdana,sans-serif;font-weight:700;font-size:15px;hyphens:manual}
+.cbar{display:flex;gap:3px;height:46px}
+.cbar>span{display:flex;align-items:center;justify-content:center;border-radius:9px;min-width:0;overflow:hidden;white-space:nowrap}
+.cbar b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:14.5px;font-weight:800}
+.cbar-r{font-family:Manrope,Arial,Verdana,sans-serif;font-weight:800;font-size:18px;line-height:1.15}
+.cbar-r small{display:block;font-family:Raleway,Arial,sans-serif;font-weight:400;font-size:12.5px;color:#71717A}
+.cbar-r.hl{color:#0F766E}
+.s-agsv{background:#B3204F;color:#FFFFFF}.s-ansv{background:#F6BCD0;color:#0A0A0A}.s-netto{background:#A1A1AA;color:#0A0A0A}.s-bav{background:#14B8A6;color:#0A0A0A}
+.s-save{background:#0F766E;color:#FFFFFF}.s-zu{background:#D6336C;color:#FFFFFF}.cbar .s-gap{background:repeating-linear-gradient(135deg,#F4F4F5 0 6px,#FFFFFF 6px 12px);border:1.5px dashed #A1A1AA;box-sizing:border-box}
+.cleg{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#52525B}
+.cleg li{display:flex;align-items:center;gap:6px}.cleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cost-res{margin:auto 0 0;padding-top:20px;font-size:16.5px;line-height:1.5;color:#27272A}
+.cost-res b{font-family:Manrope,Arial,Verdana,sans-serif;font-size:30px;font-weight:800;color:#0F766E;margin-right:6px;vertical-align:-3px}
+.cost-mini{margin:8px 0 0;font-size:14.5px;color:#71717A}
+@media (max-width:560px){.cbar-row{grid-template-columns:1fr auto}.cbar-l{grid-column:1/-1}.cbar{grid-column:1}.cost-card{padding:20px}}
+/* Einzelkarte Pflichten/Rechte */
+.solo{margin-top:36px}
+@media (min-width:900px){
+.solo .pov-card{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
+.solo .pov-head{grid-column:1/-1}
+.solo .pov-card>.pov-sub,.solo .pov-card>.ticks,.solo .pov-card>.btn,.solo .pov-card>.heads-up{grid-column:1}
+.solo .pov-adv{grid-column:2;grid-row:2/span 4;margin-top:26px}
+}
+.cbar-r.sm{font-family:Raleway,Arial,sans-serif;font-weight:600;font-size:14px;line-height:1.3;hyphens:manual}
+.solo .pov-head{display:none}
+.solo .pov-card>.btn{justify-self:start}
+@media (min-width:900px){.solo .pov-adv{grid-row:1/span 4;margin-top:0}}
 </style>
 <link rel="stylesheet" href="schriften.css">
 <style id="dr-chrome">
@@ -477,7 +513,8 @@ header.dr-site-header>div{column-gap:12px !important}
 <div class="dr-dd"><a href="digitalrente-wissen-beitraege_aktuell.html" class="dr-dd-btn" aria-haspopup="true" style="text-decoration: none; padding: 12px 0">Wissen</a>
 <div class="dr-dd-menu" role="menu">
 <a role="menuitem" href="digitalrente-wissen-beitraege_aktuell.html"><strong>Beiträge</strong><span>Fachartikel rund um die bAV</span></a>
-<a role="menuitem" href="digitalrente-so-funktioniert-bav_aktuell.html"><strong>So funktioniert die bAV</strong><span>Einfach erklärt mit Grafiken</span></a>
+<a role="menuitem" href="digitalrente-bav-arbeitgeber_aktuell.html"><strong>bAV für Arbeitgeber</strong><span>Pflichten, Kosten, Vorteile</span></a>
+<a role="menuitem" href="digitalrente-bav-arbeitnehmer_aktuell.html"><strong>bAV für Arbeitnehmer</strong><span>Einfach erklärt mit Rechner</span></a>
 <a role="menuitem" href="digitalrente-wissen-glossar_aktuell.html"><strong>Glossar</strong><span>Begriffe der betrieblichen Vorsorge</span></a>
 <!-- Downloads: Seite /wissen/downloads/ fehlt noch – Link wieder einfügen, sobald vorhanden -->
 <a role="menuitem" href="index.html#faq"><strong>FAQ</strong><span>Häufige Fragen zur bAV</span></a>
@@ -492,38 +529,37 @@ header.dr-site-header>div{column-gap:12px !important}
 <main id="inhalt">
 <section class="b-hero"><div class="blob1" aria-hidden="true"></div><div class="blob2" aria-hidden="true"></div>
 <div class="wrap" style="position:relative">
-<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="index.html">Startseite</a></li><li><a href="digitalrente-wissen-beitraege_aktuell.html">Wissen</a></li><li aria-current="page">So funktioniert die bAV</li></ol></nav>
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="index.html">Startseite</a></li><li><a href="digitalrente-wissen-beitraege_aktuell.html">Wissen</a></li><li aria-current="page">bAV für Arbeitgeber</li></ol></nav>
 <div class="hero-grid"><div class="hero-main">
-<p class="eyebrow" style="margin-top:28px">Einfach erklärt</p>
-<h1>So funktioniert die<br> <mark>betriebliche Alters&shy;vorsorge</mark></h1>
-<p class="lead">Die bAV ist eine Rente, die über den Arbeitgeber läuft. Hier sehen Sie in wenigen Minuten, wie sie funktioniert, wer was bezahlt und was Sie davon haben.</p>
-<div class="who" role="group" aria-label="Direkt zu Ihrem Bereich">
-<a class="who-btn" href="#arbeitgeber"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V8l6-4v4l6-4v4l6-4v17z"/><path d="M7 14h2M11 14h2M15 14h2M7 18h2M11 18h2M15 18h2"/></svg><span><b>Ich bin Arbeitgeber</b><small>Pflichten, Kosten, Vorteile</small></span></a>
-<a class="who-btn" href="#arbeitnehmer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.8"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg><span><b>Ich bin Arbeitnehmer</b><small>Was bringt mir die bAV?</small></span></a>
+<p class="eyebrow" style="margin-top:28px">Für Arbeitgeber und Personalverantwortliche</p>
+<h1>Betriebliche Altersvorsorge<br> <mark>für Arbeitgeber</mark></h1>
+<p class="lead">Was Sie Ihren Mitarbeitenden anbieten müssen, was die bAV Ihren Betrieb kostet und warum sie oft günstiger ist als eine Gehaltserhöhung. Kurz und verständlich erklärt.</p>
+<div class="who" role="group" aria-label="Schnell zu">
+<a class="who-btn" href="#kosten"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V8l6-4v4l6-4v4l6-4v17z"/><path d="M7 14h2M11 14h2M15 14h2M7 18h2M11 18h2M15 18h2"/></svg><span><b>Was kostet uns das?</b><small>Zwei Rechenbeispiele</small></span></a>
+<a class="who-btn" href="digitalrente-bav-arbeitnehmer_aktuell.html"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.8"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg><span><b>Für Ihre Mitarbeitenden</b><small>Seite für Arbeitnehmer</small></span></a>
 </div>
-<div class="t-meta"><span class="cat">Wissen · Grundlagen</span><span>Stand: 10.12.2026 · Werte für 2026 und 2027</span></div>
+<div class="t-meta"><span class="cat">Wissen · bAV einfach erklärt</span><span>Stand: 11.12.2026 · Werte für 2026 und 2027</span></div>
 </div>
 <aside class="glance" aria-label="Die bAV auf einen Blick">
 <p class="g-h">Auf einen Blick</p>
 <ul>
-<li><b>bis 4&nbsp;%</b><span>der BBG steuer- und sozialabgabenfrei<em>2027: bis 354&nbsp;€ im Monat</em></span></li>
-<li><b>15&nbsp;%</b><span>gesetzlicher Mindestzuschuss vom Arbeitgeber</span></li>
-<li><b>2,1×</b><span>so viel Vorsorge wie privat gespart<em>Beispiel: 110,75&nbsp;€ netto → 230&nbsp;€</em></span></li>
+<li><b>Pflicht</b><span>Entgeltumwandlung ermöglichen<em>bis 4&nbsp;% der BBG je Mitarbeitendem</em></span></li>
+<li><b>15&nbsp;%</b><span>gesetzlicher Mindestzuschuss auf die Entgeltumwandlung</span></li>
+<li><b>0&nbsp;€</b><span>Sozialabgaben auf Ihre bAV-Beiträge<em>bis 4&nbsp;% der BBG (2027: 354&nbsp;€ im Monat)</em></span></li>
 </ul>
-<a href="#entgeltumwandlung">Beispiel ansehen →</a>
+<a href="#kosten">Rechenbeispiele ansehen →</a>
 </aside>
 </div>
 </div></section>
-
 <!-- 1. Grundprinzip -->
 <section class="sec" id="prinzip"><div class="wrap">
 <p class="eyebrow">1 · Das Grundprinzip</p>
-<h2 class="h2">Drei Beteiligte, ein Ziel: mehr Geld im Alter</h2>
-<p class="intro">Der Arbeitgeber zahlt jeden Monat Beiträge in einen Vorsorgevertrag. Dieser Vertrag liegt bei einem Versorgungsträger, zum Beispiel einer Versicherung oder Pensionskasse. Im Ruhestand bekommt der Arbeitnehmer daraus eine Rente oder eine Einmalzahlung.</p>
+<h2 class="h2">Drei Beteiligte, eine Zusage</h2>
+<p class="intro">Sie sagen Ihren Mitarbeitenden eine Betriebsrente zu und zahlen dafür jeden Monat Beiträge an einen Versorgungsträger, zum Beispiel eine Versicherung, Pensionskasse oder einen Pensionsfonds. Der Versorgungsträger legt das Geld an und zahlt im Ruhestand die Rente aus. Sie bleiben dafür verantwortlich, dass die Zusage eingehalten wird.</p>
 <ol class="flow" aria-label="Ablauf der betrieblichen Altersvorsorge">
 <li class="flow-card">
 <span class="flow-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M6 42V18l12-8v8l12-8v8l12-8v32z" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 28h4M22 28h4M31 28h4M13 35h4M22 35h4M31 35h4" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/></svg></span>
-<b>Arbeitgeber</b><span>sagt die Betriebsrente zu und zahlt die Beiträge ein</span>
+<b>Ihr Unternehmen</b><span>sagt die Betriebsrente zu und zahlt die Beiträge ein</span>
 </li>
 <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M44 4l10 8-10 8" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Beiträge jeden Monat</em></li>
 <li class="flow-card">
@@ -533,73 +569,30 @@ header.dr-site-header>div{column-gap:12px !important}
 <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 60 24"><path d="M2 12h50M44 4l10 8-10 8" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Rente ab Ruhestand</em></li>
 <li class="flow-card">
 <span class="flow-ic"><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="15" r="8" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5"/><path d="M8 43c0-9 7.2-15 16-15s16 6 16 15z" fill="#D5F3EF" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
-<b>Arbeitnehmer</b><span>bekommt im Alter eine zusätzliche Rente zur gesetzlichen Rente</span>
+<b>Ihre Mitarbeitenden</b><span>bekommen im Alter eine zusätzliche Rente zur gesetzlichen Rente</span>
 </li>
 </ol>
 
-<figure class="phase" id="phase">
-<svg viewBox="0 0 900 360" role="img" aria-labelledby="phase-t">
-<title id="phase-t">Grafik: In der Ansparphase wachsen die eingezahlten Beiträge durch Wertsteigerung. Fondsgebundene oder ETF-Verträge wachsen mit höherer Chance, schwanken aber stärker als klassische Verträge. In der Rentenphase wird das Guthaben als monatliche Rente ausgezahlt.</title>
-<defs>
-<linearGradient id="gPay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F766E" stop-opacity=".55"/><stop offset="1" stop-color="#0F766E" stop-opacity=".15"/></linearGradient>
-<linearGradient id="gRent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FCE7EF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
-</defs>
-<rect x="640" y="30" width="250" height="270" fill="url(#gRent)" rx="0"/>
-<g stroke="#F4F4F5" stroke-width="1.5"><line x1="70" y1="235" x2="880" y2="235"/><line x1="70" y1="170" x2="880" y2="170"/><line x1="70" y1="105" x2="880" y2="105"/><line x1="70" y1="40" x2="880" y2="40"/></g>
-<path class="ph-band" d="M70.0 300.0 L84.2 298.4 L98.5 296.8 L112.8 295.0 L127.0 293.1 L141.2 291.0 L155.5 288.9 L169.8 286.6 L184.0 284.2 L198.2 281.6 L212.5 278.8 L226.8 275.9 L241.0 272.8 L255.2 269.5 L269.5 266.0 L283.8 262.3 L298.0 258.4 L312.2 254.2 L326.5 249.8 L340.8 245.1 L355.0 240.2 L369.2 235.4 L383.5 230.3 L397.8 225.0 L412.0 219.5 L426.2 213.7 L440.5 207.5 L454.8 201.1 L469.0 194.3 L483.2 187.2 L497.5 179.8 L511.8 172.0 L526.0 163.8 L540.2 155.1 L554.5 146.1 L568.8 136.6 L583.0 126.6 L597.2 116.1 L611.5 105.1 L625.8 93.6 L640.0 81.4 L640.0 141.7 L625.8 150.5 L611.5 158.9 L597.2 166.9 L583.0 174.4 L568.8 181.7 L554.5 188.6 L540.2 195.1 L526.0 201.4 L511.8 207.3 L497.5 213.0 L483.2 218.4 L469.0 223.5 L454.8 228.4 L440.5 233.0 L426.2 237.5 L412.0 241.7 L397.8 245.7 L383.5 249.6 L369.2 253.2 L355.0 256.7 L340.8 259.6 L326.5 262.4 L312.2 265.2 L298.0 267.8 L283.8 270.4 L269.5 272.9 L255.2 275.2 L241.0 277.6 L226.8 279.8 L212.5 282.0 L198.2 284.0 L184.0 286.1 L169.8 288.0 L155.5 289.9 L141.2 291.7 L127.0 293.5 L112.8 295.2 L98.5 296.9 L84.2 298.5 L70.0 300.0 Z" fill="#14B8A6" fill-opacity=".13"/>
-<path class="ph-pay" d="M70.0 300.0 L84.2 298.4 L98.5 296.9 L112.8 295.3 L127.0 293.8 L141.2 292.2 L155.5 290.6 L169.8 289.1 L184.0 287.5 L198.2 286.0 L212.5 284.4 L226.8 282.8 L241.0 281.3 L255.2 279.7 L269.5 278.2 L283.8 276.6 L298.0 275.0 L312.2 273.5 L326.5 271.9 L340.8 270.4 L355.0 268.8 L369.2 267.2 L383.5 265.7 L397.8 264.1 L412.0 262.6 L426.2 261.0 L440.5 259.4 L454.8 257.9 L469.0 256.3 L483.2 254.8 L497.5 253.2 L511.8 251.7 L526.0 250.1 L540.2 248.5 L554.5 247.0 L568.8 245.4 L583.0 243.9 L597.2 242.3 L611.5 240.7 L625.8 239.2 L640.0 237.6 L640.0 300 L70.0 300 Z" fill="url(#gPay)"/>
-<path class="ph-l ph-kl" d="M70.0 300.0 C77.1 300.0 77.1 298.4 84.2 298.4 C91.4 298.4 91.4 296.8 98.5 296.8 C105.6 296.8 105.6 295.2 112.8 295.2 C119.9 295.2 119.9 293.6 127.0 293.6 C134.1 293.6 134.1 291.9 141.2 291.9 C148.4 291.9 148.4 290.2 155.5 290.2 C162.6 290.2 162.6 288.4 169.8 288.4 C176.9 288.4 176.9 286.6 184.0 286.6 C191.1 286.6 191.1 284.8 198.2 284.8 C205.4 284.8 205.4 282.9 212.5 282.9 C219.6 282.9 219.6 281.0 226.8 281.0 C233.9 281.0 233.9 279.1 241.0 279.1 C248.1 279.1 248.1 277.1 255.2 277.1 C262.4 277.1 262.4 275.1 269.5 275.1 C276.6 275.1 276.6 273.0 283.8 273.0 C290.9 273.0 290.9 270.9 298.0 270.9 C305.1 270.9 305.1 268.8 312.2 268.8 C319.4 268.8 319.4 266.6 326.5 266.6 C333.6 266.6 333.6 264.4 340.8 264.4 C347.9 264.4 347.9 262.1 355.0 262.1 C362.1 262.1 362.1 259.8 369.2 259.8 C376.4 259.8 376.4 257.4 383.5 257.4 C390.6 257.4 390.6 255.0 397.8 255.0 C404.9 255.0 404.9 252.6 412.0 252.6 C419.1 252.6 419.1 250.0 426.2 250.0 C433.4 250.0 433.4 247.5 440.5 247.5 C447.6 247.5 447.6 244.9 454.8 244.9 C461.9 244.9 461.9 242.2 469.0 242.2 C476.1 242.2 476.1 239.5 483.2 239.5 C490.4 239.5 490.4 236.7 497.5 236.7 C504.6 236.7 504.6 233.9 511.8 233.9 C518.9 233.9 518.9 231.0 526.0 231.0 C533.1 231.0 533.1 228.1 540.2 228.1 C547.4 228.1 547.4 225.1 554.5 225.1 C561.6 225.1 561.6 222.0 568.8 222.0 C575.9 222.0 575.9 218.9 583.0 218.9 C590.1 218.9 590.1 215.7 597.2 215.7 C604.4 215.7 604.4 212.5 611.5 212.5 C618.6 212.5 618.6 209.2 625.8 209.2 C632.9 209.2 632.9 205.8 640.0 205.8" fill="none" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round"/>
-<path class="ph-l ph-fo" d="M70.0 300.0 L84.2 298.3 L98.5 296.5 L112.8 295.2 L127.0 293.7 L141.2 291.5 L155.5 289.1 L169.8 287.6 L184.0 286.5 L198.2 284.0 L212.5 279.6 L226.8 275.5 L241.0 273.8 L255.2 272.8 L269.5 269.7 L283.8 264.6 L298.0 261.4 L312.2 261.6 L326.5 261.3 L340.8 255.9 L355.0 247.1 L369.2 241.1 L383.5 239.8 L397.8 237.0 L412.0 228.2 L426.2 217.9 L440.5 214.9 L454.8 218.4 L469.0 218.0 L483.2 207.4 L497.5 194.4 L511.8 189.6 L526.0 189.7 L540.2 181.0 L554.5 160.3 L568.8 142.3 L583.0 140.3 L597.2 145.9 L611.5 140.2 L625.8 120.7 L640.0 111.6" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path class="ph-l ph-r" d="M640.0 205.8 C646.0 205.8 646.0 209.9 652.0 209.9 C658.0 209.9 658.0 214.0 664.0 214.0 C670.0 214.0 670.0 218.2 676.0 218.2 C682.0 218.2 682.0 222.5 688.0 222.5 C694.0 222.5 694.0 226.8 700.0 226.8 C706.0 226.8 706.0 231.2 712.0 231.2 C718.0 231.2 718.0 235.6 724.0 235.6 C730.0 235.6 730.0 240.1 736.0 240.1 C742.0 240.1 742.0 244.7 748.0 244.7 C754.0 244.7 754.0 249.4 760.0 249.4 C766.0 249.4 766.0 254.1 772.0 254.1 C778.0 254.1 778.0 258.9 784.0 258.9 C790.0 258.9 790.0 263.8 796.0 263.8 C802.0 263.8 802.0 268.7 808.0 268.7 C814.0 268.7 814.0 273.8 820.0 273.8 C826.0 273.8 826.0 278.9 832.0 278.9 C838.0 278.9 838.0 284.0 844.0 284.0 C850.0 284.0 850.0 289.3 856.0 289.3 C862.0 289.3 862.0 294.6 868.0 294.6 C874.0 294.6 874.0 300.0 880.0 300.0" fill="none" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 0"/>
-<path class="ph-l ph-r" d="M640.0 111.6 C646.0 111.6 646.0 118.6 652.0 118.6 C658.0 118.6 658.0 125.8 664.0 125.8 C670.0 125.8 670.0 133.3 676.0 133.3 C682.0 133.3 682.0 140.9 688.0 140.9 C694.0 140.9 694.0 148.8 700.0 148.8 C706.0 148.8 706.0 156.9 712.0 156.9 C718.0 156.9 718.0 165.3 724.0 165.3 C730.0 165.3 730.0 173.9 736.0 173.9 C742.0 173.9 742.0 182.8 748.0 182.8 C754.0 182.8 754.0 192.0 760.0 192.0 C766.0 192.0 766.0 201.4 772.0 201.4 C778.0 201.4 778.0 211.1 784.0 211.1 C790.0 211.1 790.0 221.1 796.0 221.1 C802.0 221.1 802.0 231.4 808.0 231.4 C814.0 231.4 814.0 242.0 820.0 242.0 C826.0 242.0 826.0 252.9 832.0 252.9 C838.0 252.9 838.0 264.2 844.0 264.2 C850.0 264.2 850.0 275.8 856.0 275.8 C862.0 275.8 862.0 287.7 868.0 287.7 C874.0 287.7 874.0 300.0 880.0 300.0" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round"/>
-<line x1="70" y1="300" x2="880" y2="300" stroke="#A1A1AA" stroke-width="2"/>
-<line x1="640" y1="22" x2="640" y2="306" stroke="#D6336C" stroke-width="2.5" stroke-dasharray="6 6"/>
-<g class="ph-lab">
-<circle cx="640.0" cy="111.6" r="7" fill="#14B8A6" stroke="#FFFFFF" stroke-width="3"/>
-<circle cx="640.0" cy="205.8" r="7" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="3"/>
-<circle cx="640.0" cy="237.6" r="6" fill="#0F766E" stroke="#FFFFFF" stroke-width="3"/>
-<text x="626.0" y="97.6" text-anchor="end" class="t-lab" fill="#0F766E">Fonds / ETF</text>
-<text x="626.0" y="193.8" text-anchor="end" class="t-lab" fill="#0A0A0A">Klassisch</text>
-<text x="626.0" y="267.6" text-anchor="end" class="t-lab" fill="#FFFFFF">Eingezahlt</text>
-</g>
-<g class="ph-rent">
-<text x="868" y="62" text-anchor="end" class="t-mono" fill="#D6336C">RENTENPHASE</text>
-<text x="868" y="88" text-anchor="end" class="t-sm" fill="#3F3F46">Das Guthaben wird</text>
-<text x="868" y="108" text-anchor="end" class="t-sm" fill="#3F3F46">Monat für Monat als</text>
-<text x="868" y="128" text-anchor="end" class="t-sm" fill="#3F3F46">Rente ausgezahlt.</text>
-<text x="868" y="150" text-anchor="end" class="t-sm" fill="#D6336C" font-weight="700">Auf Wunsch lebenslang.</text>
-</g>
-<circle cx="640" cy="22" r="7" fill="#FFFFFF" stroke="#D6336C" stroke-width="3.5"/>
-<text x="70" y="330" class="t-mono" fill="#0F766E">ANSPARPHASE · BERUFSLEBEN</text>
-<text x="640" y="330" text-anchor="middle" class="t-mono" fill="#D6336C">RENTENBEGINN</text>
-<text x="880" y="330" text-anchor="end" class="t-mono" fill="#71717A">ALTER</text>
-</svg>
-<figcaption><span class="lg"><i style="background:#0F766E;opacity:.6"></i>eingezahlte Beiträge</span><span class="lg"><i style="background:#0A0A0A"></i>klassisch: ruhiges, garantiertes Wachstum</span><span class="lg"><i style="background:#14B8A6"></i>fondsgebunden / ETF: mehr Chance, schwankt</span><span class="lg"><i style="background:#14B8A6;opacity:.25"></i>mögliche Schwankungsbreite</span></figcaption>
-<div class="ph-types">
-<div><b>Klassisch</b><span>Der Versicherer garantiert einen Teil der Leistung und legt das Geld sicherheitsorientiert an. Wachstum ruhig, aber geringer.</span></div>
-<div><b>Fondsgebunden / ETF</b><span>Die Beiträge fließen in Fonds oder ETFs. Über viele Jahre meist deutlich mehr Wertsteigerung, dafür Schwankungen. Oft mit Garantie-Anteil kombinierbar.</span></div>
-</div>
-<p class="small" style="margin-top:12px;max-width:none">Illustration, keine Prognose: 230&nbsp;€ Monatsbeitrag über 40 Jahre, angenommen 2&nbsp;% (klassisch) bzw. 5&nbsp;% (Fonds/ETF) pro Jahr nach Kosten. Wertentwicklungen der Vergangenheit sind kein verlässlicher Indikator für die Zukunft.</p>
-</figure>
+
 </div></section>
 
 <!-- 2. Zwei Wege -->
 <section class="sec alt" id="zwei-wege"><div class="wrap">
 <p class="eyebrow">2 · Wer bezahlt?</p>
-<h2 class="h2">Zwei Wege in die Betriebsrente</h2>
-<p class="intro">Eine bAV kann der Arbeitgeber allein bezahlen, der Arbeitnehmer kann Teile seines Gehalts dafür einsetzen, oder beide zahlen gemeinsam. Das ist in vielen Betrieben der Normalfall.</p>
+<h2 class="h2">Zwei Wege, die Sie anbieten können</h2>
+<p class="intro">Die Entgeltumwandlung müssen Sie ermöglichen, wenn Mitarbeitende sie verlangen. Eine arbeitgeberfinanzierte bAV ist freiwillig, aber ein starkes Instrument für Mitarbeiterbindung. In vielen Betrieben gibt es beides.</p>
 <div class="ways">
 <article class="way">
 <p class="tag">Weg A</p>
 <h3>Arbeitgeber&shy;finanziert</h3>
 <figure class="mini" aria-hidden="true">
-<div class="mini-row"><span class="mini-lbl">Arbeitgeber zahlt</span><span class="mini-bar"><span style="width:100%;background:#0F766E">100&nbsp;%</span></span></div>
-<div class="mini-row"><span class="mini-lbl">Arbeitnehmer zahlt</span><span class="mini-bar"><span style="width:0"></span><em>0&nbsp;€</em></span></div>
+<div class="mini-row"><span class="mini-lbl">Sie zahlen</span><span class="mini-bar"><span style="width:100%;background:#0F766E">100&nbsp;%</span></span></div>
+<div class="mini-row"><span class="mini-lbl">Mitarbeitende zahlen</span><span class="mini-bar"><span style="width:0"></span><em>0&nbsp;€</em></span></div>
 </figure>
-<p>Der Arbeitgeber zahlt die Beiträge <strong>zusätzlich zum Gehalt</strong>. Der Arbeitnehmer bekommt sein volles Gehalt und obendrauf eine Betriebsrente.</p>
+<p>Sie zahlen die Beiträge <strong>zusätzlich zum Gehalt</strong>. Ihre Mitarbeitenden bekommen das volle Gehalt und obendrauf eine Betriebsrente.</p>
 <ul class="ticks">
-<li>Für den Arbeitnehmer kostenlos</li>
-<li>Für den Arbeitgeber günstiger als eine Gehaltserhöhung, weil bis 4&nbsp;% der BBG keine Sozialabgaben anfallen</li>
+<li>Freiwillig, Höhe und Regeln bestimmen Sie</li>
+<li>Günstiger als eine Gehaltserhöhung, weil bis 4&nbsp;% der BBG keine Sozialabgaben anfallen</li>
 <li>Starkes Argument, um Fachkräfte zu gewinnen und zu halten</li>
 </ul>
 </article>
@@ -607,159 +600,79 @@ header.dr-site-header>div{column-gap:12px !important}
 <p class="tag">Weg B</p>
 <h3>Entgelt&shy;umwandlung</h3>
 <figure class="mini" aria-hidden="true">
-<div class="mini-row"><span class="mini-lbl">Arbeitnehmer wandelt um</span><span class="mini-bar"><span style="width:87%;background:#14B8A6">aus dem Brutto</span></span></div>
-<div class="mini-row"><span class="mini-lbl">Arbeitgeber legt drauf</span><span class="mini-bar"><span style="width:13%;background:#D6336C;color:#FFFFFF">+15&nbsp;%</span></span></div>
+<div class="mini-row"><span class="mini-lbl">Mitarbeitende wandeln um</span><span class="mini-bar"><span style="width:87%;background:#14B8A6">aus dem Brutto</span></span></div>
+<div class="mini-row"><span class="mini-lbl">Sie legen drauf</span><span class="mini-bar"><span style="width:13%;background:#D6336C;color:#FFFFFF">+15&nbsp;%</span></span></div>
 </figure>
-<p>Der Arbeitnehmer verzichtet auf einen Teil seines <strong>Bruttogehalts</strong>. Dieser Teil geht direkt in den Vorsorgevertrag, bevor Steuern und Sozialabgaben abgezogen werden.</p>
+<p>Mitarbeitende verzichten auf einen Teil ihres <strong>Bruttogehalts</strong>. Sie führen diesen Teil direkt an den Versorgungsträger ab, bevor Steuern und Sozialabgaben berechnet werden.</p>
 <ul class="ticks">
-<li>Gesetzlicher Anspruch für jeden Arbeitnehmer</li>
-<li>Steuern und Sozialabgaben sparen, deshalb kostet die Vorsorge netto deutlich weniger</li>
-<li>Der Arbeitgeber gibt den gesetzlichen Mindestzuschuss von 15&nbsp;% dazu</li>
+<li>Gesetzlicher Anspruch jedes rentenversicherten Mitarbeitenden</li>
+<li>Sie sparen dabei selbst Sozialabgaben</li>
+<li>Sie geben den gesetzlichen Mindestzuschuss von 15&nbsp;% dazu</li>
 </ul>
 </article>
 </div>
-<p class="combi"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="9" cy="12" r="6.5" fill="none" stroke="#0F766E" stroke-width="2.2"/><circle cx="15" cy="12" r="6.5" fill="none" stroke="#D6336C" stroke-width="2.2"/></svg><span><strong>Beides geht auch zusammen:</strong> Viele Arbeitgeber zahlen einen festen Grundbeitrag und legen auf die Entgeltumwandlung zusätzlich einen Zuschuss drauf.</span></p>
+<p class="combi"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="9" cy="12" r="6.5" fill="none" stroke="#0F766E" stroke-width="2.2"/><circle cx="15" cy="12" r="6.5" fill="none" stroke="#D6336C" stroke-width="2.2"/></svg><span><strong>Beides geht auch zusammen:</strong> Viele Betriebe zahlen einen festen Grundbeitrag und legen auf die Entgeltumwandlung zusätzlich einen Zuschuss drauf.</span></p>
 </div></section>
 
-<!-- 3. Entgeltumwandlung Beispiel -->
-<section class="sec" id="entgeltumwandlung"><div class="wrap">
-<p class="eyebrow">3 · Entgeltumwandlung Schritt für Schritt</p>
-<h2 class="h2">Aus 110,75&nbsp;€ netto werden in der bAV 230&nbsp;€ Vorsorge</h2>
-<p class="intro">Ein Beispiel: Anna verdient 3.500&nbsp;€ brutto im Monat. Sie möchte fürs Alter sparen. Wir vergleichen: Was passiert, wenn sie privat aus dem Netto spart, und was, wenn sie 200&nbsp;€ ihres Bruttogehalts in eine Betriebsrente umwandelt?</p>
+<!-- 3. Kosten -->
+<section class="sec" id="kosten"><div class="wrap">
+<p class="eyebrow">3 · Was kostet das Ihr Unternehmen?</p>
+<h2 class="h2">Zwei Rechenbeispiele für Ihren Betrieb</h2>
+<p class="intro">Beispiel: Ein Mitarbeiter verdient 3.500&nbsp;€ brutto im Monat (Steuerklasse I, gesetzlich versichert). Ihr Arbeitgeberanteil zur Sozialversicherung liegt 2026 bei rund 21,15&nbsp;%.</p>
 
-<div class="reveal" id="rv-eg">
-<button type="button" class="teaser" aria-expanded="false" aria-controls="rv-eg-body">
-<span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-<span class="t-txt"><span class="t-k">Beispielrechnung · 4 Schritte</span><b>Privat sparen oder bAV? Rechnung abspielen</b><span class="t-sub">Anna verdient 3.500&nbsp;€ brutto. Sehen Sie Schritt für Schritt, was mit ihrem Geld passiert.</span></span>
-<span class="t-chips" aria-hidden="true"><span class="c-pv">Privat 110,75&nbsp;€</span><span class="c-bav">bAV 230&nbsp;€</span></span>
-<span class="t-cta" aria-hidden="true"><span class="t-open">Abspielen</span><span class="t-close">Schließen</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
-</button>
-<div class="reveal-body" id="rv-eg-body"><div class="reveal-in">
-<figure class="eg" id="erklaer" aria-labelledby="eg-cap">
-<div class="eg-top">
-<p class="eg-step" aria-live="polite"><span class="eg-num" id="eg-num">1</span><span id="eg-txt">Der Gehaltstopf: Vom Brutto gehen Lohnsteuer und Sozialabgaben ab.</span></p>
-<p class="eg-meta">Beispiel: 3.500&nbsp;€ brutto/Monat<br>Steuerklasse I, ledig, keine Kinder, keine Kirchensteuer</p>
+<div class="cost-grid">
+<article class="cost-card">
+<p class="tag">Beispiel A · Arbeitgeberfinanziert</p>
+<h3>Gleiches Budget: Gehaltserhöhung oder bAV-Beitrag?</h3>
+<p class="cost-lead">Sie haben 121,15&nbsp;€ im Monat für einen Mitarbeitenden übrig. Was kommt bei ihm an?</p>
+<div class="cbar-row">
+<span class="cbar-l">Gehalts&shy;erhöhung</span>
+<div class="cbar" role="img" aria-label="Von 121,15 Euro Budget gehen 21,15 Euro an Arbeitgeber-Sozialabgaben und 45 Euro an Steuern und Arbeitnehmer-Abgaben. Beim Mitarbeiter kommen 55 Euro netto an.">
+<span class="s-agsv" style="flex:21.15"><b>21&nbsp;€</b></span><span class="s-ansv" style="flex:45"><b>45&nbsp;€</b></span><span class="s-netto" style="flex:55"><b>55&nbsp;€</b></span>
 </div>
-<div class="eg-cards">
-<div class="eg-card" data-o="0">
-<h3><span class="n">1</span>Der Gehaltstopf</h3>
-<p class="eg-lead">Von 3.500&nbsp;€ brutto gehen Lohnsteuer und Sozialabgaben ab.</p>
-<div class="pot">
-<div class="pot-bar" aria-hidden="true">
-<span class="pb p1" style="--g:405.5" data-o="1"></span><span class="pb p2" style="--g:325.5" data-o="2"></span><span class="pb p3" style="--g:306.25" data-o="3"></span><span class="pb p4" style="--g:129.5" data-o="4"></span><span class="pb p5" style="--g:2333.25" data-o="5"><em id="eg-pl">Netto</em></span>
+<span class="cbar-r">55&nbsp;€ <small>netto beim Mitarbeiter</small></span>
 </div>
-<dl class="pot-l">
-<div data-o="1"><dt><i class="sw p1"></i>Lohnsteuer</dt><dd>405,50&nbsp;€</dd></div>
-<div data-o="2"><dt><i class="sw p2"></i>Rentenvers. 9,3&nbsp;%</dt><dd>325,50&nbsp;€</dd></div>
-<div data-o="3"><dt><i class="sw p3"></i>Krankenvers. 8,75&nbsp;%</dt><dd>306,25&nbsp;€</dd></div>
-<div data-o="4"><dt><i class="sw p4"></i>Pflege- + Arbeitslosenv.</dt><dd>129,50&nbsp;€</dd></div>
-<div class="tot" data-o="5"><dt>Netto</dt><dd>2.333,25&nbsp;€</dd></div>
-</dl>
+<div class="cbar-row">
+<span class="cbar-l">bAV-Beitrag</span>
+<div class="cbar" role="img" aria-label="Die vollen 121,15 Euro fließen in den Vorsorgevertrag des Mitarbeiters.">
+<span class="s-bav" style="flex:121.15"><b>121,15&nbsp;€</b></span>
 </div>
+<span class="cbar-r hl">121&nbsp;€ <small>in seiner Vorsorge</small></span>
 </div>
+<ul class="cleg"><li><i class="s-agsv"></i>Ihr Anteil Sozialabgaben</li><li><i class="s-ansv"></i>Lohnsteuer und Abgaben des Mitarbeiters</li><li><i class="s-netto"></i>kommt netto an</li><li><i class="s-bav"></i>fließt komplett in die Vorsorge</li></ul>
+<p class="cost-res"><b>2,2×</b> so viel kommt beim Mitarbeitenden an, bei gleichen Kosten für Sie.</p>
+</article>
 
-<div class="eg-card pv" data-o="6">
-<h3><span class="n">2</span>Privat sparen</h3>
-<p class="eg-lead">Anna spart 110,75&nbsp;€ aus ihrem bereits versteuerten Netto, zum Beispiel in einem Banksparplan.</p>
-<div class="eg-rows">
-<div class="eg-line big" data-o="7"><span>Netto aus <i class="ref">1</i></span><b>2.333,25&nbsp;€</b></div>
-<div class="eg-line minus" data-o="8"><span>− Sparrate aus dem Netto</span><b>−&nbsp;110,75&nbsp;€</b></div>
-<p class="eg-hint" data-o="9">keine Ersparnis bei Steuern oder Abgaben</p>
-<div class="eg-box pay" data-o="10"><span>Auszahlung aufs Konto<small>Netto sinkt um 110,75&nbsp;€</small></span><b>2.222,50&nbsp;€</b></div>
-<div class="eg-box gray" data-o="11"><span>Fließt in den Vertrag</span><b>110,75&nbsp;€</b></div>
+<article class="cost-card">
+<p class="tag">Beispiel B · Entgeltumwandlung</p>
+<h3>Was kostet Sie der gesetzliche Mindestzuschuss?</h3>
+<p class="cost-lead">Der Mitarbeiter wandelt 200&nbsp;€ im Monat um. Sie zahlen den gesetzlichen Mindestzuschuss von 15&nbsp;% und sparen gleichzeitig Ihren Anteil an den Sozialabgaben.</p>
+<div class="cbar-row">
+<span class="cbar-l">Sie sparen</span>
+<div class="cbar" role="img" aria-label="Sie sparen 42,30 Euro Arbeitgeber-Sozialabgaben.">
+<span class="s-save" style="flex:42.3"><b>42,30&nbsp;€</b></span><span class="s-gap" style="flex:0"></span>
 </div>
+<span class="cbar-r sm">Ihr Anteil Sozial&shy;abgaben</span>
 </div>
-
-<div class="eg-card hl" data-o="12">
-<h3><span class="n">3</span>Betriebliche Alters&shy;vorsorge</h3>
-<p class="eg-lead">200&nbsp;€ werden direkt vom Brutto umgewandelt, bevor Steuern und Abgaben berechnet werden.</p>
-<div class="eg-rows">
-<div class="eg-line big" data-o="13"><span>Umwandlung vom Brutto</span><b>200,00&nbsp;€</b></div>
-<div class="eg-line save" data-o="14"><span>davon gespart: Sozialabgaben</span><b>−&nbsp;43,50&nbsp;€</b></div>
-<div class="eg-line save" data-o="15"><span>davon gespart: Lohnsteuer</span><b>−&nbsp;45,75&nbsp;€</b></div>
-<div class="eg-line sum" data-o="16"><span>= Netto sinkt nur um</span><b>110,75&nbsp;€</b></div>
-<div class="eg-box pay" data-o="17"><span>Auszahlung aufs Konto<small>Netto sinkt um 110,75&nbsp;€</small></span><b>2.222,50&nbsp;€</b></div>
-<div class="eg-line big" data-o="18"><span>+ gesetzl. Mindestzuschuss 15&nbsp;%</span><b>+&nbsp;30,00&nbsp;€</b></div>
-<div class="eg-box dark" data-o="19"><span>Fließt in den Vertrag</span><b><span class="cnt" data-to="230">230,00</span>&nbsp;€</b></div>
+<div class="cbar-row">
+<span class="cbar-l">Sie zahlen</span>
+<div class="cbar" role="img" aria-label="Sie zahlen 30 Euro Mindestzuschuss.">
+<span class="s-zu" style="flex:30"><b>30,00&nbsp;€</b></span><span class="s-gap" style="flex:12.3"></span>
 </div>
+<span class="cbar-r sm">Mindest&shy;zuschuss 15&nbsp;%</span>
 </div>
+<p class="cost-res"><b>+12,30&nbsp;€</b> bleiben bei Ihnen, pro Monat und Mitarbeitendem. Der Zuschuss ist durch Ihre Ersparnis mehr als gedeckt.</p>
+<p class="cost-mini">Das sind rund 148&nbsp;€ im Jahr. Bei 20 Mitarbeitenden mit Entgeltumwandlung rund 2.950&nbsp;€.</p>
+</article>
 </div>
-<div class="eg-ban" data-o="20">
-<div class="cmp">
-<p class="cmp-h"><span>Ergebnis</span><span><span class="dl">Nettoeinsatz</span><span class="mo">Einsatz</span></span><span><span class="dl">Das landet im Vertrag</span><span class="mo">Im Vertrag</span></span></p>
-<div class="cmp-row"><span class="cmp-l">Privat</span><span class="cmp-in">110,75&nbsp;€</span><span class="cmp-bar"><span style="--w:48.15%"><b>110,75&nbsp;€</b></span></span></div>
-<div class="cmp-row bav"><span class="cmp-l">bAV</span><span class="cmp-in">110,75&nbsp;€</span><span class="cmp-bar"><span style="--w:100%"><b>230,00&nbsp;€</b></span></span></div>
-</div>
-<div class="cmp-x"><b>2,1×</b><span>so viel Vorsorge, bei gleichem Nettoeinsatz und gleicher Auszahlung aufs Konto</span></div>
-</div>
-<div class="eg-ctrl">
-<button type="button" class="eg-btn" id="eg-play"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nochmal abspielen</button>
-<button type="button" class="eg-btn ghost" id="eg-next">Nächster Schritt</button>
-</div>
-<figcaption id="eg-cap" class="small" style="max-width:none">Beispielrechnung 2026: Steuerklasse I, ledig, kinderlos, ohne Kirchensteuer, gesetzlich krankenversichert mit Ø-Zusatzbeitrag 2,9&nbsp;%. Gesetzlicher Mindestzuschuss des Arbeitgebers 15&nbsp;% auf die Umwandlung. Der tatsächliche Aufwand hängt von Einkommen, Steuerklasse und Krankenkasse ab. Leistungen im Alter sind steuer- und ggf. kranken-/pflegeversicherungspflichtig, gesetzliche Rentenansprüche fallen durch die Umwandlung geringfügig niedriger aus. Keine Steuer- oder Rechtsberatung.</figcaption>
-</figure>
-</div></div>
-</div>
-
-<div class="reveal" id="rv-calc">
-<button type="button" class="teaser dark" aria-expanded="false" aria-controls="rv-calc-body">
-<span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
-<span class="t-txt"><span class="t-k">Rechner · 1 Minute</span><b>Probieren Sie es aus: Was kostet Sie die bAV netto?</b><span class="t-sub">Bruttogehalt und Beitrag einstellen und sofort Nettobelastung, Ersparnis und Zuschuss sehen.</span></span>
-<span class="t-chips" aria-hidden="true"><span class="c-bav">Nettobelastung</span><span class="c-pv">Mindestzuschuss 15&nbsp;%</span></span>
-<span class="t-cta" aria-hidden="true"><span class="t-open">Öffnen</span><span class="t-close">Schließen</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
-</button>
-<div class="reveal-body" id="rv-calc-body"><div class="reveal-in">
-<div class="calc-tool" id="rechner">
-<div class="ct-head"><h3>Ihre Rechnung</h3>
-<div class="yr" role="group" aria-label="Jahr wählen"><button type="button" data-y="2026" aria-pressed="true">2026</button><button type="button" data-y="2027">2027</button></div></div>
-<div class="ct-sliders">
-<div><label for="ct-b" class="ct-lbl">Mein Bruttogehalt im Monat: <output id="ct-bo">3.500&nbsp;€</output></label>
-<input id="ct-b" type="range" min="1500" max="9000" step="50" value="3500"></div>
-<div><label for="ct-in" class="ct-lbl">Ich wandle monatlich um: <output id="ct-out">200&nbsp;€</output></label>
-<input id="ct-in" type="range" min="25" max="700" step="5" value="200"></div>
-</div>
-<div class="ct-out2">
-<div class="ct-nb">
-<span class="k">Ihre Nettobelastung</span>
-<b id="ct-n">111&nbsp;€</b>
-<span class="u">pro Monat weniger auf dem Konto</span>
-<div class="ct-cmp" aria-hidden="true"><span class="c-full"><span class="c-net" id="ct-nw"></span></span><span class="c-lbl"><span id="ct-nl">statt 200 €</span><span id="ct-pc">−45 %</span></span></div>
-<p id="ct-nbt"></p>
-</div>
-<div class="ct-lev" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M34 4l9 8-9 8" fill="none" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="ct-lx">×&nbsp;2,08</b><span id="ct-lp">+108&nbsp;%</span></div>
-<div class="ct-vb">
-<span class="k">Ihr Vertragsbeitrag</span>
-<b id="ct-s">230&nbsp;€</b>
-<span class="u">fließen jeden Monat in Ihren Vertrag</span>
-<p class="vb-eq"><span id="ct-va">200 €</span> Umwandlung <span class="pl">+</span> <span id="ct-vz">30 €</span> Mindestzuschuss</p>
-<p class="vb-y">Im Jahr: <b id="ct-vy">2.760 €</b></p>
-</div>
-</div>
-<div class="ct-mix">
-<p class="k">Woher die <b id="ct-s2">230&nbsp;€</b> kommen</p>
-<div class="mix-bar" aria-hidden="true"><span class="m1" id="mx1"></span><span class="m2" id="mx2"></span><span class="m3" id="mx3"></span><span class="m4" id="mx4"></span></div>
-<ul class="mix-lg">
-<li><i class="m1"></i>Ihr Nettoeinsatz<b id="lg1"></b></li>
-<li><i class="m2"></i>gesparte Lohnsteuer<b id="lg2"></b></li>
-<li><i class="m3"></i>gesparte Sozialabgaben<b id="lg3"></b></li>
-<li><i class="m4"></i>Mindestzuschuss (15&nbsp;%)<b id="lg4"></b></li>
-</ul>
-<p class="ct-x">Aus <b>1&nbsp;€</b> netto werden <b id="ct-x">2,08&nbsp;€</b> Vorsorge. Das sind <b id="ct-xp">108&nbsp;%</b> mehr, als Sie selbst netto einsetzen.</p>
-</div>
-<div class="gauge" aria-hidden="true"><span class="g-fill" id="ct-g"></span><span class="g-m g-m1"></span><span class="g-m g-m2"></span></div>
-<div class="gauge-l" aria-hidden="true"><span>0&nbsp;€</span><span id="ct-l1">338&nbsp;€</span><span id="ct-l2">676&nbsp;€</span></div>
-<p class="ct-msg" id="ct-msg" aria-live="polite"></p>
-<p class="small" style="margin:10px 0 0">Vereinfachte Rechnung: Steuerklasse I, kinderlos, ohne Kirchensteuer, Ø-Zusatzbeitrag 2,9&nbsp;%, Lohnsteuer- und Beitragssätze 2026 (für 2027 mit den neuen Höchstgrenzen). Gesetzlicher Mindestzuschuss 15&nbsp;% auf den Teil, für den der Arbeitgeber Sozialabgaben spart. Ihr Arbeitgeber darf mehr geben.</p>
-</div>
-</div></div>
-</div>
+<p class="small" style="max-width:none">Vereinfachte Beispielrechnung 2026: Arbeitgeberanteile RV 9,3&nbsp;%, ALV 1,3&nbsp;%, KV 7,3&nbsp;% + 1,45&nbsp;% (Ø-Zusatzbeitrag), PV 1,8&nbsp;%, ohne Umlagen U1/U2 und Insolvenzgeldumlage. Gehalt unter der Beitragsbemessungsgrenze, Beiträge innerhalb von 4&nbsp;% der BBG. Die Betriebsrente ist im Alter beim Mitarbeitenden steuer- und kranken-/pflegeversicherungspflichtig.</p>
 </div></section>
 
 <!-- 4. Höchstgrenzen -->
 <section class="sec alt" id="grenzen"><div class="wrap">
 <p class="eyebrow">4 · Die Höchstgrenzen</p>
 <h2 class="h2">Wie viel darf gefördert in die bAV fließen?</h2>
-<p class="intro">Die Grenzen hängen an der Beitragsbemessungsgrenze (BBG) der Rentenversicherung und steigen deshalb fast jedes Jahr. Sie gelten für alle Beiträge zusammen, also Arbeitnehmer- und Arbeitgeberanteil.</p>
+<p class="intro">Die Grenzen hängen an der Beitragsbemessungsgrenze (BBG) der Rentenversicherung und steigen deshalb fast jedes Jahr. Sie gelten je Mitarbeitendem für alle Beiträge zusammen, also für die Entgeltumwandlung und Ihren eigenen Beitrag.</p>
 <div class="limits">
 <div class="lim-vis" aria-hidden="true">
 <div class="lim-zone z1"><b>bis 4&nbsp;% der BBG</b><span>steuerfrei <em>und</em> sozialabgabenfrei</span></div>
@@ -790,13 +703,13 @@ header.dr-site-header>div{column-gap:12px !important}
 <p class="small">Gilt für Direktversicherung, Pensionskasse und Pensionsfonds (§ 3 Nr. 63 EStG, § 1 Abs. 1 Nr. 9 SvEV). Die Werte für 2027 hat der Bundesrat im November 2026 bestätigt (Sozialversicherungs-Rechengrößenverordnung 2027).</p>
 </div></section>
 
-<!-- 5. Arbeitgeber / Arbeitnehmer -->
-<section class="sec" id="fuer-wen"><div class="wrap">
-<p class="eyebrow">5 · Was heißt das für mich?</p>
-<h2 class="h2">Die bAV aus beiden Blickwinkeln</h2>
-<div class="pov">
+<!-- 5. Pflichten und Vorteile -->
+<section class="sec" id="pflichten"><div class="wrap">
+<p class="eyebrow">5 · Was heißt das für Ihr Unternehmen?</p>
+<h2 class="h2">Ihre Pflichten, Ihre Vorteile</h2>
+<div class="solo">
 <article class="pov-card ag" id="arbeitgeber">
-<div class="pov-head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V8l6-4v4l6-4v4l6-4v17z"/><path d="M7 14h2M11 14h2M15 14h2M7 18h2M11 18h2M15 18h2"/></svg><h3>Für Arbeitgeber</h3></div>
+<div class="pov-head"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V8l6-4v4l6-4v4l6-4v17z"/><path d="M7 14h2M11 14h2M15 14h2M7 18h2M11 18h2M15 18h2"/></svg><h3>Ihre Pflichten und Vorteile</h3></div>
 <p class="pov-sub">Das müssen Sie tun</p>
 <ul class="ticks">
 <li><strong>Entgeltumwandlung ermöglichen:</strong> Jeder rentenversicherte Mitarbeitende darf bis 4&nbsp;% der BBG umwandeln.</li>
@@ -812,36 +725,19 @@ header.dr-site-header>div{column-gap:12px !important}
 </ul></div>
 <a class="btn" href="https://digitalrente.net/">bAV digital verwalten</a>
 </article>
-<article class="pov-card an" id="arbeitnehmer">
-<div class="pov-head"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.8"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg><h3>Für Arbeitnehmer</h3></div>
-<p class="pov-sub">Ihre Rechte</p>
-<ul class="ticks">
-<li><strong>Sie haben einen Anspruch</strong> auf Entgeltumwandlung, wenn Sie gesetzlich rentenversichert sind.</li>
-<li><strong>Ihr Geld gehört Ihnen:</strong> Was Sie selbst umwandeln, ist sofort unverfallbar, auch wenn Sie den Job wechseln.</li>
-<li><strong>Jobwechsel?</strong> Ihr Vertrag kann zum neuen Arbeitgeber mitgehen oder beitragsfrei weiterlaufen.</li>
-</ul>
-<div class="pov-adv"><p class="pov-sub">Ihre Vorteile</p>
-<ul class="ticks plus">
-<li>Weniger Steuern und Sozialabgaben, deshalb kostet Sie die Vorsorge nur gut die Hälfte (im Beispiel 110,75&nbsp;€ statt 200&nbsp;€).</li>
-<li>Gesetzlicher Mindestzuschuss von 15&nbsp;% vom Arbeitgeber, also geschenktes Geld.</li>
-<li>Bequem: Der Beitrag geht automatisch über die Gehaltsabrechnung.</li>
-</ul></div>
-<div class="heads-up"><b>Gut zu wissen:</b> Im Alter wird die Betriebsrente versteuert und es fallen Kranken- und Pflegeversicherungsbeiträge an (mit Freibetrag). Weil im Ruhestand das Einkommen meist niedriger ist, ist auch der Steuersatz dann meist niedriger. Durch die Umwandlung fällt Ihre gesetzliche Rente etwas geringer aus.</div>
-<a class="btn" href="https://digitalrente.net/vorsorgekompass-rechner.html">Vorsorge berechnen</a>
-</article>
 </div>
 </div></section>
 
 <!-- 6. FAQ -->
 <section class="sec alt" id="fragen"><div class="wrap">
 <p class="eyebrow">6 · Kurz gefragt</p>
-<h2 class="h2">Häufige Fragen</h2>
+<h2 class="h2">Häufige Fragen von Arbeitgebern</h2>
 <div class="faq">
-<details><summary>Wie viel muss ich mindestens umwandeln?</summary><p>Wer den gesetzlichen Anspruch nutzt, muss im Jahr mindestens 1/160 der Bezugsgröße umwandeln. Das sind 2026 rund 297&nbsp;€ im Jahr, also knapp 25&nbsp;€ im Monat.</p></details>
-<details><summary>Welche Wege (Durchführungswege) gibt es?</summary><p>Es gibt fünf: Direktversicherung, Pensionskasse, Pensionsfonds, Unterstützungskasse und Direktzusage. Am häufigsten ist die Direktversicherung. Für sie gelten die Grenzen und der gesetzliche Mindestzuschuss von 15&nbsp;%.</p></details>
-<details><summary>Was passiert in der Elternzeit oder bei langer Krankheit?</summary><p>Fließt kein Gehalt, fließt auch kein Beitrag. Der Vertrag ruht beitragsfrei. Sie können ihn auch mit eigenen Beiträgen weiterführen und später wieder normal fortsetzen.</p></details>
-<details><summary>Kann ich die Höhe später ändern?</summary><p>Ja. Den Betrag können Sie in Absprache mit Ihrem Arbeitgeber anpassen, zum Beispiel nach einer Gehaltserhöhung. Der Arbeitgeber darf verlangen, dass der Betrag im Kalenderjahr gleich bleibt.</p></details>
-<details><summary>Was ist, wenn mein Arbeitgeber mehr als 15&nbsp;% gibt?</summary><p>Umso besser. 15&nbsp;% ist nur das gesetzliche Minimum. Viele Arbeitgeber zahlen 20&nbsp;%, 30&nbsp;% oder einen festen Betrag. Bei einem automatischen Modell mit Widerspruchsrecht (Opting-out) ohne Tarifvertrag sind mindestens 20&nbsp;% Pflicht.</p></details>
+<details><summary>Muss ich eine bAV anbieten?</summary><p>Sie müssen die Entgeltumwandlung ermöglichen, wenn ein rentenversicherter Mitarbeitender sie verlangt (§ 1a BetrAVG). Bieten Sie keinen Weg an, kann er eine Direktversicherung verlangen. Eine arbeitgeberfinanzierte bAV ist freiwillig.</p></details>
+<details><summary>Welchen Durchführungsweg sollte ich wählen?</summary><p>Es gibt fünf: Direktversicherung, Pensionskasse, Pensionsfonds, Unterstützungskasse und Direktzusage. Für die meisten kleinen und mittleren Betriebe ist die Direktversicherung am einfachsten. Für sie gelten die Grenzen auf dieser Seite und der gesetzliche Mindestzuschuss von 15&nbsp;%.</p></details>
+<details><summary>Wofür hafte ich als Arbeitgeber?</summary><p>Sie stehen dafür ein, dass die zugesagte Leistung erbracht wird, auch wenn ein Versicherer oder eine Pensionskasse sie auszahlt (§ 1 Abs. 1 Satz 3 BetrAVG). Fehler entstehen oft durch fehlende Zuschüsse, unklare Vereinbarungen oder lückenhafte Dokumentation. Eine saubere Versorgungsordnung schützt Sie.</p></details>
+<details><summary>Kann ich alle Mitarbeitenden automatisch einbeziehen?</summary><p>Ja, über ein Opting-out-Modell: Mitarbeitende nehmen automatisch teil, können aber widersprechen. Seit 2026 geht das auch ohne Tarifvertrag, etwa per Betriebsvereinbarung. Dann ist ein Zuschuss von mindestens 20&nbsp;% Pflicht.</p></details>
+<details><summary>Wie viel Aufwand macht die Verwaltung?</summary><p>Ohne Hilfsmittel einiges: Verträge, Zuschüsse, Änderungen, Elternzeiten und Austritte wollen gepflegt werden. Mit DR.bav.portal läuft das digital an einem Ort, inklusive Information Ihrer Mitarbeitenden.</p></details>
 </div>
 </div></section>
 
@@ -851,78 +747,15 @@ header.dr-site-header>div{column-gap:12px !important}
 <div><p class="eyebrow" style="color:#14B8A6">Für Unternehmen</p><h2>bAV einführen, ohne Papierkram</h2><p>Mit DR.bav.portal verwalten Sie Verträge, Zuschüsse und Mitarbeiterinformationen digital an einem Ort. Und mit DR.concept ist Ihre Versorgungsordnung rechtssicher.</p></div>
 <div class="cta-b"><a class="btn" href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html">Digitale bAV ansehen</a><a class="btn ghost" href="https://digitalrente.net/digitalrente-bav-check_aktuell.html">bAV-Check starten</a></div>
 </div>
-<p class="note" style="margin-top:40px;max-width:none"><strong>Hinweis:</strong> Diese Seite erklärt die bAV vereinfacht und ersetzt keine Steuer- oder Rechtsberatung. Maßgeblich sind die geltenden Gesetze, Tarifverträge und Regelungen im Unternehmen.<br><strong>Rechtsgrundlagen:</strong> §§ 1, 1a, 1b, 4, 20 BetrAVG · §§ 3 Nr. 63, 100 EStG · § 1 SvEV · Sozialversicherungs-Rechengrößenverordnungen 2026 und 2027. Mehr Details im Glossar: <a href="https://digitalrente.net/digitalrente-glossar-entgeltumwandlungsvereinbarung_aktuell.html" style="color:#0F766E">Entgeltumwandlungsvereinbarung</a>.</p>
+<p class="note" style="margin-top:40px;max-width:none"><strong>Hinweis:</strong> Diese Seite erklärt die bAV vereinfacht und ersetzt keine Steuer- oder Rechtsberatung. Maßgeblich sind die geltenden Gesetze, Tarifverträge und Regelungen in Ihrem Unternehmen.<br><strong>Rechtsgrundlagen:</strong> §§ 1, 1a, 1b, 4, 20 BetrAVG · §§ 3 Nr. 63, 100 EStG · § 1 SvEV · Sozialversicherungs-Rechengrößenverordnungen 2026 und 2027. Mehr Details im Glossar: <a href="https://digitalrente.net/digitalrente-glossar-entgeltumwandlungsvereinbarung_aktuell.html" style="color:#0F766E">Entgeltumwandlungsvereinbarung</a>.</p>
 </div></section>
 </main>
-<script>
-(function(){var ph=document.getElementById('phase');if(!ph||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-ph.classList.add('ph-anim');ph.querySelectorAll('.ph-l').forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
-var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();ph.classList.add('go')}},{rootMargin:'0px 0px -25% 0px'});io.observe(ph)})();
-(function(){
-/* Animierte Erklärgrafik */
-var eg=document.getElementById('erklaer');if(!eg)return;
-var els=[].slice.call(eg.querySelectorAll('[data-o]'));
-var steps=[{to:5,t:'Der Gehaltstopf: Vom Brutto gehen Lohnsteuer und Sozialabgaben ab.'},{to:11,t:'Privat sparen: Die Sparrate geht aus dem bereits versteuerten Netto ab.'},{to:19,t:'bAV: 200 € vom Brutto. Steuern und Abgaben sinken, der Arbeitgeber legt den gesetzlichen Mindestzuschuss von 15 % drauf.'},{to:20,t:'Ergebnis: gleicher Nettoeinsatz, aber gut doppelt so viel Vorsorge.'}];
-var timers=[],cur=-1,shown=-1,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var num=document.getElementById('eg-num'),txt=document.getElementById('eg-txt'),nx=document.getElementById('eg-next');
-function stepOf(o){for(var i=0;i<steps.length;i++)if(o<=steps[i].to)return i;return 3}
-function cap(i){if(i===cur)return;cur=i;num.textContent=i+1;txt.textContent=steps[i].t;}
-function count(el){var to=+el.dataset.to,t0=null;if(red){el.textContent=to.toFixed(2).replace('.',',');return}
-function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(2).replace('.',',');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-var p5=eg.querySelector('.pb.p5'),pl=document.getElementById('eg-pl');
-function pot(){var d=0;eg.querySelectorAll('.pb.on:not(.p5)').forEach(function(e){d+=parseFloat(e.style.getPropertyValue('--g'))});p5.style.flexGrow=(3500-d);pl.textContent=shown>=5?'Netto':'Brutto'}
-function show(o){els.forEach(function(e){if(+e.dataset.o===o){e.classList.add('on');var c=e.querySelector('.cnt');if(c)count(c)}});shown=Math.max(shown,o);cap(stepOf(o));nx.disabled=shown>=20;pot()}
-function clear(){timers.forEach(clearTimeout);timers=[]}
-function reset(){clear();els.forEach(function(e){e.classList.remove('on')});shown=-1;cur=-1;nx.disabled=false;cap(0);pot()}
-var lim=20;function play(from,until){clear();if(until!==undefined)lim=until;var d=0;for(var o=from;o<=lim;o++){(function(o){timers.push(setTimeout(function(){show(o)},d))})(o);d+=(o===5||o===11||o===19)?2300:800}}
-function all(){clear();for(var o=0;o<=20;o++)show(o)}
-eg.classList.add('anim');pot();
-var started=false;eg.start=function(){if(started)return;started=true;
-if(!('IntersectionObserver' in window)){play(0,20);return}
-var narrow=matchMedia('(max-width:1000px)').matches,cards=eg.querySelectorAll('.eg-card'),ends=[5,11,20];
-if(!narrow){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();play(0,20)}},{rootMargin:'0px 0px -30% 0px'});io.observe(eg)}
-else{var io2=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var k=[].indexOf.call(cards,e.target);io2.unobserve(e.target);if(ends[k]>lim||shown<0){if(ends[k]>shown)play(shown+1,Math.max(ends[k],shown<0?ends[k]:lim))}})},{rootMargin:'0px 0px -25% 0px'});cards.forEach(function(c){io2.observe(c)})}};
-document.getElementById('eg-play').addEventListener('click',function(){reset();setTimeout(function(){play(0,20)},150)});
-nx.addEventListener('click',function(){clear();var i=shown<0?0:stepOf(shown);if(shown>=steps[i].to)i=Math.min(3,i+1);var d=0;for(var o=shown+1;o<=steps[i].to;o++){(function(o){timers.push(setTimeout(function(){show(o)},d))})(o);d+=160}})
-})();
-(function(){
-/* Rechner mit Nettobelastung (vereinfachte Lohnsteuer 2026, Kl. I, kinderlos, ohne KiSt) */
-function est(x){x=Math.floor(x);if(x<=12348)return 0;if(x<=17799){var y=(x-12348)/1e4;return Math.floor((914.51*y+1400)*y)}if(x<=69878){var z=(x-17799)/1e4;return Math.floor((173.10*z+2397)*z+1034.87)}if(x<=277825)return Math.floor(.42*x-11135.63);return Math.floor(.45*x-19470.38)}
-var L={2026:{m1:338,m2:676,bbg:8450},2027:{m1:354,m2:708,bbg:8850}},y=2026,KV=5812.5;
-function net(stB,svB,bbg){var r=Math.min(svB,bbg),k=Math.min(svB,KV),sv=r*.093+r*.013+k*.0875+k*.024;
-var vp=Math.ceil(Math.min(stB,bbg)*12*.093)+Math.ceil(Math.min(stB,KV)*12*(.0845+.024));
-var l=est(stB*12-1266-vp),so=l>20350?Math.min(.055*l,.119*(l-20350)):0;return {st:(l+so)/12,sv:sv}}
-var B=document.getElementById('ct-b'),i=document.getElementById('ct-in'),$=function(id){return document.getElementById(id)};
-var f=function(n){return Math.round(n).toLocaleString('de-DE')+' €'};
-function up(){var b=+B.value,a=+i.value,l=L[y],z=Math.round(0.15*Math.min(a,l.m1)),s=a+z,max=Math.round(l.m2*1.15);
-var o=net(b,b,l.bbg),w=net(b-a+Math.max(0,s-l.m2),b-a+Math.max(0,s-l.m1),l.bbg);
-var pay0=b-o.st-o.sv,pay1=(b-a)-w.st-w.sv,nb=pay0-pay1,stE=o.st-w.st,svE=o.sv-w.sv;
-$('ct-bo').textContent=f(b);$('ct-out').textContent=f(a);$('ct-s').textContent=f(s);$('ct-n').textContent=f(nb);
-var pc=Math.round((1-nb/a)*100);$('ct-nw').style.width=Math.max(0,Math.min(100,nb/a*100))+'%';$('ct-nl').textContent='statt '+f(a)+' Umwandlung';$('ct-pc').textContent='−'+pc+' %';
-$('ct-nbt').innerHTML='Sie sparen <b>'+f(Math.round(stE)+Math.round(svE))+'</b> an Steuern und Abgaben.';
-var parts=[nb,stE,svE,z];parts.forEach(function(v,k){var e=$('mx'+(k+1));e.style.flexGrow=Math.max(0,v);e.textContent=(v/s>.12)?f(v):'';$('lg'+(k+1)).textContent=f(v)});
-var lev=s/nb,pp=Math.round((lev-1)*100);$('ct-x').textContent=lev.toFixed(2).replace('.',',')+' €';$('ct-xp').textContent=pp+' %';
-$('ct-lx').textContent='× '+lev.toFixed(2).replace('.',',');$('ct-lp').textContent='+'+pp+' %';$('ct-s2').textContent=f(s);$('ct-va').textContent=f(a);$('ct-vz').textContent=f(z);$('ct-vy').textContent=f(s*12);
-var G=$('ct-g');G.style.width=Math.min(100,s/max*100)+'%';
-document.querySelector('.g-m1').style.left=(l.m1/max*100)+'%';document.querySelector('.g-m2').style.left=(l.m2/max*100)+'%';
-$('ct-l1').style.left=(l.m1/max*100)+'%';$('ct-l2').style.left=(l.m2/max*100)+'%';$('ct-l1').textContent=f(l.m1);$('ct-l2').textContent=f(l.m2);
-var t;if(s<=l.m1){t='✓ Alles steuer- und sozialabgabenfrei (bis '+f(l.m1)+' im Monat).';G.className='g-fill ok'}
-else if(s<=l.m2){t='Bis '+f(l.m1)+' steuer- und sozialabgabenfrei, darüber '+f(s-l.m1)+' nur steuerfrei.';G.className='g-fill mid'}
-else{t='Über '+f(l.m2)+' ist der Beitrag nicht mehr steuerfrei. '+f(s-l.m2)+' würden normal versteuert.';G.className='g-fill hi'}
-$('ct-msg').textContent=t}
-B.addEventListener('input',up);i.addEventListener('input',up);
-document.querySelectorAll('.yr button').forEach(function(b){b.addEventListener('click',function(){y=+b.dataset.y;document.querySelectorAll('.yr button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});up()})});
-up()})();
-(function(){document.querySelectorAll('.reveal').forEach(function(r){var b=r.querySelector('.teaser'),body=r.querySelector('.reveal-body');
-b.addEventListener('click',function(){var o=!r.classList.contains('open');r.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');
-if(o){var eg=r.querySelector('#erklaer');if(eg&&eg.start){setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'start'})},200);setTimeout(eg.start,1100)}}})})})();
-</script>
 <footer class="dr-site-footer" style="background: #0A0A0A; color: #FFFFFF; padding-top: 64px; padding-bottom: 40px"><div style="max-width: 1160px; margin: 0 auto; padding-left: clamp(20px, 5vw, 48px); padding-right: clamp(20px, 5vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px"><span role="img" aria-label="digitalrente" style="display: inline-flex; align-items: center"><svg aria-hidden="true" viewBox="490 492 4000 588" width="231" height="34" style="display: block; flex: none"><g transform="translate(500.0,528.3)"><rect width="448.47" height="448.47" rx="98.1" fill="#14B8A6"/><path d="M105.1 147.2 L196.2 224.2 L105.1 301.3" fill="none" stroke="#FFFFFF" stroke-width="42.0" stroke-linecap="square"/><rect x="231.2" y="280.3" width="119.1" height="42.0" fill="#FFFFFF"/></g><path d="M1246.8736524363949 954.8860859565905Q1213.525945091275 954.8860859565905 1186.2153226965647 942.8119160557712Q1158.9047003018543 930.7377461549519 1138.781083800489 909.1767284749174Q1118.6574672991233 887.6157107948828 1108.0206985769728 858.2927267500359Q1097.3839298548223 828.969742705189 1097.3839298548223 795.0470748886014V781.8229840448469Q1097.3839298548223 747.9003162282593 1107.4457381055051 718.5773321834124Q1117.507546356188 689.2543481385654 1136.768722150352 667.1183699870634Q1156.0298979445163 644.9823918355613 1183.053040103493 632.6207416990082Q1210.0761822624695 620.2590915624551 1243.4238896075894 620.2590915624551Q1281.3712807244501 620.2590915624551 1308.9693833548943 636.6454649992813Q1336.5674859853384 653.0318384361076 1352.0914187149633 684.9421446025586Q1367.6153514445882 716.8524507690097 1369.340232858991 763.4242489578842L1345.1918930573522 741.0007905706483V524.8156532988357H1437.7605289636338V944.536797470174H1364.7405490872502V814.0207704470317H1377.389679459537Q1375.6647980451344 858.8676872215035 1358.7034641368405 890.4905131522207Q1341.7421302285468 922.1133390829381 1312.9941066551673 938.4997125197642Q1284.2460830817881 954.8860859565905 1246.8736524363949 954.8860859565905ZM1269.8720712950985 877.8413827799338Q1291.1456087393992 877.8413827799338 1308.6819031191606 868.3545350007187Q1326.2181974989219 858.8676872215035 1336.8549662210721 840.4689521345408Q1347.4917349432226 822.070217047578 1347.4917349432226 796.1969958315366V774.9234583872359Q1347.4917349432226 749.6251976426621 1336.5674859853384 732.3763834986345Q1325.6432370274542 715.1275693546069 1307.8194624119592 705.9282018111255Q1289.995687796464 696.7288342676441 1269.2971108236309 696.7288342676441Q1246.2986919649275 696.7288342676441 1228.1874371136985 708.5155239327296Q1210.0761822624695 720.3022135978151 1199.7268937760527 740.7133103349145Q1189.3776052896362 761.1244070720138 1189.3776052896362 788.1475492309903Q1189.3776052896362 815.7456518614346 1199.7268937760527 835.8692683628001Q1210.0761822624695 855.9928848641656 1228.4749173494322 866.9171338220497Q1246.8736524363949 877.8413827799338 1269.8720712950985 877.8413827799338Z M1530.329164869915 944.536797470174V629.4584591059365H1622.322840304729V944.536797470174ZM1488.3570504527813 697.3037947391117V629.4584591059365H1622.322840304729V697.3037947391117ZM1565.9767141009056 598.4105936466867Q1540.1034928848642 598.4105936466867 1527.741842748311 584.8990225671985Q1515.3801926117578 571.3874514877102 1515.3801926117578 550.6888745148772Q1515.3801926117578 529.4153370705764 1527.741842748311 515.9037659910881Q1540.1034928848642 502.3921949115998 1565.9767141009056 502.3921949115998Q1591.8499353169468 502.3921949115998 1604.2115854535 515.9037659910881Q1616.5732355900532 529.4153370705764 1616.5732355900532 550.6888745148772Q1616.5732355900532 571.3874514877102 1604.2115854535 584.8990225671985Q1591.8499353169468 598.4105936466867 1565.9767141009056 598.4105936466867Z M1825.8588472042547 1069.8781802501078Q1802.8604283455513 1069.8781802501078 1778.7120885439126 1068.153298835705Q1754.5637487422741 1066.4284174213024 1734.4401322409085 1063.5536150639643V985.9339514158402Q1754.5637487422741 988.8087537731781 1778.9995687796466 990.8211154233147Q1803.435388817019 992.8334770734513 1823.5590053183844 992.8334770734513Q1860.9314359637776 992.8334770734513 1884.2173350582148 984.2090700014375Q1907.503234152652 975.5846629294236 1918.4274831105363 958.0483685496622Q1929.3517320684205 940.5120741699009 1929.3517320684205 912.9139715394567V850.2432801494897L1946.0255857409804 813.4458099755642Q1944.8756647980451 855.4179243926981 1929.6392123041542 885.3158689090126Q1914.4027598102632 915.2138134253271 1887.3796176512865 931.0252263906857Q1860.35647549231 946.8366393560443 1822.9840448469167 946.8366393560443Q1790.786258444732 946.8366393560443 1764.6255569929567 935.0499496909588Q1738.4648555411816 923.2632600258733 1720.066120454219 901.9897225815726Q1701.667385367256 880.7161851372719 1691.893057352307 852.2556417996263Q1682.118729337358 823.7950984619807 1682.118729337358 790.4473911168607V777.2233002731062Q1682.118729337358 743.8755929279862 1692.4680178237745 715.1275693546069Q1702.8173063101913 686.3795457812275 1722.365962340089 665.1060083369268Q1741.914618369987 643.8324708926261 1768.9377605289637 632.0457812275406Q1795.9609026879402 620.2590915624551 1828.7336495615928 620.2590915624551Q1866.6810406784534 620.2590915624551 1894.5666235446315 636.932945235015Q1922.4522064108094 653.6067989075751 1938.551099611902 685.8045853097599Q1954.6499928129942 718.0023717119448 1955.7999137559293 763.4242489578842L1943.1507833836424 766.8740117866896V629.4584591059365H2016.170763260026V907.1643668247808Q2016.170763260026 965.2353744430071 1995.472186287193 1000.8829236739975Q1974.7736093143596 1036.5304729049878 1932.5140146614922 1053.2043265775478Q1890.2544200086245 1069.8781802501078 1825.8588472042547 1069.8781802501078ZM1851.7320684202962 869.2169757079201Q1873.0056058645969 869.2169757079201 1890.2544200086245 859.7301279287049Q1907.503234152652 850.2432801494897 1917.565042403335 832.4195055339945Q1927.6268506540177 814.5957309184994 1927.6268506540177 789.2974701739256V772.6236165013655Q1927.6268506540177 747.9003162282593 1916.9900819318673 730.9389823199655Q1906.3533132097168 713.9776484116717 1889.1044990656892 705.0657611039242Q1871.8556849216616 696.1538737961765 1852.3070288917638 696.1538737961765Q1829.3086100330602 696.1538737961765 1811.4848354175651 707.0781227540606Q1793.6610608020699 718.0023717119448 1783.8867327871208 737.5510277418427Q1774.1124047721719 757.0996837717407 1774.1124047721719 783.5478654592497Q1774.1124047721719 810.5710076182263 1784.1742130228547 829.8321834123905Q1794.2360212735375 849.0933592065546 1811.7723156532988 859.1551674572374Q1829.3086100330602 869.2169757079201 1851.7320684202962 869.2169757079201Z M2105.2896363375016 944.536797470174V629.4584591059365H2197.2833117723158V944.536797470174ZM2063.3175219203677 697.3037947391117V629.4584591059365H2197.2833117723158V697.3037947391117ZM2140.937185568492 598.4105936466867Q2115.0639643524505 598.4105936466867 2102.702314215898 584.8990225671985Q2090.3406640793446 571.3874514877102 2090.3406640793446 550.6888745148772Q2090.3406640793446 529.4153370705764 2102.702314215898 515.9037659910881Q2115.0639643524505 502.3921949115998 2140.937185568492 502.3921949115998Q2166.8104067845334 502.3921949115998 2179.1720569210866 515.9037659910881Q2191.5337070576397 529.4153370705764 2191.5337070576397 550.6888745148772Q2191.5337070576397 571.3874514877102 2179.1720569210866 584.8990225671985Q2166.8104067845334 598.4105936466867 2140.937185568492 598.4105936466867Z M2419.7930142302716 948.561520770447Q2372.0712950984616 948.561520770447 2342.748311053615 936.7748311053615Q2313.425327008768 924.988141440276 2299.9137559292794 897.1025585740981Q2286.4021848497914 869.2169757079201 2286.4021848497914 821.4952565761104V544.3643093287336H2372.0712950984616V824.9450194049159Q2372.0712950984616 847.3684777921518 2383.8579847635474 859.1551674572373Q2395.6446744286327 870.9418571223229 2417.493172344401 870.9418571223229H2464.0649705332758V948.561520770447ZM2238.680465717982 696.7288342676441V629.4584591059365H2464.0649705332758V696.7288342676441Z M2710.7230127928706 944.536797470174V851.3932010924249H2695.1990800632457V750.2001581141296Q2695.1990800632457 726.051818312491 2683.6998706338936 713.9776484116717Q2672.200661204542 701.9034785108524 2646.9024004599682 701.9034785108524Q2634.2532700876814 701.9034785108524 2613.5546931148483 702.47843898232Q2592.8561161420153 703.0533994537875 2571.007618226247 704.2033203967227Q2549.1591203104786 705.3532413396579 2531.3353456949835 706.503162282593V628.8834986344689Q2544.559436538738 627.7335776915337 2562.3832111542333 626.5836567485985Q2580.2069857697284 625.4337358056633 2599.1806813281587 624.8587753341958Q2618.154376886589 624.2838148627281 2634.828230559149 624.2838148627281Q2683.124910162426 624.2838148627281 2716.1851372718124 638.0828661779502Q2749.2453643811987 651.8819174931723 2766.4941785252263 679.7675003593503Q2783.742992669254 707.6530832255282 2783.742992669254 751.3500790570648V944.536797470174ZM2610.104930286043 952.5862440707201Q2576.182262469455 952.5862440707201 2550.5965214891476 940.5120741699009Q2525.01078050884 928.4379042690815 2510.63676872215 905.7269656461119Q2496.2627569354604 883.0160270231422 2496.2627569354604 851.3932010924249Q2496.2627569354604 816.8955728043697 2514.0865315509554 794.7595946528677Q2531.910306166451 772.6236165013655 2564.1080925686356 761.9868477792152Q2596.3058789708207 751.3500790570648 2638.2779933879547 751.3500790570648H2705.548368549662V802.52156101768H2637.703032916487Q2613.5546931148483 802.52156101768 2600.6180825068277 814.3082506827656Q2587.6814718988066 826.0949403478511 2587.6814718988066 846.2185568492166Q2587.6814718988066 865.192252407647 2600.6180825068277 876.9789420727325Q2613.5546931148483 888.765631737818 2637.703032916487 888.765631737818Q2653.2269656461117 888.765631737818 2665.588615782665 883.3035072588759Q2677.950265919218 877.8413827799338 2685.999712519764 864.6172919361793Q2694.0491591203104 851.3932010924249 2695.1990800632457 827.8198217622538L2717.047577979014 850.8182406209573Q2714.172775621676 883.5909874946097 2701.2361650136554 906.0144458818456Q2688.2995544056344 928.4379042690815 2665.5886157826644 940.5120741699009Q2642.877677159695 952.5862440707201 2610.104930286043 952.5862440707201Z M2860.2127353744427 944.536797470174V524.8156532988357H2952.781371280724V944.536797470174ZM2822.8403047290494 592.6609889320109V524.8156532988357H2952.781371280724V592.6609889320109Z" fill="#FFFFFF"/><path d="M3045.3500071870053 944.536797470174V640.3827080638206H3079.8476354750605V767.4489722581573H3076.397872646255Q3076.397872646255 700.7535575679171 3105.720856691102 668.8432514014661Q3135.043840735949 636.932945235015 3197.714532125916 636.932945235015H3207.4888601408647V676.030257294811H3189.6650855253697Q3140.2184849791574 676.030257294811 3114.3452637631162 701.6159982751186Q3088.4720425470746 727.2017392554262 3088.4720425470746 776.6483398016387V944.536797470174Z M3398.375736668104 954.311125485123Q3359.278424608308 954.311125485123 3330.5304010349287 940.7995544056346Q3301.7823774615495 927.2879833261463 3283.3836423745865 904.5770447031766Q3264.9849072876236 881.866106080207 3256.0730199798763 853.6930429782954Q3247.1611326721286 825.5199798763836 3247.1611326721286 795.622035360069V787.5725887595228Q3247.1611326721286 758.2496047146759 3256.0730199798763 730.0765416127642Q3264.9849072876236 701.9034785108524 3283.3836423745865 679.4800201236166Q3301.7823774615495 657.0565617363807 3329.667960327727 643.5449906568924Q3357.553543193905 630.0334195774041 3394.9259738392984 630.0334195774041Q3442.647692971108 630.0334195774041 3474.557999137559 651.3069570217048Q3506.4683053040103 672.5804944660055 3522.5671985051026 705.6407215753917Q3538.666091706195 738.7009486847779 3538.666091706195 776.6483398016387V799.0717981888745H3266.7097887020263V765.7240908437545H3508.7681471898804L3497.8438982319963 782.3979445163145Q3497.8438982319963 748.4752766997269 3486.057208566911 722.8895357194193Q3474.270518901825 697.3037947391117 3451.5595802788557 682.6423027166883Q3428.8486416558862 667.9808106942648 3394.9259738392984 667.9808106942648Q3359.278424608308 667.9808106942648 3335.705045278137 684.6546643668248Q3312.1316659479658 701.3285180393848 3300.3449762828805 728.9266206698289Q3288.5582866177947 756.5247233002731 3288.5582866177947 791.597312059796Q3288.5582866177947 826.0949403478511 3300.3449762828805 854.5554836854967Q3312.1316659479658 883.0160270231422 3336.567485985338 899.6898806957022Q3361.0033060227106 916.3637343682622 3398.375736668104 916.3637343682622Q3438.0480091993672 916.3637343682622 3462.7713094724736 898.2524795170332Q3487.49460974558 880.1412246658042 3493.2442144602555 855.4179243926981H3533.491447462987Q3527.741842748311 885.8908293804801 3509.343107661348 908.0268075319822Q3490.9443725743854 930.1627856834842 3462.7713094724736 942.2369555843036Q3434.598246370562 954.311125485123 3398.375736668104 954.311125485123Z M3615.7107948828516 944.536797470174V640.3827080638206H3650.208423170907V768.0239327296249H3643.308897513296Q3643.308897513296 725.4768578410235 3655.958027885583 695.0039528532413Q3668.6071582578697 664.5310478654592 3693.9054190024435 647.8571941928992Q3719.2036797470173 631.1833405203392 3757.726031335346 631.1833405203392H3759.4509127497486Q3816.946959896507 631.1833405203392 3845.120022998419 667.1183699870634Q3873.2930861003306 703.0533994537875 3873.2930861003306 768.0239327296249V944.536797470174H3830.746011211729V758.8245651861434Q3830.746011211729 719.15229265488 3808.897513295961 695.0039528532413Q3787.0490153801925 670.8556130516026 3747.9517033203965 670.8556130516026Q3707.7044703176657 670.8556130516026 3683.2686502802935 695.8663935604427Q3658.832830242921 720.8771740692828 3658.832830242921 761.6993675434815V944.536797470174Z M4085.45350007187 947.9865602989795Q4053.8306741411525 947.9865602989795 4030.8322552824493 938.7871927554982Q4007.8338364237457 929.5878252120167 3995.1847060514588 907.4518470605146Q3982.535575679172 885.3158689090126 3982.535575679172 847.9434382636193V544.3643093287336H4023.932729624838V854.2680034497629Q4023.932729624838 880.7161851372719 4038.3067414115276 894.8027166882277Q4052.6807531982176 908.8892482391835 4079.1289348857267 908.8892482391835H4133.750179675148V947.9865602989795ZM3927.914330889751 673.155454937473V640.3827080638206H4133.750179675148V673.155454937473Z M4338.436107517608 954.311125485123Q4299.338795457813 954.311125485123 4270.590771884434 940.7995544056346Q4241.842748311054 927.2879833261463 4223.444013224091 904.5770447031766Q4205.045278137129 881.866106080207 4196.133390829381 853.6930429782954Q4187.221503521633 825.5199798763836 4187.221503521633 795.622035360069V787.5725887595228Q4187.221503521633 758.2496047146759 4196.133390829381 730.0765416127642Q4205.045278137129 701.9034785108524 4223.444013224091 679.4800201236166Q4241.842748311054 657.0565617363807 4269.728331177232 643.5449906568924Q4297.61391404341 630.0334195774041 4334.986344688803 630.0334195774041Q4382.708063820613 630.0334195774041 4414.6183699870635 651.3069570217048Q4446.528676153514 672.5804944660055 4462.627569354607 705.6407215753917Q4478.7264625557 738.7009486847779 4478.7264625557 776.6483398016387V799.0717981888745H4206.770159551531V765.7240908437545H4448.828518039385L4437.904269081501 782.3979445163145Q4437.904269081501 748.4752766997269 4426.1175794164155 722.8895357194193Q4414.33088975133 697.3037947391117 4391.61995112836 682.6423027166883Q4368.909012505391 667.9808106942648 4334.986344688803 667.9808106942648Q4299.338795457813 667.9808106942648 4275.765416127642 684.6546643668248Q4252.192036797471 701.3285180393848 4240.405347132385 728.9266206698289Q4228.618657467299 756.5247233002731 4228.618657467299 791.597312059796Q4228.618657467299 826.0949403478511 4240.405347132385 854.5554836854967Q4252.192036797471 883.0160270231422 4276.6278568348425 899.6898806957022Q4301.063676872215 916.3637343682622 4338.436107517608 916.3637343682622Q4378.108380048872 916.3637343682622 4402.831680321979 898.2524795170332Q4427.554980595084 880.1412246658042 4433.30458530976 855.4179243926981H4473.551818312491Q4467.802213597815 885.8908293804801 4449.403478510852 908.0268075319822Q4431.0047434238895 930.1627856834842 4402.831680321979 942.2369555843036Q4374.658617220067 954.311125485123 4338.436107517608 954.311125485123Z" fill="#FFFFFF"/></svg></span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D4D4D8">Brucknerallee 39<br>41236 Mönchengladbach<br><a href="tel:+4921663102507" style="color: inherit; text-decoration: none">02166-310 2507</a><br><a href="mailto:hallo@digitalrente.net" style="color: inherit; text-decoration: none">hallo@digitalrente.net</a></p></div>
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Leistungen</p><a href="digitalrente-digitale-betriebliche-altersvorsorge_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Digitale bAV (DR.bav.portal)</a><a href="digitalrente-dr-concept_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Versorgungsordnung (DR.concept)</a><a href="digitalrente-bkv_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Krankenversicherung</a><a href="index.html#loesungen" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Betriebliche Arbeitskraftabsicherung</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Rechner</p><a href="digitalrente-bav-check_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">bAV-Check</a><a href="vorsorgekompass-rechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Vorsorgekompass</a><a href="kv-beitragsrechner.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">KV-Beitragsrechner</a><a href="digitalrente-altersvorsorgedepot-2027_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Altersvorsorgedepot 2027</a><a href="av-depot-rechner-2027.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">AV-Depot-Rechner 2027</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Wissen</p><a href="digitalrente-wissen-beitraege_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Beiträge</a><a href="digitalrente-so-funktioniert-bav_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">So funktioniert die bAV</a><a href="digitalrente-wissen-glossar_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Glossar</a><!-- Downloads: Seite fehlt noch --><a href="index.html#faq" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">FAQ</a><!-- Faire Betriebsrente: Seite fehlt noch --><a href="digitalrente-ueber-uns_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Über uns</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #14B8A6">Wissen</p><a href="digitalrente-wissen-beitraege_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Beiträge</a><a href="digitalrente-bav-arbeitgeber_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">bAV für Arbeitgeber</a><a href="digitalrente-bav-arbeitnehmer_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">bAV für Arbeitnehmer</a><a href="digitalrente-wissen-glossar_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Glossar</a><!-- Downloads: Seite fehlt noch --><a href="index.html#faq" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">FAQ</a><!-- Faire Betriebsrente: Seite fehlt noch --><a href="digitalrente-ueber-uns_aktuell.html" style="color: #FFFFFF; text-decoration: none; font-size: 16px; padding: 4px 0">Über uns</a></div>
 </div>
 <div class="dr-partner" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding-top: 24px; padding-bottom: 28px"><span style="font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A1A1AA">Mitglied &amp; Partner</span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/gwoe-mitgliedsunternehmen.png" alt="Gemeinwohl-Ökonomie – Mitgliedsunternehmen" width="122" height="60" loading="lazy" style="display: block; height: 60px; width: auto"></span><span style="display: inline-flex; align-items: center; background: #FFFFFF; border-radius: 12px; padding: 10px 16px"><img src="bilder/partner-mehrwert.png" alt="Partner der MehrWert GmbH für Finanzberatung und Vermittlung" width="190" height="42" loading="lazy" style="display: block; height: 42px; width: auto"></span></div>
 <div style="border-top: 1px solid #27272A; padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #A1A1AA"><span>© 2026 digitalrente.net</span><span style="display: flex; gap: 24px"><a href="index.html#impressum" style="color: #A1A1AA">Impressum</a><a href="datenschutz.html" style="color: #A1A1AA">Datenschutz</a><a href="erstinformation.html" style="color: #A1A1AA">Erstinformation</a></span></div>
